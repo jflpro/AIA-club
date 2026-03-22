@@ -13,9 +13,9 @@ import {
   ShieldAlert,
   Clock
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, BrowserRouter as Router } from 'react-router-dom';
 
-const App = () => {
+const AppContent = () => {
   const [step, setStep] = useState(0);
   const navigate = useNavigate();
 
@@ -291,6 +291,14 @@ const App = () => {
         </div>
       </main>
     </div>
+  );
+};
+
+const App = () => {
+  return (
+    <Router>
+      <AppContent />
+    </Router>
   );
 };
 
