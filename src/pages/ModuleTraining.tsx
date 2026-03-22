@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, AlertCircle, ChevronRight, Shield, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, AlertCircle, ChevronRight, Shield, CheckCircle2, Clock } from 'lucide-react'
 import { modules } from '../services/moduleData'
 import { AnonymousStorageService } from '../services/anonymousStorage'
 import EmailSimulator from '../components/games/EmailSimulator'
