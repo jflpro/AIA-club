@@ -13,9 +13,10 @@ import {
   ShieldAlert,
   Clock
 } from 'lucide-react';
-import { useNavigate, BrowserRouter as Router } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
 
-const AppContent = () => {
+// Landing page component
+const LandingPage = () => {
   const [step, setStep] = useState(0);
   const navigate = useNavigate();
 
@@ -294,10 +295,26 @@ const AppContent = () => {
   );
 };
 
+// Dashboard component (placeholder)
+const Dashboard = () => {
+  return (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">Dashboard</h1>
+        <p className="text-gray-600">Welcome to your training dashboard!</p>
+      </div>
+    </div>
+  );
+};
+
+// Main App component with routing
 const App = () => {
   return (
     <Router>
-      <AppContent />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
     </Router>
   );
 };
