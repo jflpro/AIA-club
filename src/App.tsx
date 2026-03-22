@@ -13,9 +13,11 @@ import {
   ShieldAlert,
   Clock
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const App = () => {
   const [step, setStep] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timers = [
@@ -28,8 +30,7 @@ const App = () => {
   }, []);
 
   const handleStartTraining = () => {
-    // Navigate to dashboard or create new session
-    window.location.href = '/dashboard';
+    navigate('/dashboard');
   };
 
   return (
