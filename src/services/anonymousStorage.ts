@@ -15,7 +15,7 @@ export class AnonymousStorageService {
       scores: [],
       totalScore: 0,
       completedModules: [],
-      vigilanceLevel: 50
+      vigilanceLevel: 0 // On commence à zéro pour chaque nouvelle ouverture
     }
     
     localStorage.setItem(STORAGE_KEYS.CURRENT_SESSION, JSON.stringify(session))
@@ -42,22 +42,17 @@ export class AnonymousStorageService {
       session.completedModules.push(moduleId)
     }
 
+    // Calcul du score total et du niveau de vigilance (max 100%)
     session.totalScore = session.scores.reduce((sum, s) => sum + s.score, 0)
-    session.vigilanceLevel = Math.min(100, 50 + (session.totalScore * 0.5))
+    // On gagne de la vigilance par module complété (environ 6.6% par module pour arriver à 100% avec 15 modules)
+    session.vigilanceLevel = Math.min(100, Math.round((session.completedModules.length / 15) * 100))
+    
     this.saveSession(session)
   }
 
   static getCurrentSession(): AnonymousSession | null {
     const stored = localStorage.getItem(STORAGE_KEYS.CURRENT_SESSION)
     return stored ? JSON.parse(stored) : null
-  }
-
-  static updateVigilanceLevel(level: number): void {
-    const session = this.getCurrentSession()
-    if (!session) return
-    
-    session.vigilanceLevel = Math.max(0, Math.min(100, level))
-    this.saveSession(session)
   }
 
   private static saveSession(session: AnonymousSession): void {

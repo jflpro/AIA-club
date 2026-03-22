@@ -1,79 +1,80 @@
 import { useEffect, useState } from 'react'
-import { Shield, AlertTriangle, CheckCircle } from 'lucide-react'
+import { Shield, AlertTriangle, CheckCircle, ShieldAlert } from 'lucide-react'
 import { AnonymousStorageService } from '../../services/anonymousStorage'
 
 export default function VigilanceMeter() {
-  const [level, setLevel] = useState(50)
+  const [level, setLevel] = useState(0)
   const [session, setSession] = useState<any>(null)
 
   useEffect(() => {
     const currentSession = AnonymousStorageService.getCurrentSession()
     if (currentSession) {
       setSession(currentSession)
-      setLevel(currentSession.vigilanceLevel || 50)
+      setLevel(currentSession.vigilanceLevel || 0)
     }
   }, [])
 
   const getLevelColor = () => {
-    if (level >= 80) return 'text-green-600'
-    if (level >= 60) return 'text-yellow-600'
-    return 'text-red-600'
+    if (level >= 80) return 'text-emerald-600'
+    if (level >= 40) return 'text-amber-600'
+    return 'text-rose-600'
   }
 
   const getLevelIcon = () => {
-    if (level >= 80) return <CheckCircle className="w-8 h-8 text-green-600" />
-    if (level >= 60) return <AlertTriangle className="w-8 h-8 text-yellow-600" />
-    return <Shield className="w-8 h-8 text-red-600" />
+    if (level >= 80) return <CheckCircle className="w-8 h-8 text-emerald-600" />
+    if (level >= 40) return <Shield className="w-8 h-8 text-amber-600" />
+    return <ShieldAlert className="w-8 h-8 text-rose-600" />
   }
 
   const getLevelText = () => {
-    if (level >= 80) return 'Expert'
-    if (level >= 60) return 'Intermédiaire'
-    return 'Débutant'
+    if (level >= 80) return 'Pare-feu Humain'
+    if (level >= 40) return 'Vigilant'
+    return 'Vulnérable'
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-bold text-gray-800">Niveau de Vigilance</h3>
-        {getLevelIcon()}
-      </div>
-      
-      <div className="mb-6">
-        <div className="flex justify-between text-xs font-semibold text-gray-500 mb-3 uppercase tracking-wider">
-          <span>Débutant</span>
-          <span className={getLevelColor()}>{getLevelText()}</span>
-          <span>Expert</span>
+    <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 h-full flex flex-col justify-between">
+      <div>
+        <div className="flex items-center justify-between mb-8">
+          <h3 className="text-xl font-black text-gray-900">Vigilance</h3>
+          {getLevelIcon()}
         </div>
         
-        <div className="w-full bg-gray-100 rounded-full h-4 overflow-hidden">
-          <div 
-            className={`h-4 rounded-full transition-all duration-1000 ease-out ${
-              level >= 80 ? 'bg-green-500' : 
-              level >= 60 ? 'bg-yellow-500' : 'bg-red-500'
-            }`}
-            style={{ width: `${level}%` }}
-          />
+        <div className="mb-8">
+          <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
+            <span>Vulnérable</span>
+            <span className={getLevelColor()}>{getLevelText()}</span>
+            <span>Protégé</span>
+          </div>
+          
+          <div className="w-full bg-gray-100 rounded-full h-6 overflow-hidden p-1">
+            <div 
+              className={`h-full rounded-full transition-all duration-1000 ease-out ${
+                level >= 80 ? 'bg-emerald-500' : 
+                level >= 40 ? 'bg-amber-500' : 'bg-rose-500'
+              }`}
+              style={{ width: `${level}%` }}
+            />
+          </div>
         </div>
       </div>
 
-      <div className="text-center mb-4">
-        <span className={`text-4xl font-black ${getLevelColor()}`}>
+      <div className="text-center">
+        <div className={`text-6xl font-black mb-2 ${getLevelColor()}`}>
           {level}%
-        </span>
+        </div>
+        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Niveau de protection</p>
       </div>
 
       {session && (
-        <div className="mt-4 pt-4 border-t border-gray-100">
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <div className="text-gray-600">
-              <p className="font-medium text-gray-400 text-xs uppercase">Modules</p>
-              <p className="text-lg font-bold text-gray-800">{session.completedModules?.length || 0}/15</p>
-            </div>
-            <div className="text-gray-600">
-              <p className="font-medium text-gray-400 text-xs uppercase">Score</p>
-              <p className="text-lg font-bold text-gray-800">{session.totalScore || 0}</p>
-            </div>
+        <div className="mt-8 pt-6 border-t border-gray-100 grid grid-cols-2 gap-4">
+          <div className="text-center">
+            <p className="text-[10px] font-black text-gray-400 uppercase mb-1">Modules</p>
+            <p className="text-xl font-black text-gray-900">{session.completedModules?.length || 0}/15</p>
+          </div>
+          <div className="text-center">
+            <p className="text-[10px] font-black text-gray-400 uppercase mb-1">Score</p>
+            <p className="text-xl font-black text-gray-900">{session.totalScore || 0}</p>
           </div>
         </div>
       )}
