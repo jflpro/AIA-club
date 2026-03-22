@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import { CheckCircle2, XCircle, AlertCircle, Mail, Shield, User, MapPin } from 'lucide-react'
 import { InteractiveSimulation as SimulationType, SimulationOption } from '../../types'
 
@@ -10,6 +10,11 @@ interface Props {
 export default function InteractiveSimulation({ simulation, onComplete }: Props) {
   const [selectedOption, setSelectedOption] = useState<SimulationOption | null>(null)
   const [showFeedback, setShowFeedback] = useState(false)
+
+  // Mélange aléatoire des options à chaque chargement de simulation
+  const shuffledOptions = useMemo(() => {
+    return [...simulation.options].sort(() => Math.random() - 0.5)
+  }, [simulation.id])
 
   const handleSelect = (option: SimulationOption) => {
     if (showFeedback) return
@@ -50,9 +55,9 @@ export default function InteractiveSimulation({ simulation, onComplete }: Props)
         </div>
       </div>
 
-      {/* Options */}
+      {/* Options Mélangées */}
       <div className="grid grid-cols-1 gap-4">
-        {simulation.options.map((option) => (
+        {shuffledOptions.map((option) => (
           <button
             key={option.id}
             onClick={() => handleSelect(option)}
