@@ -10,11 +10,30 @@ export interface Module {
 }
 
 export interface ModuleContent {
-  type: 'text' | 'video' | 'quiz' | 'simulation'
+  type: 'text' | 'quiz' | 'simulation'
   title: string
   content: string
-  media?: string
+  simulation?: InteractiveSimulation
   quiz?: QuizQuestion[]
+}
+
+export interface InteractiveSimulation {
+  id: string
+  type: 'email' | 'social' | 'physical'
+  scenario: string
+  sender?: string // Pour les emails
+  subject?: string // Pour les emails
+  options: SimulationOption[]
+  redFlags?: string[]
+  explanation: string
+}
+
+export interface SimulationOption {
+  id: string
+  text: string
+  feedback: string
+  isCorrect: boolean
+  visualFeedback?: string // Description visuelle pédagogique
 }
 
 export interface QuizQuestion {
@@ -41,14 +60,4 @@ export interface ModuleScore {
   maxScore: number
   completedAt: Date
   attempts: number
-}
-
-export interface EmailSimulation {
-  id: string
-  subject: string
-  sender: string
-  content: string
-  isPhishing: boolean
-  redFlags: string[]
-  explanation: string
 }
