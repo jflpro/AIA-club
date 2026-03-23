@@ -49,33 +49,33 @@ const Index = () => {
   const concepts = [
     {
       id: 1,
-      title: "CERTIFICATION HEBDO",
-      subtitle: "4 certificats en 30 jours",
-      description: "Un certificat chaque semaine. Compétences reconnues. Carrière boostée x100.",
+      title: "WEEKLY CERTIFICATION",
+      subtitle: "4 certificates in 30 days",
+      description: "One certificate every week. Recognized skills. Career boosted x100.",
       icon: <Award className="w-16 h-16" />,
       color: "from-purple-500 to-pink-500",
-      highlight: "98.7% de taux de réussite",
-      stats: "4 Certifications Officielles"
+      highlight: "98.7% success rate",
+      stats: "4 Official Certifications"
     },
     {
       id: 2,
-      title: "TRAINERS D'EXCEPTION",
-      subtitle: "Accompagnement personnalisé",
-      description: "Professeurs experts. Coachs dédiés. Votre succès est notre mission.",
+      title: "ELITE TRAINERS",
+      subtitle: "Personalized coaching",
+      description: "Expert professors. Dedicated coaches. Your success is our mission.",
       icon: <GraduationCap className="w-16 h-16" />,
       color: "from-yellow-500 to-orange-500",
-      highlight: "10+ années d'expérience",
-      stats: "Coachings individuels"
+      highlight: "10+ years experience",
+      stats: "Individual coaching"
     },
     {
       id: 3,
-      title: "COMMUNAUTÉ D'ÉLITE",
-      subtitle: "Échange et motivation",
-      description: "Collegues motivés. Projets réels. Porte ouverte à votre imagination.",
+      title: "ENORMOUS COMMUNITY",
+      subtitle: "Exchange and motivation",
+      description: "Motivated colleagues. Real projects. Open door to your imagination.",
       icon: <Handshake className="w-16 h-16" />,
       color: "from-green-500 to-emerald-500",
-      highlight: "50,000+ membres actifs",
-      stats: "Projets collaboratifs"
+      highlight: "Elite network",
+      stats: "Collaborative projects"
     }
   ];
 
@@ -105,12 +105,6 @@ const Index = () => {
 
   // Composant de l'être humain-AI transformant
   const TransformingBeing = ({ stage }: { stage: number }) => {
-    const parts = [
-      { name: 'tête', count: 1, icon: <Brain className="w-8 h-8" /> },
-      { name: 'bras', count: 2, icon: <Handshake className="w-8 h-8" /> },
-      { name: 'jambe', count: 2, icon: <Zap className="w-8 h-8" /> }
-    ];
-
     const transformations = [
       { heads: 1, arms: 2, legs: 2 },
       { heads: 2, arms: 4, legs: 2 },
@@ -123,13 +117,13 @@ const Index = () => {
 
     return (
       <motion.div
-        className="relative w-64 h-80"
+        className="relative w-80 h-96"
         animate={{ scale: stage === 4 ? 1.1 : 1 }}
         transition={{ duration: 0.5 }}
       >
-        {/* Corps central */}
+        {/* Corps central avec effet pixel */}
         <motion.div
-          className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-32 rounded-3xl flex items-center justify-center ${
+          className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-40 rounded-lg flex items-center justify-center transition-all duration-1000 ${
             stage >= 3 
               ? 'bg-gradient-to-br from-purple-600 to-pink-600 shadow-[0_0_50px_rgba(168,85,247,0.6)]' 
               : 'bg-gradient-to-br from-blue-600 to-indigo-600'
@@ -138,38 +132,57 @@ const Index = () => {
             boxShadow: ["0 0 20px rgba(168,85,247,0.3)", "0 0 60px rgba(168,85,247,0.8)", "0 0 20px rgba(168,85,247,0.3)"]
           } : {}}
           transition={{ repeat: Infinity, duration: 1.5 }}
+          style={{
+            filter: stage >= 3 ? 'contrast(1.2) brightness(1.1)' : 'none',
+            imageRendering: 'pixelated'
+          }}
         >
-          <Cpu className={`w-12 h-12 ${stage >= 3 ? 'text-white' : 'text-blue-200'}`} />
+          <motion.div
+            animate={{ 
+              scale: [1, 1.1, 1],
+              rotate: stage >= 3 ? [0, 360] : 0
+            }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <Cpu className={`w-16 h-16 ${stage >= 3 ? 'text-white' : 'text-blue-200'}`} />
+          </motion.div>
         </motion.div>
 
-        {/* Têtes */}
+        {/* Têtes avec effet pixel */}
         {Array.from({ length: t.heads }).map((_, i) => (
           <motion.div
             key={`head-${i}`}
-            className={`absolute w-14 h-14 rounded-full flex items-center justify-center ${
+            className={`absolute w-20 h-20 rounded-lg flex items-center justify-center transition-all duration-1000 ${
               stage >= 3
                 ? 'bg-gradient-to-br from-purple-500 to-pink-500'
                 : 'bg-gradient-to-br from-blue-500 to-indigo-500'
             }`}
             style={{
               left: '50%',
-              top: i === 0 ? '5%' : `${5 + i * 18}%`,
-              transform: 'translateX(-50%)'
+              top: i === 0 ? '5%' : `${5 + i * 15}%`,
+              transform: 'translateX(-50%)',
+              filter: stage >= 3 ? 'contrast(1.2) brightness(1.1)' : 'none',
+              imageRendering: 'pixelated'
             }}
             animate={stage >= 3 ? {
               boxShadow: ["0 0 10px rgba(168,85,247,0.3)", "0 0 30px rgba(168,85,247,0.7)", "0 0 10px rgba(168,85,247,0.3)"]
             } : {}}
             transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.2 }}
           >
-            <Bot className="w-7 h-7 text-white" />
+            <motion.div
+              animate={{ rotate: stage >= 3 ? [0, 360] : 0 }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <Bot className="w-10 h-10 text-white" />
+            </motion.div>
           </motion.div>
         ))}
 
-        {/* Bras */}
+        {/* Bras avec effet pixel */}
         {Array.from({ length: t.arms }).map((_, i) => (
           <motion.div
             key={`arm-${i}`}
-            className={`absolute w-10 h-20 rounded-full flex items-center justify-center ${
+            className={`absolute w-12 h-24 rounded-lg flex items-center justify-center transition-all duration-1000 ${
               stage >= 3
                 ? 'bg-gradient-to-br from-purple-500 to-pink-500'
                 : 'bg-gradient-to-br from-blue-500 to-indigo-500'
@@ -178,22 +191,29 @@ const Index = () => {
               left: i % 2 === 0 ? '5%' : 'auto',
               right: i % 2 === 1 ? '5%' : 'auto',
               top: '35%',
-              transform: `rotate(${i % 2 === 0 ? -30 + i * 15 : 30 - i * 15}deg)`
+              transform: `rotate(${i % 2 === 0 ? -30 + i * 15 : 30 - i * 15}deg)`,
+              filter: stage >= 3 ? 'contrast(1.2) brightness(1.1)' : 'none',
+              imageRendering: 'pixelated'
             }}
             animate={stage >= 3 ? {
               boxShadow: ["0 0 10px rgba(168,85,247,0.3)", "0 0 30px rgba(168,85,247,0.7)", "0 0 10px rgba(168,85,247,0.3)"]
             } : {}}
             transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.1 }}
           >
-            <Handshake className="w-5 h-5 text-white" />
+            <motion.div
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 1, repeat: Infinity }}
+            >
+              <Handshake className="w-6 h-6 text-white" />
+            </motion.div>
           </motion.div>
         ))}
 
-        {/* Jambes */}
+        {/* Jambes avec effet pixel */}
         {Array.from({ length: t.legs }).map((_, i) => (
           <motion.div
             key={`leg-${i}`}
-            className={`absolute w-8 h-24 rounded-full flex items-center justify-center ${
+            className={`absolute w-10 h-28 rounded-lg flex items-center justify-center transition-all duration-1000 ${
               stage >= 3
                 ? 'bg-gradient-to-br from-purple-500 to-pink-500'
                 : 'bg-gradient-to-br from-blue-500 to-indigo-500'
@@ -201,24 +221,31 @@ const Index = () => {
             style={{
               left: i % 2 === 0 ? '35%' : '55%',
               top: '75%',
-              transform: `rotate(${i % 2 === 0 ? 15 : -15}deg)`
+              transform: `rotate(${i % 2 === 0 ? 15 : -15}deg)`,
+              filter: stage >= 3 ? 'contrast(1.2) brightness(1.1)' : 'none',
+              imageRendering: 'pixelated'
             }}
             animate={stage >= 3 ? {
               boxShadow: ["0 0 10px rgba(168,85,247,0.3)", "0 0 30px rgba(168,85,247,0.7)", "0 0 10px rgba(168,85,247,0.3)"]
             } : {}}
             transition={{ repeat: Infinity, duration: 1.5, delay: i * 0.15 }}
           >
-            <Zap className="w-5 h-5 text-white" />
+            <motion.div
+              animate={{ y: [0, -5, 0] }}
+              transition={{ duration: 0.5, repeat: Infinity }}
+            >
+              <Zap className="w-6 h-6 text-white" />
+            </motion.div>
           </motion.div>
         ))}
 
         {/* Effet de particules quand transformé */}
         {stage >= 3 && (
           <div className="absolute inset-0 overflow-hidden rounded-full">
-            {Array.from({ length: 12 }).map((_, i) => (
+            {Array.from({ length: 20 }).map((_, i) => (
               <motion.div
                 key={`particle-${i}`}
-                className="absolute w-2 h-2 bg-purple-400 rounded-full"
+                className="absolute w-3 h-3 bg-purple-400 rounded-full"
                 style={{
                   left: `${Math.random() * 100}%`,
                   top: `${Math.random() * 100}%`
@@ -226,11 +253,24 @@ const Index = () => {
                 animate={{
                   x: [0, (Math.random() - 0.5) * 100],
                   y: [0, (Math.random() - 0.5) * 100],
-                  opacity: [1, 0]
+                  opacity: [1, 0],
+                  scale: [1, 0]
                 }}
                 transition={{ repeat: Infinity, duration: 2, delay: i * 0.1 }}
               />
             ))}
+          </div>
+        )}
+
+        {/* Effet de pixelisation */}
+        {stage >= 3 && (
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-full animate-pulse" />
+            <motion.div
+              className="absolute inset-0 border-2 border-purple-400 rounded-full"
+              animate={{ opacity: [0.3, 0.8, 0.3] }}
+              transition={{ repeat: Infinity, duration: 1.5 }}
+            />
           </div>
         )}
       </motion.div>
@@ -280,7 +320,7 @@ const Index = () => {
             AIA <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">CLUB</span> <span className="text-yellow-400">NOW</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            Transformedez-vous en expert IA en 30 jours
+            Transform into an AI expert in 30 days
           </p>
         </motion.div>
 
@@ -288,7 +328,7 @@ const Index = () => {
         <div className="flex flex-col md:flex-row items-center justify-center gap-12 mb-12">
           <div className="text-center">
             <p className="text-sm text-gray-400 mb-4 font-bold uppercase tracking-widest">
-              Votre Transformation
+              Your Transformation
             </p>
             <TransformingBeing stage={transformationStage} />
             <div className="mt-4 flex justify-center gap-2">
@@ -302,11 +342,11 @@ const Index = () => {
               ))}
             </div>
             <p className="mt-2 text-xs text-gray-500">
-              {transformationStage === 0 && "Humain"}
-              {transformationStage === 1 && "Éveil"}
-              {transformationStage === 2 && "Évolution"}
+              {transformationStage === 0 && "Human"}
+              {transformationStage === 1 && "Awakening"}
+              {transformationStage === 2 && "Evolution"}
               {transformationStage === 3 && "Transformation"}
-              {transformationStage === 4 && "IA Suprême"}
+              {transformationStage === 4 && "AI Supreme"}
             </p>
           </div>
         </div>
@@ -356,7 +396,7 @@ const Index = () => {
           onClick={handleStartJourney}
           className="group relative bg-gradient-to-r from-purple-600 to-pink-600 text-white px-12 py-6 rounded-3xl font-black text-xl flex items-center gap-3 shadow-2xl hover:shadow-purple-500/25 transition-all duration-300"
         >
-          <span>Commencer la transformation</span>
+          <span>Start Your Transformation</span>
           <motion.div
             animate={{ x: [0, 5, 0] }}
             transition={{ repeat: Infinity, duration: 1.5 }}
@@ -373,10 +413,10 @@ const Index = () => {
           className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
           {[
-            { icon: <Users className="w-8 h-8" />, value: "50K+", label: "Membres actifs" },
-            { icon: <Trophy className="w-8 h-8" />, value: "98.7%", label: "Taux de réussite" },
-            { icon: <Timer className="w-8 h-8" />, value: "30j", label: "Formation intensive" },
-            { icon: <TrendingUp className="w-8 h-8" />, value: "x100", label: "Boost carrière" }
+            { icon: <Users className="w-8 h-8" />, value: "Enormous", label: "Community" },
+            { icon: <Trophy className="w-8 h-8" />, value: "98.7%", label: "Success Rate" },
+            { icon: <Timer className="w-8 h-8" />, value: "30d", label: "Intensive Training" },
+            { icon: <TrendingUp className="w-8 h-8" />, value: "x100", label: "Career Boost" }
           ].map((stat, index) => (
             <motion.div
               key={index}

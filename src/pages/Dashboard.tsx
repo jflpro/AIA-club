@@ -71,8 +71,8 @@ export default function Dashboard() {
   const certifications = [
     {
       id: 1,
-      title: "CERTIFICAT IA FONDAMENTAL",
-      subtitle: "Semaine 1",
+      title: "AI FUNDAMENTAL CERTIFICATE",
+      subtitle: "Week 1",
       icon: <Brain className="w-10 h-10" />,
       color: "from-blue-500 to-cyan-500",
       progress: Math.min(100, (completedModules.length / 4) * 100),
@@ -80,8 +80,8 @@ export default function Dashboard() {
     },
     {
       id: 2,
-      title: "CERTIFICAT IA AVANCÉ",
-      subtitle: "Semaine 2",
+      title: "AI ADVANCED CERTIFICATE",
+      subtitle: "Week 2",
       icon: <Cpu className="w-10 h-10" />,
       color: "from-purple-500 to-pink-500",
       progress: Math.min(100, Math.max(0, (completedModules.length - 4) / 4) * 100),
@@ -89,8 +89,8 @@ export default function Dashboard() {
     },
     {
       id: 3,
-      title: "CERTIFICAT IA EXPERT",
-      subtitle: "Semaine 3",
+      title: "AI EXPERT CERTIFICATE",
+      subtitle: "Week 3",
       icon: <Target className="w-10 h-10" />,
       color: "from-orange-500 to-red-500",
       progress: Math.min(100, Math.max(0, (completedModules.length - 8) / 4) * 100),
@@ -98,8 +98,8 @@ export default function Dashboard() {
     },
     {
       id: 4,
-      title: "CERTIFICAT IA MAÎTRE",
-      subtitle: "Semaine 4",
+      title: "AI MASTER CERTIFICATE",
+      subtitle: "Week 4",
       icon: <Trophy className="w-10 h-10" />,
       color: "from-yellow-400 to-amber-500",
       progress: Math.min(100, Math.max(0, (completedModules.length - 12) / 3) * 100),
@@ -135,7 +135,7 @@ export default function Dashboard() {
         {/* Section Certifications */}
         <div className="mb-12">
           <h2 className="text-3xl font-black text-gray-900 mb-8 text-center">
-            Vos <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">4 Certifications</span>
+            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">4 Certificates</span>
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -185,7 +185,7 @@ export default function Dashboard() {
                   
                   <p className="text-xs text-gray-500">
                     {completedModules.length >= cert.required 
-                      ? '✓ Certificat obtenu !' 
+                      ? '✓ Certificate obtained!' 
                       : `${completedModules.length}/${cert.required} modules`}
                   </p>
                 </motion.div>

@@ -29,16 +29,16 @@ export default function VigilanceMeter() {
   };
 
   const getLevelText = () => {
-    if (level >= 80) return 'IA Maître';
-    if (level >= 40) return 'IA Intermédiaire';
-    return 'IA Novice';
+    if (level >= 80) return 'AI Master';
+    if (level >= 40) return 'AI Intermediate';
+    return 'AI Novice';
   };
 
   return (
     <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 h-full flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-8">
-          <h3 className="text-xl font-black text-gray-900">Vigilance IA</h3>
+          <h3 className="text-xl font-black text-gray-900">AI Vigilance</h3>
           {getLevelIcon()}
         </div>
         
@@ -46,7 +46,7 @@ export default function VigilanceMeter() {
           <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
             <span>Novice</span>
             <span className={getLevelColor()}>{getLevelText()}</span>
-            <span>Maître</span>
+            <span>Master</span>
           </div>
           
           <div className="w-full bg-gray-100 rounded-full h-6 overflow-hidden p-1">
@@ -65,7 +65,7 @@ export default function VigilanceMeter() {
         <div className={`text-6xl font-black mb-2 ${getLevelColor()}`}>
           {level}%
         </div>
-        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Niveau IA</p>
+        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">AI Level</p>
       </div>
 
       {session && (

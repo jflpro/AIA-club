@@ -11,54 +11,6 @@ interface LanguageContextType {
 }
 
 const translations = {
-  fr: {
-    home: "Accueil",
-    dashboard: "Tableau de bord",
-    start: "Commencer",
-    continue: "Continuer",
-    restart: "Recommencer",
-    modules: "Modules de formation",
-    progress: "Votre progression",
-    vigilance: "Niveau de Vigilance",
-    score: "Score total",
-    completion: "Complétion",
-    back: "Retour",
-    next: "Suivant",
-    finish: "Terminer",
-    expert_advice: "Conseil de l'Expert",
-    visual_analysis: "Analyse Visuelle",
-    correct: "Excellent Réflexe !",
-    incorrect: "Attention, Danger !",
-    review: "Revoir les risques",
-    certification: "Test de Certification",
-    min: "min",
-    skip: "Passer l'animation",
-    start_training: "Commencer la formation",
-    target: "CIBLE",
-    solution: "SOLUTION",
-    tech_stops: "La technologie arrête 90% des attaques.",
-    human_stops: "Le Pare-feu Humain arrête le reste.",
-    risk_critical: "Niveau de risque : CRITIQUE",
-    phishing_attack: "C'ÉTAIT UNE ATTAQUE DE PHISHING.",
-    would_click: "CLIQUEZ-VOUS ?",
-    action_required: "ACTION REQUISE SOUS 2 HEURES",
-    security_alert: "Alerte de Sécurité",
-    account_locked: "Votre compte a été verrouillé",
-    suspicious_activity: "Activité suspecte détectée. Vérifiez votre identité immédiatement.",
-    // Landing Stats
-    stat_phishing: "Des cyberattaques commencent par un email de phishing.",
-    stat_anon: "100% Anonyme. Formation conforme RGPD.",
-    stat_modules: "Modules interactifs pour une défense réelle.",
-    // Simulation
-    scenario_immersive: "Scénario Immersif",
-    analyze_situation: "Analysez la situation et choisissez la meilleure action.",
-    from: "De :",
-    subject: "Objet :",
-    excellent_reflex: "Excellent Réflexe !",
-    warning_danger: "Attention, Danger !",
-    expert_tip: "Conseil de l'Expert",
-    visual_feedback: "Analyse Visuelle"
-  },
   en: {
     home: "Home",
     dashboard: "Dashboard",
@@ -106,6 +58,54 @@ const translations = {
     warning_danger: "Warning, Danger!",
     expert_tip: "Expert Tip",
     visual_feedback: "Visual Analysis"
+  },
+  fr: {
+    home: "Accueil",
+    dashboard: "Tableau de bord",
+    start: "Commencer",
+    continue: "Continuer",
+    restart: "Recommencer",
+    modules: "Modules de formation",
+    progress: "Votre progression",
+    vigilance: "Niveau de Vigilance",
+    score: "Score total",
+    completion: "Complétion",
+    back: "Retour",
+    next: "Suivant",
+    finish: "Terminer",
+    expert_advice: "Conseil de l'Expert",
+    visual_analysis: "Analyse Visuelle",
+    correct: "Excellent Réflexe !",
+    incorrect: "Attention, Danger !",
+    review: "Revoir les risques",
+    certification: "Test de Certification",
+    min: "min",
+    skip: "Passer l'animation",
+    start_training: "Commencer la formation",
+    target: "CIBLE",
+    solution: "SOLUTION",
+    tech_stops: "La technologie arrête 90% des attaques.",
+    human_stops: "Le Pare-feu Humain arrête le reste.",
+    risk_critical: "Niveau de risque : CRITIQUE",
+    phishing_attack: "C'ÉTAIT UNE ATTAQUE DE PHISHING.",
+    would_click: "CLIQUEZ-VOUS ?",
+    action_required: "ACTION REQUISE SOUS 2 HEURES",
+    security_alert: "Alerte de Sécurité",
+    account_locked: "Votre compte a été verrouillé",
+    suspicious_activity: "Activité suspecte détectée. Vérifiez votre identité immédiatement.",
+    // Landing Stats
+    stat_phishing: "Des cyberattaques commencent par un email de phishing.",
+    stat_anon: "100% Anonyme. Formation conforme RGPD.",
+    stat_modules: "Modules interactifs pour une défense réelle.",
+    // Simulation
+    scenario_immersive: "Scénario Immersif",
+    analyze_situation: "Analysez la situation et choisissez la meilleure action.",
+    from: "De :",
+    subject: "Objet :",
+    excellent_reflex: "Excellent Réflexe !",
+    warning_danger: "Attention, Danger !",
+    expert_tip: "Conseil de l'Expert",
+    visual_feedback: "Analyse Visuelle"
   },
   de: {
     home: "Startseite",
@@ -162,7 +162,7 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>(() => {
     const saved = localStorage.getItem('aia_language');
-    return (saved as Language) || 'fr';
+    return (saved as Language) || 'en'; // Default to English
   });
 
   useEffect(() => {
@@ -170,7 +170,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   }, [language]);
 
   const t = (key: string) => {
-    return translations[language][key as keyof typeof translations['fr']] || key;
+    return translations[language][key as keyof typeof translations['en']] || key;
   };
 
   return (
