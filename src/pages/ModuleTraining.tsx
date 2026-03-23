@@ -11,7 +11,7 @@ import { useLanguage } from '../context/LanguageContext';
 export default function ModuleTraining() {
   const { moduleId } = useParams<{ moduleId: string }>();
   const navigate = useNavigate();
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   
   const [currentModule, setCurrentModule] = useState<any>(null);
   const [currentContentIndex, setCurrentContentIndex] = useState(0);
@@ -65,7 +65,7 @@ export default function ModuleTraining() {
           <div className="flex items-center py-4">
             <Link to="/dashboard" className="flex items-center text-sm font-bold text-gray-500 hover:text-gray-900 mr-4">
               <ArrowLeft className="w-5 h-5 mr-2" />
-              {language === 'fr' ? 'Retour' : language === 'de' ? 'Zurück' : 'Back'}
+              {t('back')}
             </Link>
             <div className="h-4 w-px bg-gray-200 mx-4" />
             <span className="text-sm font-black text-gray-900 uppercase tracking-widest">
@@ -79,7 +79,7 @@ export default function ModuleTraining() {
         {/* Progress Bar */}
         <div className="mb-12">
           <div className="flex justify-between text-xs font-black text-gray-400 uppercase tracking-widest mb-3">
-            <span>{language === 'fr' ? 'Progression' : language === 'de' ? 'Fortschritt' : 'Progress'}</span>
+            <span>{t('progress')}</span>
             <span className="text-blue-600">{Math.round(progressPercentage)}%</span>
           </div>
           <div className="h-3 w-full bg-gray-200 rounded-full overflow-hidden p-1">
@@ -109,7 +109,7 @@ export default function ModuleTraining() {
                 onClick={() => setStepCompleted(true)} 
                 className="bg-blue-600 text-white px-12 py-5 rounded-2xl font-black text-xl hover:bg-blue-700 transition-all shadow-xl hover:shadow-blue-200 active:scale-95"
               >
-                {language === 'fr' ? 'Continuer' : language === 'de' ? 'Fortsetzen' : 'Continue'}
+                {t('continue')}
               </button>
             </div>
           )}
@@ -141,14 +141,11 @@ export default function ModuleTraining() {
               {lastResult === 'incorrect' ? (
                 <>
                   <RotateCcw className="w-6 h-6 mr-3" />
-                  {language === 'fr' ? 'Revoir' : language === 'de' ? 'Wiederholen' : 'Review'}
+                  {t('review')}
                 </>
               ) : (
                 <>
-                  {isLastContent ? 
-                    (language === 'fr' ? 'Terminer' : language === 'de' ? 'Beenden' : 'Finish') : 
-                    (language === 'fr' ? 'Suivant' : language === 'de' ? 'Weiter' : 'Next')
-                  }
+                  {isLastContent ? t('finish') : t('next')}
                   <ChevronRight className="w-7 h-7 ml-2" />
                 </>
               )}

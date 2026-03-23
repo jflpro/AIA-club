@@ -12,7 +12,7 @@ interface Props {
 export default function InteractiveSimulation({ simulation, onComplete }: Props) {
   const [selectedOption, setSelectedOption] = useState<any | null>(null)
   const [showFeedback, setShowFeedback] = useState(false)
-  const { language } = useLanguage()
+  const { t, language } = useLanguage()
 
   // Shuffle options only once when the component mounts or simulation changes
   const shuffledOptions = useMemo(() => {
@@ -23,7 +23,7 @@ export default function InteractiveSimulation({ simulation, onComplete }: Props)
     if (showFeedback) return
     setSelectedOption(option)
     setShowFeedback(true)
-    onComplete(option.isCorrect ? 100 : 100)
+    onComplete(option.isCorrect ? 100 : 0, 100)
   }
 
   const getIcon = () => {
@@ -40,30 +40,20 @@ export default function InteractiveSimulation({ simulation, onComplete }: Props)
       <div className="flex items-center space-x-4 mb-6">
         <div className="p-3 bg-gray-100 rounded-2xl">{getIcon()}</div>
         <div>
-          <h3 className="text-xl font-black text-gray-900">
-            {language === 'fr' ? 'Scénario Immersif' : language === 'de' ? 'Immersives Szenario' : 'Immersive Scenario'}
-          </h3>
-          <p className="text-gray-500 text-sm">
-            {language === 'fr' ? 'Analysez la situation et choisissez la meilleure action.' : 
-             language === 'de' ? 'Analysieren Sie die Situation und wählen Sie die beste Aktion.' : 
-             'Analyze the situation and choose the best action.'}
-          </p>
+          <h3 className="text-xl font-black text-gray-900">{t('scenario_immersive')}</h3>
+          <p className="text-gray-500 text-sm">{t('analyze_situation')}</p>
         </div>
       </div>
 
       <div className="bg-white border-2 border-gray-100 rounded-3xl overflow-hidden shadow-sm">
         {simulation.type === 'email' && (
           <div className="bg-gray-50 p-4 border-b border-gray-100 text-sm">
-            <div className="flex mb-2">
-              <span className="w-16 text-gray-400 font-bold">
-                {language === 'fr' ? 'De :' : language === 'de' ? 'Von:' : 'From:'}
-              </span> 
+            <div className="flex mb-1">
+              <span className="w-16 text-gray-400 font-bold">{t('from')}</span> 
               <span className="font-mono text-blue-600">{simulation.sender}</span>
             </div>
             <div className="flex">
-              <span className="w-16 text-gray-400 font-bold">
-                {language === 'fr' ? 'Objet :' : language === 'de' ? 'Betreff:' : 'Subject:'}
-              </span> 
+              <span className="w-16 text-gray-400 font-bold">{t('subject')}</span> 
               <span className="font-bold">{simulation.subject[language]}</span>
             </div>
           </div>
@@ -119,10 +109,7 @@ export default function InteractiveSimulation({ simulation, onComplete }: Props)
             }`} />
             <div>
               <h4 className="text-xl font-black mb-2">
-                {selectedOption?.isCorrect ? 
-                  (language === 'fr' ? 'Excellent Réflexe !' : language === 'de' ? 'Hervorragender Reflex!' : 'Excellent Reflex!') : 
-                  (language === 'fr' ? 'Attention, Danger !' : language === 'de' ? 'Achtung, Gefahr!' : 'Warning, Danger!')
-                }
+                {selectedOption?.isCorrect ? t('excellent_reflex') : t('warning_danger')}
               </h4>
               <p className="text-gray-200 mb-6 leading-relaxed">
                 {selectedOption?.feedback[language]}
@@ -131,7 +118,7 @@ export default function InteractiveSimulation({ simulation, onComplete }: Props)
               <div className="space-y-4">
                 <div className="bg-white/10 p-5 rounded-2xl border border-white/10">
                   <p className="text-xs font-black text-blue-300 uppercase tracking-widest mb-2">
-                    {language === 'fr' ? 'Analyse Visuelle' : language === 'de' ? 'Visuelle Analyse' : 'Visual Analysis'}
+                    {t('visual_feedback')}
                   </p>
                   <p className="text-white font-medium">
                     {selectedOption?.visualFeedback[language]}
@@ -140,7 +127,7 @@ export default function InteractiveSimulation({ simulation, onComplete }: Props)
 
                 <div className="bg-black/20 p-5 rounded-2xl border border-white/5">
                   <p className="text-xs font-black text-amber-300 uppercase tracking-widest mb-2">
-                    {language === 'fr' ? 'Conseil de l\'Expert' : language === 'de' ? 'Expertenrat' : 'Expert Tip'}
+                    {t('expert_tip')}
                   </p>
                   <p className="text-gray-300 italic">
                     {simulation.explanation[language]}
