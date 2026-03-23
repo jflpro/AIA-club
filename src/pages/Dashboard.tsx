@@ -20,7 +20,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { LanguageSelector } from '../components/LanguageSelector';
 
 export default function Dashboard() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [session, setSession] = useState<any>(null);
   const [completedModules, setCompletedModules] = useState<string[]>([]);
   const navigate = useNavigate();
@@ -118,8 +118,8 @@ export default function Dashboard() {
                     </div>
                     {isCompleted && <CheckCircle2 className="w-5 h-5 text-green-600" />}
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{module.title}</h3>
-                  <p className="text-gray-600 text-sm mb-4">{module.description}</p>
+                  <h3 className="font-semibold text-gray-900 mb-2">{module.title[language]}</h3>
+                  <p className="text-gray-600 text-sm mb-4">{module.description[language]}</p>
                   <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
                     <span className="flex items-center"><Clock className="w-4 h-4 mr-1" />{module.estimatedTime} {t('min')}</span>
                     <span className="capitalize">{module.difficulty}</span>
