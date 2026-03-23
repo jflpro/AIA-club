@@ -37,7 +37,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { LanguageSelector } from '../components/LanguageSelector';
 
 export default function Dashboard() {
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
   const [session, setSession] = useState<any>(null);
   const [completedModules, setCompletedModules] = useState<string[]>([]);
   const navigate = useNavigate();
@@ -122,7 +122,7 @@ export default function Dashboard() {
             </div>
             <nav className="flex items-center space-x-4">
               <Link to="/" className="text-sm font-bold text-gray-600 hover:text-gray-900">
-                {t('home')}
+                {language === 'fr' ? 'Accueil' : language === 'de' ? 'Startseite' : 'Home'}
               </Link>
               <LanguageSelector />
             </nav>
@@ -198,10 +198,12 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow p-6">
-              <h2 className="text-xl font-semibold mb-4">{t('progress')}</h2>
+              <h2 className="text-xl font-semibold mb-4">
+                {language === 'fr' ? 'Votre progression' : language === 'de' ? 'Ihr Fortschritt' : 'Your Progress'}
+              </h2>
               <div className="mb-6">
                 <div className="flex justify-between text-sm text-gray-600 mb-2">
-                  <span>{t('completion')}</span>
+                  <span>{language === 'fr' ? 'Complétion' : language === 'de' ? 'Abschluss' : 'Completion'}</span>
                   <span>{completedModules.length}/{modules.length} modules</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-3">
@@ -214,11 +216,15 @@ export default function Dashboard() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-4 bg-purple-50 rounded-lg">
                   <div className="text-2xl font-bold text-purple-600">{session.totalScore || 0}</div>
-                  <div className="text-sm text-gray-600">{t('score')}</div>
+                  <div className="text-sm text-gray-600">
+                    {language === 'fr' ? 'Score total' : language === 'de' ? 'Gesamtpunktzahl' : 'Total Score'}
+                  </div>
                 </div>
                 <div className="text-center p-4 bg-green-50 rounded-lg">
                   <div className="text-2xl font-bold text-green-600">{Math.round(getProgressPercentage())}%</div>
-                  <div className="text-sm text-gray-600">{t('completion')}</div>
+                  <div className="text-sm text-gray-600">
+                    {language === 'fr' ? 'Complétion' : language === 'de' ? 'Abschluss' : 'Completion'}
+                  </div>
                 </div>
               </div>
             </div>
@@ -228,7 +234,9 @@ export default function Dashboard() {
 
         {/* Modules Grid */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-semibold mb-6">{t('modules')}</h2>
+          <h2 className="text-xl font-semibold mb-6">
+            {language === 'fr' ? 'Modules de formation' : language === 'de' ? 'Schulungsmodule' : 'Training Modules'}
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {modules.map((module) => {
               const isCompleted = completedModules.includes(module.id);
@@ -240,14 +248,23 @@ export default function Dashboard() {
                     </div>
                     {isCompleted && <CheckCircle2 className="w-5 h-5 text-green-600" />}
                   </div>
+
                   <h3 className="font-semibold text-gray-900 mb-2">{module.title[language]}</h3>
                   <p className="text-gray-600 text-sm mb-4">{module.description[language]}</p>
+                  
                   <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <span className="flex items-center"><Clock className="w-4 h-4 mr-1" />{module.estimatedTime} {t('min')}</span>
+                    <span className="flex items-center">
+                      <Clock className="w-4 h-4 mr-1" />
+                      {module.estimatedTime} {language === 'fr' ? 'min' : language === 'de' ? 'Min' : 'min'}
+                    </span>
                     <span className="capitalize">{module.difficulty}</span>
                   </div>
+
                   <Link to={`/module/${module.id}`} className="w-full bg-purple-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-purple-700 transition-colors flex items-center justify-center">
-                    {isCompleted ? t('restart') : t('start')}
+                    {isCompleted ? 
+                      (language === 'fr' ? 'Revoir' : language === 'de' ? 'Wiederholen' : 'Restart') : 
+                      (language === 'fr' ? 'Commencer' : language === 'de' ? 'Starten' : 'Start')
+                    }
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </div>

@@ -3,8 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import { Shield, AlertTriangle, CheckCircle, ShieldAlert } from 'lucide-react';
 import { AnonymousStorageService } from '../../services/anonymousStorage';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function VigilanceMeter() {
+  const { language } = useLanguage();
   const [level, setLevel] = useState(0);
   const [session, setSession] = useState<any>(null);
 
