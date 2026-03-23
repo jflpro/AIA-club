@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import SimpleCyberpunk from '../components/SimpleCyberpunk';
+import CyberpunkInterface from '../components/CyberpunkInterface';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -17,7 +17,7 @@ const Index = () => {
 
   return (
     <div className={`transition-all duration-1000 ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
-      <SimpleCyberpunk onStart={handleStartFormation} />
+      <CyberpunkInterface onStart={handleStartFormation} />
     </div>
   );
 };
