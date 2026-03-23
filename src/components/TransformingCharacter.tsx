@@ -62,12 +62,12 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
 
   const currentStage = stages[stage] || stages[0];
 
-  // Pixel art character with proper anatomy
+  // Pixel art character with proper anatomy - VRAI PIXEL ART
   const PixelHead = ({ index, total }: { index: number; total: number }) => {
     const angle = (index / total) * 360;
-    const radius = total === 1 ? 0 : 40;
+    const radius = total === 1 ? 0 : 35;
     const x = Math.cos((angle * Math.PI) / 180) * radius;
-    const y = Math.sin((angle * Math.PI) / 180) * radius - 60;
+    const y = Math.sin((angle * Math.PI) / 180) * radius - 50;
 
     return (
       <motion.div
@@ -81,7 +81,7 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: index * 0.1, type: "spring", stiffness: 200 }}
       >
-        {/* Head pixel art */}
+        {/* Tête en pixel art - VRAI PIXEL PAR PIXEL */}
         <div 
           className="relative"
           style={{ 
@@ -89,26 +89,28 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
             height: `${pixelSize * 8}px`,
             backgroundColor: currentStage.colors.primary,
             imageRendering: 'pixelated',
-            boxShadow: currentStage.glow ? `0 0 ${pixelSize * 4}px ${currentStage.colors.accent}` : 'none'
+            boxShadow: currentStage.glow ? `0 0 ${pixelSize * 3}px ${currentStage.colors.accent}` : 'none'
           }}
         >
-          {/* Eyes */}
+          {/* Yeux pixels */}
           <div className="absolute" style={{ 
             left: `${pixelSize * 2}px`, 
             top: `${pixelSize * 2}px`,
             width: `${pixelSize}px`,
             height: `${pixelSize}px`,
-            backgroundColor: '#FFFFFF'
+            backgroundColor: '#FFFFFF',
+            imageRendering: 'pixelated'
           }} />
           <div className="absolute" style={{ 
             left: `${pixelSize * 5}px`, 
             top: `${pixelSize * 2}px`,
             width: `${pixelSize}px`,
             height: `${pixelSize}px`,
-            backgroundColor: '#FFFFFF'
+            backgroundColor: '#FFFFFF',
+            imageRendering: 'pixelated'
           }} />
           
-          {/* AI interface elements for transformed stages */}
+          {/* Interface AI pour stades avancés */}
           {stage >= 3 && (
             <>
               <div className="absolute" style={{
@@ -117,7 +119,8 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
                 width: `${pixelSize * 2}px`,
                 height: `${pixelSize}px`,
                 backgroundColor: currentStage.colors.accent,
-                animation: 'pulse 1s infinite'
+                animation: 'pulse 1s infinite',
+                imageRendering: 'pixelated'
               }} />
               <div className="absolute" style={{
                 left: `${pixelSize * 5}px`,
@@ -125,7 +128,8 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
                 width: `${pixelSize * 2}px`,
                 height: `${pixelSize}px`,
                 backgroundColor: currentStage.colors.accent,
-                animation: 'pulse 1s infinite 0.5s'
+                animation: 'pulse 1s infinite 0.5s',
+                imageRendering: 'pixelated'
               }} />
             </>
           )}
@@ -141,27 +145,28 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
       animate={{ scale: 1 }}
       transition={{ type: "spring", stiffness: 150 }}
     >
-      {/* Main torso */}
+      {/* Torse principal - ANATOMIE CORRECTE */}
       <div 
         style={{ 
           width: `${pixelSize * 12}px`, 
           height: `${pixelSize * 16}px`,
           backgroundColor: currentStage.colors.primary,
           imageRendering: 'pixelated',
-          boxShadow: currentStage.glow ? `0 0 ${pixelSize * 6}px ${currentStage.colors.accent}` : 'none'
+          boxShadow: currentStage.glow ? `0 0 ${pixelSize * 4}px ${currentStage.colors.accent}` : 'none'
         }}
         className="relative"
       >
-        {/* Chest details */}
+        {/* Détail thoracique */}
         <div className="absolute" style={{
           left: `${pixelSize * 2}px`,
           top: `${pixelSize * 2}px`,
           width: `${pixelSize * 8}px`,
           height: `${pixelSize * 4}px`,
-          backgroundColor: currentStage.colors.secondary
+          backgroundColor: currentStage.colors.secondary,
+          imageRendering: 'pixelated'
         }} />
         
-        {/* AI core for transformed stages */}
+        {/* Cœur IA pour stades transformés */}
         {stage >= 3 && (
           <motion.div
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -169,10 +174,11 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
             transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
           >
             <div style={{
-              width: `${pixelSize * 4}px`,
-              height: `${pixelSize * 4}px`,
+              width: `${pixelSize * 3}px`,
+              height: `${pixelSize * 3}px`,
               backgroundColor: currentStage.colors.accent,
-              borderRadius: '50%'
+              borderRadius: '50%',
+              imageRendering: 'pixelated'
             }} />
           </motion.div>
         )}
@@ -183,50 +189,59 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
   const PixelArm = ({ index, total }: { index: number; total: number }) => {
     const side = index % 2 === 0 ? 'left' : 'right';
     const armIndex = Math.floor(index / 2);
-    const verticalOffset = armIndex * 20;
+    const verticalOffset = armIndex * 15;
     
     return (
       <motion.div
         className="absolute"
         style={{
-          [side]: `${10 + armIndex * 8}%`,
-          top: `${30 + verticalOffset}%`,
+          [side]: '15%',
+          top: `calc(35% + ${verticalOffset}px)`,
           transformOrigin: side === 'left' ? 'left center' : 'right center'
         }}
         initial={{ scale: 0, rotate: side === 'left' ? -45 : 45 }}
         animate={{ 
           scale: 1, 
-          rotate: side === 'left' ? -15 - armIndex * 5 : 15 + armIndex * 5 
+          rotate: side === 'left' ? -20 - armIndex * 10 : 20 + armIndex * 10 
         }}
         transition={{ delay: index * 0.1, type: "spring", stiffness: 180 }}
       >
-        {/* Upper arm */}
+        {/* Épaule - connectée au torse */}
         <div style={{
-          width: `${pixelSize * 6}px`,
-          height: `${pixelSize * 8}px`,
+          width: `${pixelSize * 4}px`,
+          height: `${pixelSize * 6}px`,
           backgroundColor: currentStage.colors.primary,
           imageRendering: 'pixelated'
         }} />
         
-        {/* Forearm */}
+        {/* Bras (biceps) */}
         <div style={{
-          width: `${pixelSize * 4}px`,
-          height: `${pixelSize * 6}px`,
+          width: `${pixelSize * 3}px`,
+          height: `${pixelSize * 8}px`,
           backgroundColor: currentStage.colors.secondary,
           marginTop: `${pixelSize}px`,
-          marginLeft: side === 'left' ? `${pixelSize}px` : 'auto',
-          marginRight: side === 'right' ? `${pixelSize}px` : 'auto',
+          marginLeft: side === 'left' ? `${pixelSize * 0.5}px` : 'auto',
+          marginRight: side === 'right' ? `${pixelSize * 0.5}px` : 'auto',
           imageRendering: 'pixelated'
         }} />
         
-        {/* Hand */}
+        {/* Avant-bras */}
         <div style={{
           width: `${pixelSize * 3}px`,
+          height: `${pixelSize * 6}px`,
+          backgroundColor: currentStage.colors.primary,
+          marginTop: `${pixelSize}px`,
+          imageRendering: 'pixelated'
+        }} />
+        
+        {/* Main - connectée à l'avant-bras */}
+        <div style={{
+          width: `${pixelSize * 2}px`,
           height: `${pixelSize * 3}px`,
           backgroundColor: currentStage.colors.accent,
           marginTop: `${pixelSize}px`,
-          marginLeft: side === 'left' ? `${pixelSize * 1.5}px` : 'auto',
-          marginRight: side === 'right' ? `${pixelSize * 1.5}px` : 'auto',
+          marginLeft: side === 'left' ? `${pixelSize * 0.5}px` : 'auto',
+          marginRight: side === 'right' ? `${pixelSize * 0.5}px` : 'auto',
           imageRendering: 'pixelated',
           animation: stage >= 3 ? 'pulse 1.5s infinite' : 'none'
         }} />
@@ -235,46 +250,66 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
   };
 
   const PixelLeg = ({ index, total }: { index: number; total: number }) => {
-    const spread = total === 2 ? 25 : 15;
+    const spread = total === 2 ? 20 : 12;
     const horizontalOffset = (index - (total - 1) / 2) * spread;
     
     return (
       <motion.div
         className="absolute"
         style={{
-          left: `calc(50% + ${horizontalOffset}%)`,
-          bottom: '5%',
+          left: `calc(50% + ${horizontalOffset}px)`,
+          bottom: '8%',
           transform: 'translateX(-50%)'
         }}
         initial={{ scale: 0, y: 20 }}
         animate={{ scale: 1, y: 0 }}
         transition={{ delay: index * 0.15, type: "spring", stiffness: 160 }}
       >
-        {/* Thigh */}
+        {/* Hanche - connectée au bassin */}
         <div style={{
-          width: `${pixelSize * 6}px`,
-          height: `${pixelSize * 10}px`,
+          width: `${pixelSize * 5}px`,
+          height: `${pixelSize * 6}px`,
           backgroundColor: currentStage.colors.primary,
           imageRendering: 'pixelated'
         }} />
         
-        {/* Shin */}
+        {/* Cuisse */}
         <div style={{
           width: `${pixelSize * 4}px`,
-          height: `${pixelSize * 8}px`,
+          height: `${pixelSize * 10}px`,
           backgroundColor: currentStage.colors.secondary,
+          marginTop: `${pixelSize}px`,
+          marginLeft: `${pixelSize * 0.5}px`,
+          imageRendering: 'pixelated'
+        }} />
+        
+        {/* Genou */}
+        <div style={{
+          width: `${pixelSize * 4}px`,
+          height: `${pixelSize * 2}px`,
+          backgroundColor: currentStage.colors.accent,
+          marginTop: `${pixelSize}px`,
+          marginLeft: `${pixelSize * 0.5}px`,
+          imageRendering: 'pixelated'
+        }} />
+        
+        {/* Tibia */}
+        <div style={{
+          width: `${pixelSize * 3}px`,
+          height: `${pixelSize * 8}px`,
+          backgroundColor: currentStage.colors.primary,
           marginTop: `${pixelSize}px`,
           marginLeft: `${pixelSize}px`,
           imageRendering: 'pixelated'
         }} />
         
-        {/* Foot */}
+        {/* Pied - connecté au tibia */}
         <div style={{
-          width: `${pixelSize * 6}px`,
+          width: `${pixelSize * 5}px`,
           height: `${pixelSize * 3}px`,
           backgroundColor: currentStage.colors.accent,
           marginTop: `${pixelSize}px`,
-          marginLeft: '0',
+          marginLeft: `${pixelSize * 0.5}px`,
           imageRendering: 'pixelated'
         }} />
       </motion.div>
@@ -282,14 +317,14 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
   };
 
   return (
-    <div className="relative" style={{ width: '300px', height: '400px' }}>
-      {/* Background glow effect for transformed stages */}
+    <div className="relative" style={{ width: '280px', height: '380px' }}>
+      {/* Effet de lueur d'arrière-plan pour les stades transformés */}
       {currentStage.glow && (
         <motion.div
           className="absolute inset-0 rounded-full"
           style={{
             background: `radial-gradient(circle, ${currentStage.colors.accent}20 0%, transparent 70%)`,
-            filter: 'blur(20px)'
+            filter: 'blur(15px)'
           }}
           animate={{
             opacity: [0.5, 0.8, 0.5],
@@ -299,41 +334,42 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
         />
       )}
       
-      {/* Character container */}
+      {/* Conteneur du personnage */}
       <div className="absolute inset-0">
-        {/* Torso */}
+        {/* Torse - centre du corps */}
         <PixelTorso />
         
-        {/* Heads */}
+        {/* Têtes - positionnées autour du cou */}
         {Array.from({ length: currentStage.heads }).map((_, i) => (
           <PixelHead key={`head-${i}`} index={i} total={currentStage.heads} />
         ))}
         
-        {/* Arms */}
+        {/* Bras - connectés aux épaules */}
         {Array.from({ length: currentStage.arms }).map((_, i) => (
           <PixelArm key={`arm-${i}`} index={i} total={currentStage.arms} />
         ))}
         
-        {/* Legs */}
+        {/* Jambes - connectées au bassin */}
         {Array.from({ length: currentStage.legs }).map((_, i) => (
           <PixelLeg key={`leg-${i}`} index={i} total={currentStage.legs} />
         ))}
         
-        {/* Particle effects for AI stages */}
+        {/* Effets de particules pour les stades IA */}
         {stage >= 3 && (
           <div className="absolute inset-0 pointer-events-none">
-            {Array.from({ length: 15 }).map((_, i) => (
+            {Array.from({ length: 12 }).map((_, i) => (
               <motion.div
                 key={`particle-${i}`}
                 className="absolute w-1 h-1 rounded-full"
                 style={{
                   backgroundColor: currentStage.colors.accent,
                   left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`
+                  top: `${Math.random() * 100}%`,
+                  imageRendering: 'pixelated'
                 }}
                 animate={{
-                  x: [0, (Math.random() - 0.5) * 50],
-                  y: [0, (Math.random() - 0.5) * 50],
+                  x: [0, (Math.random() - 0.5) * 40],
+                  y: [0, (Math.random() - 0.5) * 40],
                   opacity: [0, 1, 0]
                 }}
                 transition={{
@@ -347,7 +383,7 @@ const TransformingCharacter: React.FC<TransformingCharacterProps> = ({ stage, si
         )}
       </div>
       
-      {/* Stage name */}
+      {/* Nom du stade */}
       <motion.div
         className="absolute bottom-0 left-1/2 -translate-x-1/2 text-center"
         initial={{ opacity: 0 }}

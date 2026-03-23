@@ -21,22 +21,19 @@ import {
   Lightbulb,
   Award,
   Handshake,
-  Eye,
-  Hexagon,
-  Bot,
-  Layers,
   Code,
-  Palette,
-  Megaphone,
+  Bot,
+  Database,
   Globe,
   Briefcase,
-  GraduationCap,
-  Heart,
-  Shield,
-  Infinity,
-  Atom,
-  DNA,
-  Microscope
+  Layers,
+  Megaphone,
+  Wrench,
+  Settings,
+  Workflow,
+  Terminal,
+  GitBranch,
+  Zap as Lightning
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import TransformingCharacter from '../components/TransformingCharacter';
@@ -78,6 +75,18 @@ const Index = () => {
       highlight: "Elite network",
       stats: "Collaborative projects"
     }
+  ];
+
+  // Compétences acquises
+  const skills = [
+    { name: "Prompt Engineering", icon: <Terminal className="w-8 h-8" />, color: "from-cyan-400 to-blue-500" },
+    { name: "Automation", icon: <Workflow className="w-8 h-8" />, color: "from-green-400 to-emerald-500" },
+    { name: "Agent Building", icon: <Bot className="w-8 h-8" />, color: "from-purple-400 to-pink-500" },
+    { name: "App Building", icon: <Code className="w-8 h-8" />, color: "from-orange-400 to-red-500" },
+    { name: "Portfolio Building", icon: <Briefcase className="w-8 h-8" />, color: "from-yellow-400 to-orange-500" },
+    { name: "Web Development", icon: <Globe className="w-8 h-8" />, color: "from-indigo-400 to-purple-500" },
+    { name: "Database Management", icon: <Database className="w-8 h-8" />, color: "from-teal-400 to-cyan-500" },
+    { name: "AI Integration", icon: <Brain className="w-8 h-8" />, color: "from-rose-400 to-pink-500" }
   ];
 
   // Animation de transformation
@@ -129,7 +138,7 @@ const Index = () => {
 
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         
-        {/* Header */}
+        {/* Header avec AIA CLUB NOW !!! */}
         <motion.div
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -143,12 +152,43 @@ const Index = () => {
           >
             <Sparkles className="w-12 h-12 text-yellow-400" />
           </motion.div>
-          <h1 className="text-5xl md:text-7xl font-black text-white mb-4 tracking-tighter">
-            AIA <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">CLUB</span> <span className="text-yellow-400">NOW</span>
+          <h1 className="text-6xl md:text-8xl font-black text-white mb-4 tracking-tighter">
+            AIA <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">CLUB</span> <span className="text-yellow-400">NOW</span> !!!
           </h1>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">
             Transform into an AI expert in 30 days
           </p>
+        </motion.div>
+
+        {/* Compétences acquises */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mb-12 w-full max-w-6xl"
+        >
+          <h2 className="text-3xl font-black text-white text-center mb-8 tracking-tighter">
+            ACQUIRED COMPETENCIES
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {skills.map((skill, index) => (
+              <motion.div
+                key={skill.name}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 text-center group hover:border-green-400/50 transition-all duration-300"
+              >
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${skill.color} flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300`}>
+                  {skill.icon}
+                </div>
+                <h3 className="text-white font-black text-sm uppercase tracking-wider">
+                  {skill.name}
+                </h3>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
 
         {/* Transformation Display */}
@@ -162,8 +202,8 @@ const Index = () => {
               {[0, 1, 2, 3, 4].map((i) => (
                 <motion.div
                   key={i}
-                  className={`w-3 h-3 rounded-full transition-all ${
-                    transformationStage >= i ? 'bg-purple-500 shadow-lg shadow-purple-500/50' : 'bg-gray-600'
+                  className={`w-2 h-2 rounded-full transition-all ${
+                    transformationStage >= i ? 'bg-green-400 shadow-lg shadow-green-400/50' : 'bg-gray-600'
                   }`}
                   whileHover={{ scale: 1.2 }}
                 />
@@ -178,6 +218,55 @@ const Index = () => {
             </p>
           </div>
         </div>
+
+        {/* Barre de progression néon */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.5 }}
+          className="w-full max-w-4xl mb-12"
+        >
+          <div className="bg-black/40 backdrop-blur-lg rounded-3xl p-8 border-2 border-green-400/30">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-black text-white tracking-tighter">
+                TRANSFORMATION PROGRESS
+              </h3>
+              <div className="text-green-400 font-black text-3xl">
+                {Math.round((transformationStage / 4) * 100)}%
+              </div>
+            </div>
+            
+            <div className="relative">
+              <div className="w-full h-8 bg-gray-800/50 rounded-full overflow-hidden border-2 border-gray-700">
+                <motion.div
+                  className="h-full bg-gradient-to-r from-green-400 via-green-300 to-white rounded-full relative overflow-hidden"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${(transformationStage / 4) * 100}%` }}
+                  transition={{ duration: 1, ease: "easeOut" }}
+                  style={{
+                    boxShadow: '0 0 20px rgba(34, 197, 94, 0.8), 0 0 40px rgba(34, 197, 94, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.3)'
+                  }}
+                >
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                    animate={{ x: ['-100%', '100%'] }}
+                    transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
+                  />
+                </motion.div>
+              </div>
+              
+              <div className="flex justify-between mt-4">
+                {['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'].map((stage, i) => (
+                  <div key={i} className={`text-xs font-black uppercase tracking-wider ${
+                    transformationStage >= i ? 'text-green-400' : 'text-gray-500'
+                  }`}>
+                    {stage}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Concept Carousel */}
         <div className="max-w-4xl w-full mb-12">
