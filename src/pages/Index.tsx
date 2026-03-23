@@ -33,7 +33,8 @@ import {
   Workflow,
   Terminal,
   GitBranch,
-  Zap as Lightning
+  Zap as Lightning,
+  GraduationCap
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import TransformingCharacter from '../components/TransformingCharacter';
