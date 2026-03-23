@@ -34,80 +34,110 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
     canvas.width = dimensions.width;
     canvas.height = dimensions.height;
 
-    // Matrix green color - plus vif
+    // Matrix green colors
     const matrixGreen = '#00FF41';
     const matrixGreenBright = '#00FF00';
+    const matrixGreenDark = '#003B00';
     
-    // Characters: only A and I
+    // Characters: only A and I for AI theme
     const characters = ['A', 'I'];
     
-    const fontSize = 16; // Plus grand pour meilleure visibilité
+    // Larger font for better readability
+    const fontSize = 20;
     const columns = Math.floor(canvas.width / fontSize);
     
-    // Rain drops array - vitesse accélérée
+    // Arrays for rain drops
     const drops: number[] = [];
+    const speeds: number[] = [];
     const charArrays: string[][] = [];
+    const brightness: number[] = [];
     
-    // Initialize drops
+    // Initialize drops with random positions and speeds
     for (let i = 0; i < columns; i++) {
-      drops[i] = Math.random() * -50; // Moins d'attente
+      drops[i] = Math.random() * -100; // Random start position above screen
+      speeds[i] = Math.random() * 4 + 3; // Random speed between 3-7
+      brightness[i] = Math.random() * 0.5 + 0.5; // Random brightness
       charArrays[i] = [];
       
       // Fill character arrays for each column
-      for (let j = 0; j < 30; j++) {
+      for (let j = 0; j < 50; j++) {
         charArrays[i][j] = characters[Math.floor(Math.random() * characters.length)];
       }
     }
 
     const draw = () => {
-      // Fond semi-transparent pour l'effet de traînée
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+      // Semi-transparent black for trail effect (Matrix style)
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.025)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      ctx.font = `bold ${fontSize}px monospace`;
+      // Set font for better readability
+      ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       
       for (let i = 0; i < drops.length; i++) {
-        // Random character from the array
+        // Get random character from the array
         const text = charArrays[i][Math.floor(drops[i] / fontSize) % charArrays[i].length];
         
-        // Effet de profondeur - plus lumineux en haut
-        const depth = Math.max(0.4, 1 - (drops[i] * 0.005));
+        // Calculate position
+        const x = i * fontSize + fontSize / 2;
+        const y = drops[i];
         
-        // Couleur avec effet de luminosité
-        if (drops[i] > canvas.height - fontSize * 2) {
-          // Tête de colonne - plus brillante
-          ctx.fillStyle = `rgba(0, 255, 65, ${depth})`;
+        // Matrix-style brightness gradient - brighter at the head
+        const distanceFromBottom = canvas.height - y;
+        let alpha = 1;
+        
+        if (distanceFromBottom < fontSize * 3) {
+          // Head of the column - brightest
+          alpha = 1;
+          ctx.shadowColor = matrixGreenBright;
+          ctx.shadowBlur = 15;
+          ctx.fillStyle = matrixGreenBright;
+        } else if (distanceFromBottom < fontSize * 6) {
+          // Transition zone
+          alpha = 0.8;
           ctx.shadowColor = matrixGreen;
           ctx.shadowBlur = 10;
+          ctx.fillStyle = matrixGreen;
         } else {
-          // Corps de colonne - standard
-          ctx.fillStyle = `rgba(0, 255, 65, ${depth * 0.8})`;
-          ctx.shadowBlur = 0;
+          // Body of the column
+          alpha = 0.6;
+          ctx.shadowColor = matrixGreenDark;
+          ctx.shadowBlur = 5;
+          ctx.fillStyle = matrixGreen;
         }
         
-        // Dessiner le caractère - centré
-        ctx.fillText(text, i * fontSize + fontSize/2, drops[i]);
+        // Draw the character with shadow
+        ctx.fillText(text, x, y);
         
-        // Réinitialiser l'ombre
+        // Reset shadow for next character
         ctx.shadowBlur = 0;
         
-        // Vitesse accélérée
-        drops[i] += 4; // Plus rapide
+        // Move drop down with random speed
+        drops[i] += speeds[i];
         
-        // Reset quand ça sort de l'écran
+        // Randomly reset drop to top when it goes off screen
         if (drops[i] > canvas.height + fontSize) {
-          drops[i] = -fontSize;
-          // Régénérer les caractères pour cette colonne
-          for (let j = 0; j < 30; j++) {
+          drops[i] = Math.random() * -100 - fontSize;
+          speeds[i] = Math.random() * 4 + 3; // New random speed
+          brightness[i] = Math.random() * 0.5 + 0.5; // New random brightness
+          
+          // Regenerate characters for this column
+          for (let j = 0; j < 50; j++) {
             charArrays[i][j] = characters[Math.floor(Math.random() * characters.length)];
           }
+        }
+        
+        // Randomly change character occasionally for more dynamic effect
+        if (Math.random() > 0.98) {
+          const charIndex = Math.floor(drops[i] / fontSize) % charArrays[i].length;
+          charArrays[i][charIndex] = characters[Math.floor(Math.random() * characters.length)];
         }
       }
     };
 
-    // Vitesse d'animation accélérée
-    const interval = setInterval(draw, 30); // Plus rapide
+    // Faster animation for Matrix feel
+    const interval = setInterval(draw, 25);
 
     return () => clearInterval(interval);
   }, [dimensions]);
@@ -118,12 +148,12 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
         ref={canvasRef}
         className="absolute inset-0 w-full h-full"
         style={{ 
-          background: 'radial-gradient(circle at center, rgba(0,10,0,0.9) 0%, rgba(0,0,0,1) 100%)',
-          filter: 'contrast(1.2) brightness(1.1)' // Améliore la netteté
+          background: 'radial-gradient(circle at center, rgba(0,8,0,0.95) 0%, rgba(0,0,0,1) 100%)',
+          filter: 'contrast(1.3) brightness(1.2)' // Enhanced contrast and brightness
         }}
       />
       
-      {/* Slogan overlay - sans animations flottantes */}
+      {/* Matrix slogan overlay */}
       <motion.div 
         className="absolute inset-0 flex items-center justify-center"
         initial={{ opacity: 0 }}
@@ -135,8 +165,8 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
             className="text-4xl md:text-6xl font-black text-matrix-green mb-4 tracking-wider"
             style={{ 
               color: '#00FF41',
-              textShadow: '0 0 10px #00FF41, 0 0 20px #00FF41, 0 0 30px #00FF41',
-              fontFamily: 'monospace'
+              textShadow: '0 0 15px #00FF41, 0 0 30px #00FF41, 0 0 45px #00FF41',
+              fontFamily: "'Courier New', monospace"
             }}
             initial={{ y: -50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -148,8 +178,8 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
             className="text-2xl md:text-4xl font-black text-matrix-green tracking-wider"
             style={{ 
               color: '#00FF41',
-              textShadow: '0 0 8px #00FF41, 0 0 16px #00FF41',
-              fontFamily: 'monospace'
+              textShadow: '0 0 10px #00FF41, 0 0 20px #00FF41, 0 0 30px #00FF41',
+              fontFamily: "'Courier New', monospace"
             }}
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -160,14 +190,25 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
         </div>
       </motion.div>
 
-      {/* Effet de scanline subtil */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
+      {/* Matrix grid effect */}
+      <div className="absolute inset-0 opacity-15 pointer-events-none">
+        <div className="w-full h-full" style={{
+          backgroundImage: `
+            linear-gradient(rgba(0,255,65,0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,255,65,0.1) 1px, transparent 1px)
+          `,
+          backgroundSize: '25px 25px'
+        }} />
+      </div>
+
+      {/* Enhanced scanline effect */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
         <div 
           className="w-full h-full"
           style={{
-            background: 'linear-gradient(0deg, transparent 50%, rgba(0,255,65,0.03) 50%)',
-            backgroundSize: '100% 4px',
-            animation: 'scanline 8s linear infinite'
+            background: 'linear-gradient(0deg, transparent 50%, rgba(0,255,65,0.05) 50%)',
+            backgroundSize: '100% 3px',
+            animation: 'scanline 6s linear infinite'
           }}
         />
       </div>
