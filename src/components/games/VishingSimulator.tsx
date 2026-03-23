@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { Play, Square, AlertTriangle, CheckCircle, PhoneIncoming, Volume2 } from 'lucide-react';
+import { Play, Square, AlertTriangle, CheckCircle, PhoneIncoming, Volume2, Trophy } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function VishingSimulator() {
