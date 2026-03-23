@@ -11,7 +11,8 @@ import {
   Trophy, 
   Clock,
   Shield,
-  CheckCircle2
+  CheckCircle2,
+  Sparkles
 } from 'lucide-react';
 import { AnonymousStorageService } from '../services/anonymousStorage';
 import VigilanceMeter from '../components/games/VigilanceMeter';
@@ -74,6 +75,33 @@ export default function Dashboard() {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        {/* Hero Quest Section */}
+        <div className="mb-12 p-8 bg-gradient-to-r from-indigo-900 via-blue-900 to-indigo-900 rounded-3xl shadow-2xl border-4 border-blue-400/30 relative overflow-hidden group">
+          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="text-center md:text-left">
+              <div className="inline-flex items-center gap-2 bg-yellow-400/20 text-yellow-400 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest mb-4">
+                <Sparkles className="w-3 h-3" />
+                Mode Légendaire
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black text-white mb-2 tracking-tight">
+                {t('quest_title')} 🛡️
+              </h2>
+              <p className="text-blue-200 font-medium max-w-md">
+                {t('quest_desc')}
+              </p>
+            </div>
+            <Link 
+              to="/quest" 
+              className="bg-yellow-400 hover:bg-yellow-300 text-indigo-950 px-8 py-4 rounded-2xl font-black text-xl shadow-lg hover:shadow-yellow-400/50 transition-all transform hover:scale-105 flex items-center gap-3 whitespace-nowrap"
+            >
+              <Trophy className="w-6 h-6" />
+              {t('quest_button')}
+            </Link>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow p-6">
