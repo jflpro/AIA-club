@@ -1,232 +1,271 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, ExternalLink, Code, Zap, Shield, Sword, Sparkles, Scroll, Mountain, Skull, Menu, X, ArrowRight } from 'lucide-react';
+import { Github, Linkedin, Mail, Code, Zap, Shield, Sparkles, Scroll, Mountain, Skull, Menu, X, ArrowRight, Swords, Heart, Star } from 'lucide-react';
 
 const Index = () => {
   const [showAnimation, setShowAnimation] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [gameStarted, setGameStarted] = useState(false);
+  const [playerLife, setPlayerLife] = useState(20);
+  const [enemyLife, setEnemyLife] = useState(20);
+  const [playerMana, setPlayerMana] = useState({ white: 0, blue: 0, black: 0, red: 0, green: 0 });
+  const [hand, setHand] = useState([]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowAnimation(false);
-    }, 10000);
+    }, 8000);
     return () => clearTimeout(timer);
   }, []);
 
   // Couleurs MTG authentiques
   const mtgColors = {
-    white: '#F9FAFB',
-    blue: '#3B82F6',
+    white: '#F8FAFC',
+    blue: '#2563EB', 
     black: '#1F2937',
-    red: '#EF4444',
-    green: '#10B981',
-    colorless: '#6B7280',
-    artifact: '#D97706'
+    red: '#DC2626',
+    green: '#059669'
   };
 
-  // Animation Monolithe Sinistre
-  const sinisterMonolith = {
-    name: "Monolithe Sinistre",
-    type: "Artifact",
-    cost: "{7}",
-    description: "Ancient power source of dark knowledge",
-    color: "from-gray-800 via-purple-900 to-black",
-    icon: <Mountain className="w-8 h-8" />,
-    stats: "Power: ∞ / Toughness: Indestructible",
-    flavor: "Ceux qui le contemplent trouvent la sagesse... ou la folie."
-  };
-
-  const skills = [
-    { name: 'Go', level: 95, color: 'bg-cyan-500', icon: <Zap className="w-4 h-4" /> },
-    { name: 'Microservices', level: 90, color: 'bg-blue-500', icon: <Shield className="w-4 h-4" /> },
-    { name: 'Event-driven Architecture', level: 88, color: 'bg-purple-500', icon: <Sparkles className="w-4 h-4" /> },
-    { name: 'RabbitMQ', level: 85, color: 'bg-orange-500', icon: <Scroll className="w-4 h-4" /> },
-    { name: 'MySQL', level: 92, color: 'bg-green-500', icon: <Mountain className="w-4 h-4" /> },
-    { name: 'Kubernetes', level: 80, color: 'bg-indigo-500', icon: <Sword className="w-4 h-4" /> }
-  ];
-
-  const projects = [
+  // Cartes MTG basées sur les compétences réelles
+  const mtgCards = [
     {
-      id: 1,
-      title: 'Cardmarket Microservices',
-      description: 'Transformation d\'une architecture PHP monolithique vers des microservices Go',
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&h=600&fit=crop',
-      tags: ['Go', 'RabbitMQ', 'Docker', 'Kubernetes'],
-      power: 'Transforms legacy systems into scalable architectures',
-      toughness: 'Handles millions of card transactions'
+      id: 'go-microservice',
+      name: 'Go Microservice',
+      cost: { blue: 1, colorless: 1 },
+      type: 'Creature - Service',
+      power: 2,
+      toughness: 2,
+      color: 'blue',
+      ability: 'Event-Driven: When this enters, draw a card for each RabbitMQ queue',
+      flavor: '"Scalable by design, resilient by nature"'
     },
     {
-      id: 2,
-      title: 'Event-Driven Trading Platform',
-      description: 'Système de trading de cartes basé sur les événements avec RabbitMQ',
-      image: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&h=600&fit=crop',
-      tags: ['Go', 'Event-Driven', 'RabbitMQ', 'MySQL'],
-      power: 'Processes thousands of trades per second',
-      toughness: 'Maintains data consistency across services'
+      id: 'rabbitmq-queue',
+      name: 'RabbitMQ Queue',
+      cost: { colorless: 2 },
+      type: 'Artifact',
+      power: 0,
+      toughness: 3,
+      color: 'colorless',
+      ability: 'Tap: Add one mana of any color for event processing',
+      flavor: '"The messenger between microservices"'
     },
     {
-      id: 3,
-      title: 'Domain-Driven Card Catalog',
-      description: 'Catalogue de cartes conçu avec Domain-Driven Design principles',
-      image: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&h=600&fit=crop',
-      tags: ['DDD', 'Go', 'API-First', 'OpenSearch'],
-      power: 'Organizes millions of card variants',
-      toughness: 'Provides lightning-fast search results'
+      id: 'kubernetes-pod',
+      name: 'Kubernetes Pod',
+      cost: { green: 1, blue: 1 },
+      type: 'Creature - Deployment',
+      power: 3,
+      toughness: 3,
+      color: 'green',
+      ability: 'Auto-scale: This gets +1/+1 for each deployed service',
+      flavor: '"Orchestrating containers at scale"'
+    },
+    {
+      id: 'mysql-database',
+      name: 'MySQL Database',
+      cost: { white: 1, colorless: 1 },
+      type: 'Artifact',
+      power: 0,
+      toughness: 4,
+      color: 'white',
+      ability: 'Defender, Relational: Store data with ACID compliance',
+      flavor: '"Reliable transactions since 1995"'
+    },
+    {
+      id: 'ddd-strategy',
+      name: 'DDD Strategy',
+      cost: { black: 2 },
+      type: 'Sorcery',
+      power: 0,
+      toughness: 0,
+      color: 'black',
+      ability: 'Search your library for a domain entity and put it into your hand',
+      flavor: '"Bounded contexts define the battlefield"'
+    },
+    {
+      id: 'event-driven',
+      name: 'Event-Driven Architecture',
+      cost: { red: 1, blue: 1 },
+      type: 'Enchantment',
+      power: 0,
+      toughness: 0,
+      color: 'red',
+      ability: 'Asynchronous: All your spells have flash',
+      flavor: '"Decoupled systems, maximum flexibility"'
     }
   ];
 
+  // Animation d'intro - Carte de base MTG
+  const introCard = {
+    name: "Jean-François Langlois",
+    type: "Legendary Creature - Go Developer",
+    cost: "{U}{G}{C}",
+    power: 3,
+    toughness: 3,
+    color: "from-blue-900 via-green-900 to-gray-900",
+    ability: "When Jean-François enters, transform any monolith into microservices",
+    flavor: "\"Greatness, at any cost - especially technical debt\""
+  };
+
+  const startGame = () => {
+    setGameStarted(true);
+    setHand(mtgCards.slice(0, 3));
+  };
+
+  const playCard = (card) => {
+    if (card.type.includes('Creature')) {
+      setEnemyLife(prev => Math.max(0, prev - card.power));
+    }
+    // Remove card from hand
+    setHand(prev => prev.filter(c => c.id !== card.id));
+  };
+
+  const drawCard = () => {
+    const remainingCards = mtgCards.filter(c => !hand.find(h => h.id === c.id));
+    if (remainingCards.length > 0) {
+      setHand(prev => [...prev, remainingCards[0]]);
+    }
+  };
+
   if (showAnimation) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-black flex items-center justify-center overflow-hidden">
-        {/* Particules de mana MTG */}
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-green-900 flex items-center justify-center overflow-hidden">
+        {/* Mana symbols flottants */}
         <div className="absolute inset-0">
-          {[...Array(15)].map((_, i) => (
+          {Object.entries(mtgColors).map(([color, hex], i) => (
             <motion.div
-              key={i}
-              className="absolute w-3 h-3 rounded-full"
+              key={color}
+              className="absolute w-6 h-6 rounded-full border-2"
               style={{
-                backgroundColor: ['#3B82F6', '#EF4444', '#10B981', '#F59E0B', '#8B5CF6'][i % 5]
-              }}
-              initial={{ 
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-                opacity: 0
+                backgroundColor: hex,
+                borderColor: color === 'white' ? '#000' : hex,
+                left: `${20 + i * 15}%`,
+                top: `${10 + i * 10}%`
               }}
               animate={{
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-                opacity: [0, 1, 0]
+                y: [0, -20, 0],
+                rotate: [0, 360],
+                scale: [1, 1.2, 1]
               }}
               transition={{
-                duration: Math.random() * 8 + 8,
+                duration: 3 + i,
                 repeat: Infinity,
-                ease: "linear"
+                ease: "easeInOut"
               }}
             />
           ))}
         </div>
 
-        {/* Carte Monolithe Sinistre Animation */}
-        <div className="relative z-10">
+        {/* Carte d'intro MTG */}
+        <motion.div
+          className={`w-96 h-[500px] bg-gradient-to-br ${introCard.color} rounded-lg p-6 shadow-2xl border-4 border-yellow-400 relative overflow-hidden`}
+          initial={{ scale: 0, rotate: -180, opacity: 0 }}
+          animate={{ scale: 1, rotate: 0, opacity: 1 }}
+          transition={{ duration: 2, type: "spring" }}
+        >
+          {/* Effet de brume arcane */}
           <motion.div
-            className={`w-80 h-96 bg-gradient-to-br ${sinisterMonolith.color} rounded-xl p-6 shadow-2xl border-2 border-purple-500/50 relative overflow-hidden`}
-            initial={{ scale: 0, rotate: -180, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ duration: 2, type: "spring" }}
-          >
-            {/* Effet de brume sinistre */}
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
-              animate={{ opacity: [0.3, 0.7, 0.3] }}
-              transition={{ duration: 3, repeat: Infinity }}
-            />
+            className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"
+            animate={{ opacity: [0.4, 0.8, 0.4] }}
+            transition={{ duration: 4, repeat: Infinity }}
+          />
 
-            {/* Header de carte */}
-            <div className="flex justify-between items-center mb-4 relative z-10">
-              <span className="text-purple-300 text-xs font-bold">{sinisterMonolith.cost}</span>
-              <div className="p-2 bg-purple-500/20 rounded-lg border border-purple-400/30">
-                {sinisterMonolith.icon}
+          {/* Header MTG */}
+          <div className="relative z-10 mb-4">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-yellow-300 text-sm font-bold">{introCard.cost}</span>
+              <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">
+                <Star className="w-4 h-4 text-black" />
               </div>
             </div>
+            <h3 className="text-white font-black text-xl mb-1">{introCard.name}</h3>
+            <p className="text-yellow-300 text-xs">{introCard.type}</p>
+          </div>
 
-            {/* Nom de la carte */}
-            <h3 className="text-white font-black text-xl mb-2 relative z-10">{sinisterMonolith.name}</h3>
-            <p className="text-purple-300 text-xs mb-4 relative z-10">{sinisterMonolith.type}</p>
-
-            {/* Art de la carte - Monolithe sinistre */}
-            <motion.div 
-              className="bg-gradient-to-b from-purple-900/50 to-black/80 rounded-lg h-32 mb-4 flex items-center justify-center relative z-10 border border-purple-500/30"
-              animate={{ 
-                boxShadow: ["0 0 20px rgba(147, 51, 234, 0.3)", "0 0 40px rgba(147, 51, 234, 0.6)", "0 0 20px rgba(147, 51, 234, 0.3)"]
-              }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              <div className="text-center">
-                <Skull className="w-12 h-12 text-purple-400 mx-auto mb-2" />
-                <div className="text-purple-300 text-xs">Ancient Power</div>
-              </div>
-            </motion.div>
-
-            {/* Description */}
-            <p className="text-purple-200 text-sm mb-4 relative z-10">{sinisterMonolith.description}</p>
-
-            {/* Stats et flavor text */}
-            <div className="absolute bottom-4 left-4 right-4">
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-purple-300 text-xs">{sinisterMonolith.stats}</span>
-              </div>
-              <p className="text-purple-400 text-xs italic">"{sinisterMonolith.flavor}"</p>
+          {/* Art de la carte */}
+          <motion.div 
+            className="bg-gradient-to-b from-blue-600/30 to-green-600/30 rounded h-40 mb-4 flex items-center justify-center relative z-10 border-2 border-yellow-400/50"
+            animate={{ 
+              boxShadow: ["0 0 20px rgba(59, 130, 246, 0.4)", "0 0 40px rgba(34, 197, 94, 0.6)", "0 0 20px rgba(59, 130, 246, 0.4)"]
+            }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            <div className="text-center">
+              <Code className="w-16 h-16 text-white mx-auto mb-2" />
+              <div className="text-white text-sm font-bold">Microservices Architect</div>
             </div>
           </motion.div>
 
-          {/* Transformation vers les compétences */}
-          <motion.div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 6, duration: 1 }}
-          >
-            <h2 className="text-5xl font-black text-white mb-4">
-              <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                ANCIENT POWER
-              </span>
-            </h2>
-            <p className="text-xl text-purple-200">Transforming into Modern Skills</p>
-          </motion.div>
+          {/* Texte de carte */}
+          <div className="relative z-10 flex-1">
+            <p className="text-white text-sm mb-3 leading-tight">{introCard.ability}</p>
+            <p className="text-yellow-200 text-xs italic">"{introCard.flavor}"</p>
+          </div>
 
-          {/* Barre de chargement MTG */}
-          <motion.div
-            className="absolute bottom-20 left-1/2 -translate-x-1/2 w-80"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 7 }}
-          >
-            <div className="bg-purple-900/50 rounded-full h-3 overflow-hidden border border-purple-500/30">
-              <motion.div
-                className="bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full"
-                initial={{ width: "0%" }}
-                animate={{ width: "100%" }}
-                transition={{ delay: 7, duration: 3 }}
-              />
+          {/* Stats */}
+          <div className="relative z-10 flex justify-between items-center mt-4 pt-2 border-t border-yellow-400/50">
+            <div className="flex items-center gap-2">
+              <Swords className="w-4 h-4 text-red-400" />
+              <span className="text-red-400 font-bold">{introCard.power}</span>
             </div>
-            <p className="text-center text-purple-300 text-sm mt-4 font-mono">Tapping into Portfolio...</p>
-          </motion.div>
-        </div>
+            <div className="flex items-center gap-2">
+              <Heart className="w-4 h-4 text-green-400" />
+              <span className="text-green-400 font-bold">{introCard.toughness}</span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Transformation */}
+        <motion.div
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 5, duration: 1 }}
+        >
+          <h2 className="text-4xl font-black text-white mb-2">
+            <span className="bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">
+              TRANSFORMING MONOLITHS
+            </span>
+          </h2>
+          <p className="text-lg text-blue-200">Into Scalable Microservices</p>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-black text-white">
-      {/* Navigation avec thème MTG */}
-      <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-md z-50 border-b border-purple-500/30">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black text-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md z-50 border-b border-gray-700">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg flex items-center justify-center border border-purple-400/50">
-                <Skull className="w-4 h-4 text-white" />
+              <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-green-600 rounded-lg flex items-center justify-center">
+                <Code className="w-4 h-4 text-white" />
               </div>
-              <span className="ml-3 font-black text-purple-300">MTG Developer</span>
+              <span className="ml-3 font-black text-blue-300">Go Engineer</span>
             </div>
 
             <div className="hidden md:flex space-x-8">
-              <a href="#home" className="text-purple-200 hover:text-purple-400 transition-colors font-bold">Accueil</a>
-              <a href="#about" className="text-purple-200 hover:text-purple-400 transition-colors font-bold">Compétences</a>
-              <a href="#projects" className="text-purple-200 hover:text-purple-400 transition-colors font-bold">Projets</a>
-              <a href="#contact" className="text-purple-200 hover:text-purple-400 transition-colors font-bold">Contact</a>
+              <a href="#home" className="text-gray-300 hover:text-blue-400 transition-colors font-bold">Accueil</a>
+              <a href="#about" className="text-gray-300 hover:text-blue-400 transition-colors font-bold">Compétences</a>
+              <a href="#game" className="text-gray-300 hover:text-blue-400 transition-colors font-bold">Mini-Jeu</a>
+              <a href="#contact" className="text-gray-300 hover:text-blue-400 transition-colors font-bold">Contact</a>
             </div>
 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-purple-900/50 border border-purple-500/30"
+              className="md:hidden p-2 rounded-lg hover:bg-gray-800"
             >
-              {isMenuOpen ? <X className="w-6 h-6 text-purple-300" /> : <Menu className="w-6 h-6 text-purple-300" />}
+              {isMenuOpen ? <X className="w-6 h-6 text-gray-300" /> : <Menu className="w-6 h-6 text-gray-300" />}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section avec thème Monolithe Sinistre */}
+      {/* Hero Section */}
       <section id="home" className="pt-24 pb-12 px-6 lg:px-8 min-h-screen flex items-center">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
@@ -235,11 +274,11 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               className="text-6xl lg:text-8xl font-black mb-6 leading-none"
             >
-              <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">
                 Go Software
               </span>
               <br />
-              <span className="text-purple-200">
+              <span className="text-gray-200">
                 Engineer
               </span>
             </motion.h1>
@@ -248,11 +287,11 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-2xl text-purple-200 mb-8 max-w-3xl mx-auto font-medium"
+              className="text-2xl text-gray-300 mb-8 max-w-3xl mx-auto font-medium"
             >
               Spécialiste en microservices et architectures événementielles
               <br />
-              Passionné par Magic: The Gathering et les systèmes distribués
+              1+ ans d'expérience Go • RabbitMQ • MySQL • Kubernetes
             </motion.p>
 
             <motion.div
@@ -262,15 +301,15 @@ const Index = () => {
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
               <a
-                href="#projects"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-5 rounded-2xl font-black text-xl hover:from-purple-700 hover:to-pink-700 transition-all flex items-center gap-3 shadow-lg shadow-purple-500/25"
+                href="#game"
+                className="bg-gradient-to-r from-blue-600 to-green-600 text-white px-10 py-5 rounded-2xl font-black text-xl hover:from-blue-700 hover:to-green-700 transition-all flex items-center gap-3 shadow-lg"
               >
-                Voir mes projets
+                Jouer au Mini-Jeu MTG
                 <ArrowRight className="w-6 h-6" />
               </a>
               <a
                 href="#contact"
-                className="border-2 border-purple-500 text-purple-300 px-10 py-5 rounded-2xl font-black text-xl hover:bg-purple-900/50 hover:border-purple-400 transition-all"
+                className="border-2 border-blue-500 text-blue-300 px-10 py-5 rounded-2xl font-black text-xl hover:bg-blue-900/50 hover:border-blue-400 transition-all"
               >
                 Me contacter
               </a>
@@ -279,182 +318,155 @@ const Index = () => {
         </div>
       </section>
 
-      {/* About Section avec carte MTG style */}
-      <section id="about" className="py-20 px-6 lg:px-8 bg-black/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-5xl font-black text-purple-300 mb-8">Compétences Arcanes</h2>
-              <div className="bg-gradient-to-br from-purple-900/50 to-black/80 rounded-3xl p-8 border border-purple-500/30 shadow-2xl">
-                <h3 className="text-2xl font-black text-purple-200 mb-6 flex items-center gap-3">
-                  <Skull className="w-8 h-8 text-purple-400" />
-                  Expertise Technique
-                </h3>
-                <div className="space-y-6">
-                  {skills.map((skill) => (
-                    <div key={skill.name}>
-                      <div className="flex justify-between items-center mb-3">
-                        <div className="flex items-center gap-2">
-                          {skill.icon}
-                          <span className="font-bold text-purple-200">{skill.name}</span>
-                        </div>
-                        <span className="text-purple-400 font-bold">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-purple-900/50 rounded-full h-3 overflow-hidden border border-purple-500/30">
-                        <motion.div
-                          className={`${skill.color} h-full rounded-full transition-all duration-1000`}
-                          initial={{ width: "0%" }}
-                          animate={{ width: `${skill.level}%` }}
-                          transition={{ delay: 0.5 }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:pl-12">
-              <div className="bg-gradient-to-br from-gray-800 to-purple-900/50 rounded-3xl p-8 border border-purple-500/30">
-                <h3 className="text-2xl font-black text-purple-200 mb-6 flex items-center gap-3">
-                  <Scroll className="w-8 h-8 text-purple-400" />
-                  Expérience Cardmarket
-                </h3>
-                <div className="space-y-4 text-purple-200">
-                  <div className="flex items-start gap-3">
-                    <Zap className="w-5 h-5 text-purple-400 mt-1" />
-                    <div>
-                      <h4 className="font-bold">Transformation Monolith → Microservices</h4>
-                      <p className="text-sm text-purple-300">Migration d'une architecture PHP vers Go microservices</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-purple-400 mt-1" />
-                    <div>
-                      <h4 className="font-bold">Event-Driven Architecture</h4>
-                      <p className="text-sm text-purple-300">Implémentation de RabbitMQ pour la communication asynchrone</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Mountain className="w-5 h-5 text-purple-400 mt-1" />
-                    <div>
-                      <h4 className="font-bold">Domain-Driven Design</h4>
-                      <p className="text-sm text-purple-300">Conception de systèmes basés sur le domaine métier</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section - Cartes MTG */}
-      <section id="projects" className="py-20 px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      {/* Mini Jeu MTG */}
+      <section id="game" className="py-20 px-6 lg:px-8 bg-gray-900/50">
+        <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-5xl font-black text-purple-300 mb-4">Projets Arcaniques</h2>
-            <p className="text-xl text-purple-200 max-w-2xl mx-auto">
-              Découvrez mes créations les plus puissantes
+            <h2 className="text-5xl font-black text-blue-300 mb-4">Mini Jeu MTG</h2>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Combattez avec des cartes basées sur mes compétences réelles
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-gradient-to-br from-gray-800 to-purple-900/50 rounded-2xl overflow-hidden border border-purple-500/30 shadow-xl hover:shadow-purple-500/25 transition-all duration-300 hover:-translate-y-2"
+          {!gameStarted ? (
+            <div className="text-center">
+              <button
+                onClick={startGame}
+                className="bg-gradient-to-r from-blue-600 to-green-600 text-white px-12 py-6 rounded-2xl font-black text-2xl hover:from-blue-700 hover:to-green-700 transition-all shadow-2xl"
               >
-                {/* Header de carte MTG */}
-                <div className="bg-gradient-to-r from-purple-800 to-gray-800 p-4 border-b border-purple-500/30">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-white font-black text-lg">{project.title}</h3>
-                    <div className="flex gap-1">
-                      {[...Array(7)].map((_, i) => (
-                        <div key={i} className="w-2 h-2 bg-purple-400 rounded-full" />
-                      ))}
+                Commencer le Combat
+              </button>
+            </div>
+          ) : (
+            <div className="grid lg:grid-cols-3 gap-8">
+              {/* Zone de combat */}
+              <div className="lg:col-span-2">
+                <div className="bg-gray-800 rounded-2xl p-6 mb-6">
+                  <div className="flex justify-between items-center mb-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-black text-red-400">{enemyLife}</div>
+                      <div className="text-sm text-gray-400">Ennemi</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-black text-green-400">{playerLife}</div>
+                      <div className="text-sm text-gray-400">Vous</div>
                     </div>
                   </div>
-                </div>
-
-                {/* Art de la carte */}
-                <div className="h-48 bg-gradient-to-br from-purple-600/20 to-black/80 flex items-center justify-center relative overflow-hidden">
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 3, repeat: Infinity }}
-                  />
-                  <div className="text-center relative z-10">
-                    <Code className="w-16 h-16 text-purple-400 mx-auto mb-2" />
-                    <div className="text-purple-300 text-sm font-bold">Artifact</div>
-                  </div>
-                </div>
-
-                {/* Corps de la carte */}
-                <div className="p-6">
-                  <p className="text-purple-200 mb-4 text-sm leading-relaxed">{project.description}</p>
                   
-                  {/* Type line */}
-                  <div className="bg-purple-900/30 rounded-lg p-3 mb-4 border border-purple-500/20">
-                    <div className="flex justify-between text-xs text-purple-300">
-                      <span>{project.power}</span>
-                      <span>{project.toughness}</span>
-                    </div>
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 bg-purple-900/50 text-purple-300 text-xs rounded-full font-bold border border-purple-500/30"
-                      >
-                        {tag}
-                      </span>
+                  {/* Mana Pool */}
+                  <div className="flex justify-center gap-4 mb-6">
+                    {Object.entries(mtgColors).map(([color, hex]) => (
+                      <div key={color} className="text-center">
+                        <div 
+                          className="w-8 h-8 rounded-full border-2 flex items-center justify-center"
+                          style={{ backgroundColor: hex, borderColor: color === 'white' ? '#000' : hex }}
+                        >
+                          <span className="text-xs font-bold">{playerMana[color]}</span>
+                        </div>
+                        <span className="text-xs text-gray-400 capitalize">{color}</span>
+                      </div>
                     ))}
                   </div>
+                </div>
 
-                  {/* Actions */}
-                  <div className="flex gap-3">
-                    <button className="flex-1 bg-purple-600 text-white py-2 px-4 rounded-lg font-bold hover:bg-purple-700 transition-colors text-sm">
-                      Voir Projet
-                    </button>
-                    <button className="flex-1 border border-purple-500 text-purple-300 py-2 px-4 rounded-lg font-bold hover:bg-purple-900/50 transition-colors text-sm">
-                      Code
-                    </button>
+                {/* Main (Hand) */}
+                <div className="bg-gray-800 rounded-2xl p-6">
+                  <h3 className="text-xl font-black text-gray-200 mb-4">Votre Main</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {hand.map((card) => (
+                      <motion.div
+                        key={card.id}
+                        className={`bg-gradient-to-br ${card.color === 'blue' ? 'from-blue-900 to-blue-800' : 
+                          card.color === 'green' ? 'from-green-900 to-green-800' :
+                          card.color === 'white' ? 'from-gray-100 to-gray-200 text-black' :
+                          card.color === 'red' ? 'from-red-900 to-red-800' :
+                          card.color === 'black' ? 'from-gray-900 to-black' :
+                          'from-gray-700 to-gray-800'} rounded-lg p-4 border-2 cursor-pointer hover:scale-105 transition-transform`}
+                        onClick={() => playCard(card)}
+                        whileHover={{ y: -5 }}
+                      >
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-xs font-bold">
+                            {Object.entries(card.cost).map(([color, amount]) => 
+                              color !== 'colorless' ? `${amount}${color[0].toUpperCase()} ` : `${amount} `
+                            )}
+                          </span>
+                          <div className={`w-6 h-6 rounded-full border ${card.color === 'white' ? 'bg-white border-black' : `bg-${card.color}-500 border-${card.color}-600`}`} />
+                        </div>
+                        <h4 className="font-black text-sm mb-1">{card.name}</h4>
+                        <p className="text-xs mb-2 opacity-80">{card.type}</p>
+                        <p className="text-xs mb-2">{card.ability}</p>
+                        {card.power > 0 && (
+                          <div className="flex justify-between text-xs font-bold">
+                            <span className="text-red-400">{card.power}/{card.toughness}</span>
+                          </div>
+                        )}
+                      </motion.div>
+                    ))}
+                  </div>
+                  
+                  <button
+                    onClick={drawCard}
+                    className="mt-4 bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition-colors"
+                  >
+                    Piocher une carte
+                  </button>
+                </div>
+              </div>
+
+              {/* Compétences liées */}
+              <div className="bg-gray-800 rounded-2xl p-6">
+                <h3 className="text-xl font-black text-gray-200 mb-4">Compétences Cardmarket</h3>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-blue-500 rounded-full" />
+                    <span className="text-gray-300">Go 1.23+</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-green-500 rounded-full" />
+                    <span className="text-gray-300">RabbitMQ 4</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-white border border-gray-400 rounded-full" />
+                    <span className="text-gray-300">MySQL 8</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-purple-500 rounded-full" />
+                    <span className="text-gray-300">Kubernetes</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-gray-600 rounded-full" />
+                    <span className="text-gray-300">Docker</span>
                   </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Contact Section - Style MTG */}
-      <section id="contact" className="py-20 px-6 lg:px-8 bg-black/50">
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-5xl font-black text-purple-300 mb-4">Invoquer une Collaboration</h2>
-          <p className="text-xl text-purple-200 mb-12">
-            Prêt à lancer un sort de transformation sur votre projet ?
+          <h2 className="text-5xl font-black text-blue-300 mb-4">Prêt pour Cardmarket ?</h2>
+          <p className="text-xl text-gray-300 mb-12">
+            Transformons ensemble l'architecture de trading de cartes
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             <motion.a
               href="mailto:jeanfrancois.langlois@example.com"
               whileHover={{ scale: 1.05 }}
-              className="bg-gradient-to-br from-purple-600 to-pink-600 text-white p-6 rounded-2xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all flex flex-col items-center gap-3 shadow-lg shadow-purple-500/25"
+              className="bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-6 rounded-2xl font-bold hover:from-blue-700 hover:to-cyan-700 transition-all flex flex-col items-center gap-3 shadow-lg"
             >
               <Mail className="w-8 h-8" />
-              <span>Envoyer un Message</span>
+              <span>Email</span>
             </motion.a>
             
             <motion.a
               href="https://linkedin.com/in/jeanfrancoislanglois"
               whileHover={{ scale: 1.05 }}
-              className="bg-gradient-to-br from-blue-600 to-cyan-600 text-white p-6 rounded-2xl font-bold hover:from-blue-700 hover:to-cyan-700 transition-all flex flex-col items-center gap-3 shadow-lg shadow-blue-500/25"
+              className="bg-gradient-to-br from-blue-600 to-blue-700 text-white p-6 rounded-2xl font-bold hover:from-blue-700 hover:to-blue-800 transition-all flex flex-col items-center gap-3 shadow-lg"
             >
               <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
                 <span className="text-blue-600 font-black text-xs">in</span>
@@ -465,44 +477,53 @@ const Index = () => {
             <motion.a
               href="https://github.com/jeanfrancoislanglois"
               whileHover={{ scale: 1.05 }}
-              className="bg-gradient-to-br from-gray-600 to-gray-800 text-white p-6 rounded-2xl font-bold hover:from-gray-700 hover:to-gray-900 transition-all flex flex-col items-center gap-3 shadow-lg shadow-gray-500/25"
+              className="bg-gradient-to-br from-gray-600 to-gray-800 text-white p-6 rounded-2xl font-bold hover:from-gray-700 hover:to-gray-900 transition-all flex flex-col items-center gap-3 shadow-lg"
             >
               <Github className="w-8 h-8" />
               <span>GitHub</span>
             </motion.a>
           </div>
 
-          <div className="bg-gradient-to-r from-purple-900/50 to-black/80 rounded-2xl p-8 border border-purple-500/30">
-            <h3 className="text-2xl font-black text-purple-200 mb-4">Mana Cost: Disponibilité</h3>
-            <p className="text-purple-300 mb-4">Disponible pour des projets freelance et collaborations à Berlin</p>
-            <div className="flex justify-center gap-4 text-sm">
-              <span className="px-4 py-2 bg-purple-900/50 rounded-lg border border-purple-500/30 text-purple-200">
-                32-40h/semaine
-              </span>
-              <span className="px-4 py-2 bg-purple-900/50 rounded-lg border border-purple-500/30 text-purple-200">
-                Présence Berlin requise
-              </span>
-              <span className="px-4 py-2 bg-purple-900/50 rounded-lg border border-purple-500/30 text-purple-200">
-                Hybrid Work
-              </span>
+          <div className="bg-gray-800 rounded-2xl p-8 border border-gray-700">
+            <h3 className="text-2xl font-black text-blue-300 mb-4">Spécialités Cardmarket</h3>
+            <div className="grid md:grid-cols-2 gap-6 text-left">
+              <div>
+                <h4 className="font-bold text-green-400 mb-2">Transformation Monolith → Microservices</h4>
+                <p className="text-gray-300 text-sm">Migration PHP vers Go avec RabbitMQ pour la communication asynchrone</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-blue-400 mb-2">Event-Driven Architecture</h4>
+                <p className="text-gray-300 text-sm">Systèmes événementiels pour le trading de cartes en temps réel</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-purple-400 mb-2">Domain-Driven Design</h4>
+                <p className="text-gray-300 text-sm">Conception centrée sur le domaine métier des cartes de collection</p>
+              </div>
+              <div>
+                <h4 className="font-bold text-gray-400 mb-2">Kubernetes & Docker</h4>
+                <p className="text-gray-300 text-sm">Orchestration de conteneurs pour la scalabilité</p>
+              </div>
+            </div>
+            
+            <div className="mt-6 pt-6 border-t border-gray-700">
+              <div className="flex justify-center gap-4 text-sm">
+                <span className="px-4 py-2 bg-gray-700 rounded-lg text-gray-300">32-40h/semaine</span>
+                <span className="px-4 py-2 bg-gray-700 rounded-lg text-gray-300">Présence Berlin</span>
+                <span className="px-4 py-2 bg-gray-700 rounded-lg text-gray-300">Hybrid Work</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer - MTG Style */}
-      <footer className="bg-black border-t border-purple-500/30 py-8 px-6 lg:px-8">
+      {/* Footer */}
+      <footer className="bg-black border-t border-gray-800 py-8 px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Skull className="w-6 h-6 text-purple-400" />
-            <span className="text-purple-300 font-bold">MTG Developer Portfolio</span>
-            <Skull className="w-6 h-6 text-purple-400" />
-          </div>
-          <p className="text-purple-400 text-sm">
-            © 2024 - Conjuré avec passion pour Cardmarket et Magic: The Gathering
+          <p className="text-gray-400 text-sm">
+            © 2024 - Go Software Engineer spécialisé en microservices
           </p>
-          <p className="text-purple-500 text-xs mt-2">
-            "Greatness, at any cost" - Monolithe Sinistre
+          <p className="text-gray-500 text-xs mt-2">
+            Prêt à transformer Cardmarket en architecture microservices
           </p>
         </div>
       </footer>
