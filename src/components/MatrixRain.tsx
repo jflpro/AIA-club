@@ -70,7 +70,7 @@ const MatrixRain: React.FC = () => {
       
       for (let i = 0; i < drops.length; i++) {
         // Dessiner plusieurs caractères par colonne pour plus de densité
-        const charsToShow = Math.floor(Math.random() * 3) + 1;
+        const charsToShow = Math.floor(Math.random() * 3) + 1; // 1 à 3 caractères par frame
         
         for (let k = 0; k < charsToShow; k++) {
           const currentDrop = drops[i] - (k * fontSize * 2);
@@ -114,7 +114,7 @@ const MatrixRain: React.FC = () => {
         // Reset when it goes off screen - avec nouvelle séquence aléatoire
         if (drops[i] > canvas.height + fontSize * 5) {
           drops[i] = Math.random() * -800 - Math.random() * 400;
-          speeds[i] = Math.random() * 8 + 1;
+          speeds[i] = Math.random() * 8 + 1; // Nouvelle vitesse aléatoire
           
           // Regenerate characters for this column
           for (let j = 0; j < 200; j++) {
@@ -124,7 +124,7 @@ const MatrixRain: React.FC = () => {
         
         // Randomly change speed occasionally for more dynamic effect
         if (Math.random() > 0.999) {
-          speeds[i] = Math.random() * 8 + 1;
+          speeds[i] = Math.random() * 8 + 1; // Changement de vitesse aléatoire
         }
         
         // Randomly change character occasionally
@@ -138,7 +138,7 @@ const MatrixRain: React.FC = () => {
     };
 
     // Animation plus rapide pour l'effet "deferler"
-    const interval = setInterval(draw, 30);
+    const interval = setInterval(draw, 30); // 30ms pour plus de fluidité
 
     return () => clearInterval(interval);
   }, [dimensions]);
