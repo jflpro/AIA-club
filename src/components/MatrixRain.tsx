@@ -34,66 +34,80 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
     canvas.width = dimensions.width;
     canvas.height = dimensions.height;
 
-    // Matrix green color
+    // Matrix green color - plus vif
     const matrixGreen = '#00FF41';
-    const matrixGreenDark = '#003B00';
+    const matrixGreenBright = '#00FF00';
     
-    // Characters to rain: A, I, 1, 0 (Matrix style)
-    const characters = ['A', 'I', '1', '0'];
+    // Characters: only A and I
+    const characters = ['A', 'I'];
     
-    const fontSize = 14;
+    const fontSize = 16; // Plus grand pour meilleure visibilité
     const columns = Math.floor(canvas.width / fontSize);
     
-    // Rain drops array
+    // Rain drops array - vitesse accélérée
     const drops: number[] = [];
-    const speeds: number[] = [];
     const charArrays: string[][] = [];
     
     // Initialize drops
     for (let i = 0; i < columns; i++) {
-      drops[i] = Math.random() * -100;
-      speeds[i] = Math.random() * 3 + 2;
+      drops[i] = Math.random() * -50; // Moins d'attente
       charArrays[i] = [];
       
       // Fill character arrays for each column
-      for (let j = 0; j < 50; j++) {
+      for (let j = 0; j < 30; j++) {
         charArrays[i][j] = characters[Math.floor(Math.random() * characters.length)];
       }
     }
 
     const draw = () => {
-      // Semi-transparent black for trail effect
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      // Fond semi-transparent pour l'effet de traînée
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      ctx.font = `${fontSize}px monospace`;
+      ctx.font = `bold ${fontSize}px monospace`;
+      ctx.textAlign = 'center';
       
       for (let i = 0; i < drops.length; i++) {
         // Random character from the array
         const text = charArrays[i][Math.floor(drops[i] / fontSize) % charArrays[i].length];
         
-        // Gradient effect - brighter at the head
-        const brightness = Math.max(0.3, 1 - (drops[i] * 0.01));
-        ctx.fillStyle = `rgba(0, 255, 65, ${brightness})`;
+        // Effet de profondeur - plus lumineux en haut
+        const depth = Math.max(0.4, 1 - (drops[i] * 0.005));
         
-        // Draw the character
-        ctx.fillText(text, i * fontSize, drops[i]);
+        // Couleur avec effet de luminosité
+        if (drops[i] > canvas.height - fontSize * 2) {
+          // Tête de colonne - plus brillante
+          ctx.fillStyle = `rgba(0, 255, 65, ${depth})`;
+          ctx.shadowColor = matrixGreen;
+          ctx.shadowBlur = 10;
+        } else {
+          // Corps de colonne - standard
+          ctx.fillStyle = `rgba(0, 255, 65, ${depth * 0.8})`;
+          ctx.shadowBlur = 0;
+        }
         
-        // Move drop down
-        drops[i] += speeds[i];
+        // Dessiner le caractère - centré
+        ctx.fillText(text, i * fontSize + fontSize/2, drops[i]);
         
-        // Reset drop to top when it goes off screen
-        if (drops[i] > canvas.height && Math.random() > 0.975) {
-          drops[i] = Math.random() * -100;
-          // Regenerate characters for this column
-          for (let j = 0; j < 50; j++) {
+        // Réinitialiser l'ombre
+        ctx.shadowBlur = 0;
+        
+        // Vitesse accélérée
+        drops[i] += 4; // Plus rapide
+        
+        // Reset quand ça sort de l'écran
+        if (drops[i] > canvas.height + fontSize) {
+          drops[i] = -fontSize;
+          // Régénérer les caractères pour cette colonne
+          for (let j = 0; j < 30; j++) {
             charArrays[i][j] = characters[Math.floor(Math.random() * characters.length)];
           }
         }
       }
     };
 
-    const interval = setInterval(draw, 50);
+    // Vitesse d'animation accélérée
+    const interval = setInterval(draw, 30); // Plus rapide
 
     return () => clearInterval(interval);
   }, [dimensions]);
@@ -103,21 +117,13 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full"
-        style={{ background: 'radial-gradient(circle at center, rgba(0,20,0,0.8) 0%, rgba(0,0,0,0.9) 100%)' }}
+        style={{ 
+          background: 'radial-gradient(circle at center, rgba(0,10,0,0.9) 0%, rgba(0,0,0,1) 100%)',
+          filter: 'contrast(1.2) brightness(1.1)' // Améliore la netteté
+        }}
       />
       
-      {/* Matrix grid lines effect */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="w-full h-full" style={{
-          backgroundImage: `
-            linear-gradient(rgba(0,255,65,0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,255,65,0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '20px 20px'
-        }} />
-      </div>
-
-      {/* Slogan overlay */}
+      {/* Slogan overlay - sans animations flottantes */}
       <motion.div 
         className="absolute inset-0 flex items-center justify-center"
         initial={{ opacity: 0 }}
@@ -154,54 +160,17 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
         </div>
       </motion.div>
 
-      {/* Floating AI symbols */}
-      <motion.div
-        className="absolute top-20 left-20 text-matrix-green opacity-30"
-        animate={{ 
-          y: [0, -20, 0],
-          rotate: [0, 360]
-        }}
-        transition={{ duration: 4, repeat: Infinity }}
-        style={{ textShadow: '0 0 10px #00FF41' }}
-      >
-        <div className="text-6xl font-black">A</div>
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-20 right-20 text-matrix-green opacity-30"
-        animate={{ 
-          y: [0, 20, 0],
-          rotate: [360, 0]
-        }}
-        transition={{ duration: 3, repeat: Infinity }}
-        style={{ textShadow: '0 0 10px #00FF41' }}
-      >
-        <div className="text-6xl font-black">I</div>
-      </motion.div>
-
-      <motion.div
-        className="absolute top-1/3 right-1/4 text-matrix-green opacity-20"
-        animate={{ 
-          scale: [1, 1.5, 1],
-          opacity: [0.2, 0.4, 0.2]
-        }}
-        transition={{ duration: 2, repeat: Infinity }}
-        style={{ textShadow: '0 0 15px #00FF41' }}
-      >
-        <div className="text-4xl font-black">1</div>
-      </motion.div>
-
-      <motion.div
-        className="absolute bottom-1/3 left-1/4 text-matrix-green opacity-20"
-        animate={{ 
-          scale: [1.5, 1, 1.5],
-          opacity: [0.4, 0.2, 0.4]
-        }}
-        transition={{ duration: 2.5, repeat: Infinity }}
-        style={{ textShadow: '0 0 15px #00FF41' }}
-      >
-        <div className="text-4xl font-black">0</div>
-      </motion.div>
+      {/* Effet de scanline subtil */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
+        <div 
+          className="w-full h-full"
+          style={{
+            background: 'linear-gradient(0deg, transparent 50%, rgba(0,255,65,0.03) 50%)',
+            backgroundSize: '100% 4px',
+            animation: 'scanline 8s linear infinite'
+          }}
+        />
+      </div>
     </div>
   );
 };

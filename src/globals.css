@@ -379,3 +379,13 @@
 .progress-scan-effect {
   animation: progress-scan 2s linear infinite;
 }
+
+/* Animation de scanline pour Matrix */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
