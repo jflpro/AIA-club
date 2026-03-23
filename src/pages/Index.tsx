@@ -192,7 +192,7 @@ const Index = () => {
         addToLog("⏰ Phase: Entretien - Effets de maintien");
         break;
       case 'draw':
-        drawCard();
+        drawCardFromDeck();
         break;
       case 'main1':
         addToLog("🏠 Phase: Principale 1 - Jouez des cartes");
@@ -213,7 +213,7 @@ const Index = () => {
     }
   };
 
-  const drawCard = () => {
+  const drawCardFromDeck = () => {
     const remainingCards = mtgCards.filter(c => !hand.find(h => h.id === c.id));
     if (remainingCards.length > 0) {
       const newCard = remainingCards[Math.floor(Math.random() * remainingCards.length)];
@@ -292,8 +292,13 @@ const Index = () => {
       addToLog(`⚡ ${card.name} : toutes les créatures +1/+1 !`);
     } else if (card.effect === 'search') {
       addToLog(`🔍 ${card.name} : vous cherchez une entité de domaine !`);
-      drawCard();
+      drawCardFromDeck();
     }
+
+    // Passer au tour du bot
+    setTimeout(() => {
+      botTurn();
+    }, 2000);
   };
 
   const declareAttackers = () => {
@@ -404,17 +409,6 @@ const Index = () => {
         }, 1500);
       }, 1000);
     }, 1000);
-  };
-
-  const drawCard = () => {
-    const remainingCards = mtgCards.filter(c => !hand.find(h => h.id === c.id));
-    if (remainingCards.length > 0) {
-      const newCard = remainingCards[Math.floor(Math.random() * remainingCards.length)];
-      setHand(prev => [...prev, newCard]);
-      addToLog(`🃏 Vous piochez: ${newCard.name}`);
-    } else {
-      addToLog("📚 Plus de cartes dans le deck !");
-    }
   };
 
   // Vérifier la fin du jeu
@@ -716,7 +710,7 @@ const Index = () => {
                     </button>
                     
                     <button
-                      onClick={drawCard}
+                      onClick={drawCardFromDeck}
                       disabled={turn !== 'player' || (phase !== 'main1' && phase !== 'main2')}
                       className="bg-green-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors"
                     >
