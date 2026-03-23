@@ -34,48 +34,47 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
     canvas.width = dimensions.width;
     canvas.height = dimensions.height;
 
-    // Matrix green colors
-    const matrixGreen = '#00FF41';
-    const matrixGreenBright = '#00FF00';
+    // Matrix colors exactly like the movie
+    const matrixGreen = '#00FF00';
+    const matrixGreenBright = '#00FF41';
+    const matrixGreenDark = '#003B00';
     
-    // Characters: only A and I for AI theme
-    const characters = ['A', 'I'];
+    // Binary characters - exactly like Matrix
+    const characters = ['1', '0'];
     
-    // Larger font for perfect readability
-    const fontSize = 24;
+    // Font size exactly like Matrix
+    const fontSize = 14;
     const columns = Math.floor(canvas.width / fontSize);
     
-    // Arrays for rain drops - vitesse beaucoup plus lente
+    // Arrays for rain drops
     const drops: number[] = [];
     const speeds: number[] = [];
     const charArrays: string[][] = [];
-    const lastUpdate: number[] = [];
     
-    // Initialize drops with random positions and slow speeds
+    // Initialize drops with random positions and speeds
     for (let i = 0; i < columns; i++) {
-      drops[i] = Math.random() * -200; // Commence plus haut
-      speeds[i] = Math.random() * 1.5 + 0.5; // Vitesse TRÈS lente: 0.5 à 2 pixels par frame
+      drops[i] = Math.random() * -100;
+      speeds[i] = Math.random() * 3 + 2; // Random speed like Matrix
       charArrays[i] = [];
-      lastUpdate[i] = 0;
       
       // Fill character arrays for each column
-      for (let j = 0; j < 100; j++) {
+      for (let j = 0; j < 50; j++) {
         charArrays[i][j] = characters[Math.floor(Math.random() * characters.length)];
       }
     }
 
     const draw = () => {
-      // Fond semi-transparent pour l'effet de traînée
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+      // Semi-transparent black for trail effect (Matrix style)
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      // Set font for perfect readability
-      ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
+      // Set font exactly like Matrix
+      ctx.font = `${fontSize}px 'Courier New', monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       
       for (let i = 0; i < drops.length; i++) {
-        // Obtenir le caractère actuel
+        // Get character from the array
         const charIndex = Math.floor(drops[i] / fontSize);
         if (charIndex >= 0 && charIndex < charArrays[i].length) {
           const text = charArrays[i][charIndex];
@@ -84,57 +83,57 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
           const x = i * fontSize + fontSize / 2;
           const y = drops[i];
           
-          // Effet de profondeur Matrix - tête brillante
+          // Matrix-style brightness gradient - exactly like the movie
           if (drops[i] > canvas.height - fontSize * 2) {
-            // Tête de colonne - brillante et avec glow
+            // Head of the column - brightest white-green
             ctx.shadowColor = matrixGreenBright;
-            ctx.shadowBlur = 20;
+            ctx.shadowBlur = 15;
             ctx.fillStyle = matrixGreenBright;
           } else if (drops[i] > canvas.height - fontSize * 4) {
-            // Transition
+            // Transition zone
             ctx.shadowColor = matrixGreen;
-            ctx.shadowBlur = 10;
+            ctx.shadowBlur = 8;
             ctx.fillStyle = matrixGreen;
           } else {
-            // Corps de colonne
-            ctx.shadowColor = matrixGreen;
-            ctx.shadowBlur = 5;
-            ctx.fillStyle = matrixGreen;
+            // Body of the column - darker green
+            ctx.shadowColor = matrixGreenDark;
+            ctx.shadowBlur = 3;
+            ctx.fillStyle = matrixGreenDark;
           }
           
-          // Dessiner le caractère - CENTRÉ ET LISIBLE
+          // Draw the character
           ctx.fillText(text, x, y);
           
           // Reset shadow
           ctx.shadowBlur = 0;
         }
         
-        // Déplacement TRÈS lent pour voir chaque lettre
+        // Move drop down
         drops[i] += speeds[i];
         
-        // Reset quand ça sort de l'écran - avec nouvelle séquence
+        // Reset when it goes off screen
         if (drops[i] > canvas.height + fontSize) {
-          drops[i] = Math.random() * -200 - fontSize;
-          speeds[i] = Math.random() * 1.5 + 0.5; // Garder la lenteur
+          drops[i] = Math.random() * -100 - fontSize;
+          speeds[i] = Math.random() * 3 + 2; // New random speed
           
-          // Régénérer une nouvelle séquence aléatoire pour cette colonne
-          for (let j = 0; j < 100; j++) {
+          // Regenerate characters for this column
+          for (let j = 0; j < 50; j++) {
             charArrays[i][j] = characters[Math.floor(Math.random() * characters.length)];
           }
         }
         
-        // Changer occasionnellement un caractère pour plus de dynamisme
+        // Randomly change character occasionally
         if (Math.random() > 0.995) {
-          const changeIndex = Math.floor(drops[i] / fontSize);
-          if (changeIndex >= 0 && changeIndex < charArrays[i].length) {
-            charArrays[i][changeIndex] = characters[Math.floor(Math.random() * characters.length)];
+          const charIndex = Math.floor(drops[i] / fontSize);
+          if (charIndex >= 0 && charIndex < charArrays[i].length) {
+            charArrays[i][charIndex] = characters[Math.floor(Math.random() * characters.length)];
           }
         }
       }
     };
 
-    // Animation PLUS LENTE pour voir chaque lettre tomber
-    const interval = setInterval(draw, 80); // 80ms au lieu de 25ms = 3x plus lent
+    // Matrix animation speed
+    const interval = setInterval(draw, 50);
 
     return () => clearInterval(interval);
   }, [dimensions]);
@@ -145,8 +144,8 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
         ref={canvasRef}
         className="absolute inset-0 w-full h-full"
         style={{ 
-          background: 'radial-gradient(circle at center, rgba(0,10,0,0.9) 0%, rgba(0,0,0,1) 100%)',
-          filter: 'contrast(1.4) brightness(1.3)' // Contraste amélioré pour meilleure visibilité
+          background: 'radial-gradient(circle at center, rgba(0,8,0,0.95) 0%, rgba(0,0,0,1) 100%)',
+          filter: 'contrast(1.2) brightness(1.1)'
         }}
       />
       
@@ -187,25 +186,25 @@ const MatrixRain: React.FC<MatrixRainProps> = ({ slogan = "Where Machines Meet H
         </div>
       </motion.div>
 
-      {/* Matrix grid effect - plus subtil */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
+      {/* Matrix grid effect */}
+      <div className="absolute inset-0 opacity-15 pointer-events-none">
         <div className="w-full h-full" style={{
           backgroundImage: `
-            linear-gradient(rgba(0,255,65,0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,255,65,0.05) 1px, transparent 1px)
+            linear-gradient(rgba(0,255,65,0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,255,65,0.1) 1px, transparent 1px)
           `,
-          backgroundSize: '30px 30px'
+          backgroundSize: '20px 20px'
         }} />
       </div>
 
-      {/* Scanline effect - plus subtil */}
-      <div className="absolute inset-0 opacity-15 pointer-events-none">
+      {/* Matrix scanline effect */}
+      <div className="absolute inset-0 opacity-25 pointer-events-none">
         <div 
           className="w-full h-full"
           style={{
-            background: 'linear-gradient(0deg, transparent 50%, rgba(0,255,65,0.03) 50%)',
-            backgroundSize: '100% 4px',
-            animation: 'scanline 10s linear infinite'
+            background: 'linear-gradient(0deg, transparent 50%, rgba(0,255,65,0.08) 50%)',
+            backgroundSize: '100% 2px',
+            animation: 'scanline 4s linear infinite'
           }}
         />
       </div>
