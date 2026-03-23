@@ -28,7 +28,6 @@ import {
   Terminal,
   Workflow
 } from 'lucide-react';
-import { motion } from 'framer-motion'; // AJOUT DE L'IMPORT MANQUANT
 import { AnonymousStorageService } from '../services/anonymousStorage';
 import VigilanceMeter from '../components/games/VigilanceMeter';
 import { modules } from '../services/moduleData';
@@ -191,7 +190,7 @@ export default function Dashboard() {
                     </div>
                   )}
                   
-                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${cert.color} flex items-center justify-center mb-4`}>
+                  <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 bg-gradient-to-br ${cert.color}`}>
                     {isComplete ? <Award className="w-8 h-8 text-white" /> : cert.icon}
                   </div>
                   
