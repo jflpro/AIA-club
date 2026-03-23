@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, ExternalLink, Code, Zap, Shield, Sword, Sparkles, Scroll, Mountain, Skull } from 'lucide-react';
+import { Github, Linkedin, Mail, ExternalLink, Code, Zap, Shield, Sword, Sparkles, Scroll, Mountain, Skull, Menu, X, ArrowRight } from 'lucide-react';
 
 const Index = () => {
   const [showAnimation, setShowAnimation] = useState(true);
