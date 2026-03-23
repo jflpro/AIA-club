@@ -1,68 +1,66 @@
-import { useState, useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, Shield, ChevronRight, AlertTriangle, CheckCircle2 } from 'lucide-react'
-import { modules } from '../services/moduleData'
-import { AnonymousStorageService } from '../services/anonymousStorage'
-import InteractiveSimulation from '../components/games/InteractiveSimulation'
+import React, { useState, useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Shield, ChevronRight, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { modules } from '../services/moduleData';
+import { AnonymousStorageService } from '../services/anonymousStorage';
+import InteractiveSimulation from '../components/games/InteractiveSimulation';
 
 export default function ModuleTraining() {
-  const { moduleId } = useParams<{ moduleId: string }>()
-  const navigate = useNavigate()
-  const [currentModule, setCurrentModule] = useState<any>(null)
-  const [currentContentIndex, setCurrentContentIndex] = useState(0)
-  const [score, setScore] = useState(0)
-  const [stepCompleted, setStepCompleted] = useState(false)
-  const [lastResult, setLastResult] = useState<'correct' | 'incorrect' | null>(null)
+  const { moduleId } = useParams<{ moduleId: string }>();
+  const navigate = useNavigate();
+  const [currentModule, setCurrentModule] = useState<any>(null);
+  const [currentContentIndex, setCurrentContentIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [stepCompleted, setStepCompleted] = useState(false);
+  const [lastResult, setLastResult] = useState<'correct' | 'incorrect' | null>(null);
 
   useEffect(() => {
-    const module = modules.find(m => m.id === moduleId)
+    const module = modules.find(m => m.id === moduleId);
     if (!module) {
-      navigate('/dashboard')
-      return
+      navigate('/dashboard');
+      return;
     }
-    setCurrentModule(module)
-  }, [moduleId, navigate])
+    setCurrentModule(module);
+  }, [moduleId, navigate]);
 
-  if (!currentModule) return null
+  if (!currentModule) return null;
 
-  const currentContent = currentModule.content[currentContentIndex]
-  const isLastContent = currentContentIndex === currentModule.content.length - 1
+  const currentContent = currentModule.content[currentContentIndex];
+  const isLastContent = currentContentIndex === currentModule.content.length - 1;
 
   const handleNext = () => {
     if (lastResult === 'incorrect') {
       // Sanction pédagogique : on recule à l'étape d'explication du risque
-      setCurrentContentIndex(0)
-      setStepCompleted(false)
-      setLastResult(null)
-      return
+      setCurrentContentIndex(0);
+      setStepCompleted(false);
+      setLastResult(null);
+      return;
     }
 
     if (isLastContent) {
-      AnonymousStorageService.saveModuleProgress(moduleId!, score, 100)
-      navigate('/dashboard')
+      AnonymousStorageService.saveModuleProgress(moduleId!, score, 100);
+      navigate('/dashboard');
     } else {
-      setCurrentContentIndex(prev => prev + 1)
-      setStepCompleted(false)
-      setLastResult(null)
+      setCurrentContentIndex(prev => prev + 1);
+      setStepCompleted(false);
+      setLastResult(null);
     }
-  }
+  };
 
-  const progressPercentage = ((currentContentIndex) / currentModule.content.length) * 100
+  const progressPercentage = ((currentContentIndex) / currentModule.content.length) * 100;
 
   return (
     <div className="min-h-screen bg-gray-50/50">
       <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between py-4">
-            <Link to="/dashboard" className="flex items-center text-sm font-bold text-gray-500 hover:text-gray-900">
-              <ArrowLeft className="w-5 h-5 mr-2" /> Quitter
+          <div className="flex items-center py-4">
+            <Link
+              to="/dashboard"
+              className="flex items-center text-sm font-bold text-gray-500 hover:text-gray-900 mr-4"
+            >
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              Retour au tableau de bord
             </Link>
-            <div className="flex items-center">
-              <div className="bg-blue-600 p-1.5 rounded-lg mr-2">
-                <Shield className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-sm font-black text-gray-900 uppercase tracking-tight">{currentModule.title}</span>
-            </div>
           </div>
         </div>
       </header>
@@ -74,9 +72,9 @@ export default function ModuleTraining() {
             <span>Progression du module</span>
             <span className="text-blue-600">{Math.round(progressPercentage)}%</span>
           </div>
-          <div className="h-3 w-full bg-gray-200 rounded-full overflow-hidden shadow-inner">
+          <div className="h-3 w-full bg-gray-200 rounded-full overflow-hidden p-1">
             <div 
-              className={`h-full transition-all duration-700 ease-out ${lastResult === 'incorrect' ? 'bg-rose-500' : 'bg-blue-600'}`}
+              className={`h-full rounded-full transition-all duration-700 ease-out ${lastResult === 'incorrect' ? 'bg-rose-500' : 'bg-blue-600'}`}
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
@@ -107,10 +105,10 @@ export default function ModuleTraining() {
             <InteractiveSimulation 
               simulation={currentContent.simulation}
               onComplete={(s) => {
-                const isCorrect = s === 100
-                setScore(prev => prev + s)
-                setLastResult(isCorrect ? 'correct' : 'incorrect')
-                setStepCompleted(true)
+                const isCorrect = s === 100;
+                setScore(prev => prev + s);
+                setLastResult(isCorrect ? 'correct' : 'incorrect');
+                setStepCompleted(true);
               }}
             />
           )}
@@ -158,5 +156,5 @@ export default function ModuleTraining() {
         )}
       </div>
     </div>
-  )
+  );
 }
