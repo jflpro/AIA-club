@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
   Lock, 
@@ -21,36 +21,42 @@ import {
   Star,
   Zap,
   Globe,
-  Code,
-  Palette,
   Briefcase,
-  Microscope,
-  Atom,
-  DNA,
-  Layers,
-  Megaphone
+  Code,
+  Bot,
+  Database,
+  Terminal,
+  Workflow
 } from 'lucide-react';
 import { AnonymousStorageService } from '../services/anonymousStorage';
 import VigilanceMeter from '../components/games/VigilanceMeter';
 import { modules } from '../services/moduleData';
 import { useLanguage } from '../context/LanguageContext';
 import { LanguageSelector } from '../components/LanguageSelector';
+import RealHumanToAITransformation from '../components/RealHumanToAITransformation';
 
 export default function Dashboard() {
   const { t, language } = useLanguage();
   const [session, setSession] = useState<any>(null);
   const [completedModules, setCompletedModules] = useState<string[]>([]);
-  const navigate = useNavigate();
+  const [transformationStage, setTransformationStage] = useState(0);
 
   useEffect(() => {
     const currentSession = AnonymousStorageService.getCurrentSession();
     if (!currentSession) {
-      navigate('/');
+      window.location.href = '/';
       return;
     }
     setSession(currentSession);
     setCompletedModules(currentSession.completedModules || []);
-  }, [navigate]);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTransformationStage((prev) => (prev + 1) % 5);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   const getModuleIcon = (category: string) => {
     switch (category) {
@@ -107,22 +113,34 @@ export default function Dashboard() {
     }
   ];
 
+  // Compétences acquises
+  const skills = [
+    { name: "Prompt Engineering", icon: <Terminal className="w-8 h-8" />, color: "from-cyan-400 to-blue-500" },
+    { name: "Automation", icon: <Workflow className="w-8 h-8" />, color: "from-green-400 to-emerald-500" },
+    { name: "Agent Building", icon: <Bot className="w-8 h-8" />, color: "from-purple-400 to-pink-500" },
+    { name: "App Building", icon: <Code className="w-8 h-8" />, color: "from-orange-400 to-red-500" },
+    { name: "Portfolio Building", icon: <Briefcase className="w-8 h-8" />, color: "from-yellow-400 to-orange-500" },
+    { name: "Web Development", icon: <Globe className="w-8 h-8" />, color: "from-indigo-400 to-purple-500" },
+    { name: "Database Management", icon: <Database className="w-8 h-8" />, color: "from-teal-400 to-cyan-500" },
+    { name: "AI Integration", icon: <Brain className="w-8 h-8" />, color: "from-rose-400 to-pink-500" }
+  ];
+
   if (!session) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm sticky top-0 z-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <header className="bg-white/10 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center">
               <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-2 rounded-lg mr-3">
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
-              <h1 className="text-2xl font-black text-gray-900">AIA CLUB <span className="text-purple-600">NOW</span></h1>
+              <h1 className="text-2xl font-black text-white">AIA CLUB <span className="text-purple-400">NOW</span></h1>
             </div>
             <nav className="flex items-center space-x-4">
-              <Link to="/" className="text-sm font-bold text-gray-600 hover:text-gray-900">
-                {t('home')}
+              <Link to="/" className="text-sm font-bold text-gray-300 hover:text-white">
+                Home
               </Link>
               <LanguageSelector />
             </nav>
@@ -132,10 +150,20 @@ export default function Dashboard() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
+        {/* Section Transformation */}
+        <div className="mb-12 text-center">
+          <h2 className="text-4xl font-black text-white mb-8 tracking-tighter">
+            YOUR <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">TRANSFORMATION</span>
+          </h2>
+          <div className="flex justify-center">
+            <RealHumanToAITransformation stage={transformationStage} />
+          </div>
+        </div>
+
         {/* Section Certifications */}
         <div className="mb-12">
-          <h2 className="text-3xl font-black text-gray-900 mb-8 text-center">
-            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">4 Certificates</span>
+          <h2 className="text-3xl font-black text-white mb-8 text-center">
+            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">4 Certificates</span>
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -198,10 +226,10 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
           <div className="lg:col-span-2">
             <div className="bg-white rounded-lg shadow p-6">
-              <h2 className="text-xl font-semibold mb-4">{t('progress')}</h2>
+              <h2 className="text-xl font-semibold mb-4">Your Progress</h2>
               <div className="mb-6">
                 <div className="flex justify-between text-sm text-gray-600 mb-2">
-                  <span>{t('completion')}</span>
+                  <span>Completion</span>
                   <span>{completedModules.length}/{modules.length} modules</span>
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-3">
@@ -214,11 +242,11 @@ export default function Dashboard() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-4 bg-purple-50 rounded-lg">
                   <div className="text-2xl font-bold text-purple-600">{session.totalScore || 0}</div>
-                  <div className="text-sm text-gray-600">{t('score')}</div>
+                  <div className="text-sm text-gray-600">Total Score</div>
                 </div>
                 <div className="text-center p-4 bg-green-50 rounded-lg">
                   <div className="text-2xl font-bold text-green-600">{Math.round(getProgressPercentage())}%</div>
-                  <div className="text-sm text-gray-600">{t('completion')}</div>
+                  <div className="text-sm text-gray-600">Completion</div>
                 </div>
               </div>
             </div>
@@ -226,9 +254,32 @@ export default function Dashboard() {
           <div><VigilanceMeter /></div>
         </div>
 
+        {/* Compétences acquises */}
+        <div className="mb-12">
+          <h2 className="text-3xl font-black text-white mb-8 text-center tracking-tighter">
+            ACQUIRED COMPETENCIES
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {skills.map((skill, index) => (
+              <motion.div
+                key={skill.name}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 text-center group hover:border-green-400/50 transition-all duration-300"
+              >
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${skill.color} flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300`}>
+                  {skill.icon}
+                </div>
+                <h3 className="text-white font-black text-sm uppercase tracking-wider">
+                  {skill.name}
+                </h3>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
         {/* Modules Grid */}
         <div className="bg-white rounded-lg shadow p-6">
-          <h2 className="text-xl font-semibold mb-6">{t('modules')}</h2>
+          <h2 className="text-xl font-semibold mb-6">Training Modules</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {modules.map((module) => {
               const isCompleted = completedModules.includes(module.id);
@@ -243,11 +294,11 @@ export default function Dashboard() {
                   <h3 className="font-semibold text-gray-900 mb-2">{module.title[language]}</h3>
                   <p className="text-gray-600 text-sm mb-4">{module.description[language]}</p>
                   <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <span className="flex items-center"><Clock className="w-4 h-4 mr-1" />{module.estimatedTime} {t('min')}</span>
+                    <span className="flex items-center"><Clock className="w-4 h-4 mr-1" />{module.estimatedTime} min</span>
                     <span className="capitalize">{module.difficulty}</span>
                   </div>
                   <Link to={`/module/${module.id}`} className="w-full bg-purple-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-purple-700 transition-colors flex items-center justify-center">
-                    {isCompleted ? t('restart') : t('start')}
+                    {isCompleted ? 'Restart' : 'Start'}
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </div>
