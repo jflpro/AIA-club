@@ -1,9 +1,26 @@
 import { v4 as uuidv4 } from 'uuid'
-import { AnonymousSession } from '../types'
 
 const STORAGE_KEYS = {
-  CURRENT_SESSION: 'hf_current_session',
-  GLOBAL_METRICS: 'hf_global_metrics'
+  CURRENT_SESSION: 'aia_current_session',
+  GLOBAL_METRICS: 'aia_global_metrics'
+}
+
+export interface AnonymousSession {
+  sessionId: string
+  startTime: Date
+  currentModule: number
+  scores: ModuleScore[]
+  totalScore: number
+  completedModules: string[]
+  vigilanceLevel: number
+}
+
+export interface ModuleScore {
+  moduleId: string
+  score: number
+  maxScore: number
+  completedAt: Date
+  attempts: number
 }
 
 export class AnonymousStorageService {
@@ -15,7 +32,7 @@ export class AnonymousStorageService {
       scores: [],
       totalScore: 0,
       completedModules: [],
-      vigilanceLevel: 0 // On commence à zéro pour chaque nouvelle ouverture
+      vigilanceLevel: 0
     }
     
     localStorage.setItem(STORAGE_KEYS.CURRENT_SESSION, JSON.stringify(session))
@@ -42,9 +59,7 @@ export class AnonymousStorageService {
       session.completedModules.push(moduleId)
     }
 
-    // Calcul du score total et du niveau de vigilance (max 100%)
     session.totalScore = session.scores.reduce((sum, s) => sum + s.score, 0)
-    // On gagne de la vigilance par module complété (environ 6.6% par module pour arriver à 100% avec 15 modules)
     session.vigilanceLevel = Math.min(100, Math.round((session.completedModules.length / 15) * 100))
     
     this.saveSession(session)
@@ -53,6 +68,14 @@ export class AnonymousStorageService {
   static getCurrentSession(): AnonymousSession | null {
     const stored = localStorage.getItem(STORAGE_KEYS.CURRENT_SESSION)
     return stored ? JSON.parse(stored) : null
+  }
+
+  static updateVigilanceLevel(level: number): void {
+    const session = this.getCurrentSession()
+    if (!session) return
+    
+    session.vigilanceLevel = Math.max(0, Math.min(100, level))
+    this.saveSession(session)
   }
 
   private static saveSession(session: AnonymousSession): void {

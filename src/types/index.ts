@@ -21,8 +21,8 @@ export interface InteractiveSimulation {
   id: string
   type: 'email' | 'social' | 'physical'
   scenario: string
-  sender?: string // Pour les emails
-  subject?: string // Pour les emails
+  sender?: string
+  subject?: string
   options: SimulationOption[]
   redFlags?: string[]
   explanation: string
@@ -33,7 +33,7 @@ export interface SimulationOption {
   text: string
   feedback: string
   isCorrect: boolean
-  visualFeedback?: string // Description visuelle pédagogique
+  visualFeedback?: string
 }
 
 export interface QuizQuestion {
