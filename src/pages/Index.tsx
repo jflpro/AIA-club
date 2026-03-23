@@ -37,12 +37,11 @@ import {
   GraduationCap
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import RealHumanToAITransformation from '../components/RealHumanToAITransformation';
+import MatrixRain from '../components/MatrixRain';
 
 const Index = () => {
   const [currentConcept, setCurrentConcept] = useState(0);
   const [isAnimating, setIsAnimating] = useState(true);
-  const [transformationStage, setTransformationStage] = useState(0);
   const navigate = useNavigate();
 
   const concepts = [
@@ -98,15 +97,6 @@ const Index = () => {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    if (isAnimating) {
-      const timer = setInterval(() => {
-        setTransformationStage((prev) => (prev + 1) % 5);
-      }, 3000);
-      return () => clearInterval(timer);
-    }
-  }, [isAnimating]);
-
   const handleStartJourney = () => {
     setIsAnimating(false);
     setTimeout(() => {
@@ -115,28 +105,11 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-hidden relative">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.3),transparent_50%)]" />
-        <motion.div
-          animate={{ 
-            scale: [1, 1.2, 1],
-            rotate: [0, 180, 360]
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{ 
-            scale: [1.2, 1, 1.2],
-            rotate: [360, 180, 0]
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl"
-        />
-      </div>
-
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Matrix Rain Background */}
+      <MatrixRain slogan="Where Machines Meet Humans, and Ideas Spark" />
+      
+      {/* Content overlay */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         
         {/* Header avec AIA CLUB NOW !!! */}
@@ -189,83 +162,6 @@ const Index = () => {
                 </h3>
               </motion.div>
             ))}
-          </div>
-        </motion.div>
-
-        {/* TRANSFORMATION RÉELLE HUMAIN → IA */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-12 mb-12">
-          <div className="text-center">
-            <p className="text-sm text-gray-400 mb-4 font-black uppercase tracking-widest">
-              HUMAN → AI TRANSFORMATION
-            </p>
-            <RealHumanToAITransformation stage={transformationStage} />
-            <div className="mt-6 flex justify-center gap-2">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <motion.div
-                  key={i}
-                  className={`w-3 h-3 rounded-full transition-all ${
-                    transformationStage >= i ? 'bg-green-400 shadow-lg shadow-green-400/50' : 'bg-gray-600'
-                  }`}
-                  whileHover={{ scale: 1.2 }}
-                />
-              ))}
-            </div>
-            <p className="mt-3 text-xs text-gray-400 font-bold uppercase tracking-widest">
-              {transformationStage === 0 && "HUMAN"}
-              {transformationStage === 1 && "AWAKENING"}
-              {transformationStage === 2 && "EVOLUTION"}
-              {transformationStage === 3 && "TRANSFORMATION"}
-              {transformationStage === 4 && "AI SUPREME"}
-            </p>
-          </div>
-        </div>
-
-        {/* Barre de progression néon */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5 }}
-          className="w-full max-w-4xl mb-12"
-        >
-          <div className="bg-black/40 backdrop-blur-lg rounded-3xl p-8 border-2 border-green-400/30">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-2xl font-black text-white tracking-tighter">
-                TRANSFORMATION PROGRESS
-              </h3>
-              <div className="text-green-400 font-black text-3xl">
-                {Math.round((transformationStage / 4) * 100)}%
-              </div>
-            </div>
-            
-            <div className="relative">
-              <div className="w-full h-8 bg-gray-800/50 rounded-full overflow-hidden border-2 border-gray-700">
-                <motion.div
-                  className="h-full bg-gradient-to-r from-green-400 via-green-300 to-white rounded-full relative overflow-hidden"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${(transformationStage / 4) * 100}%` }}
-                  transition={{ duration: 1, ease: "easeOut" }}
-                  style={{
-                    boxShadow: '0 0 20px rgba(34, 197, 94, 0.8), 0 0 40px rgba(34, 197, 94, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.3)'
-                  }}
-                >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
-                    animate={{ x: ['-100%', '100%'] }}
-                    transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-                  />
-                </motion.div>
-              </div>
-              
-              <div className="flex justify-between mt-4">
-                {['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'].map((stage, i) => (
-                  <div key={i} className={`text-xs font-black uppercase tracking-wider ${
-                    transformationStage >= i ? 'text-green-400' : 'text-gray-500'
-                  }`}>
-                    {stage}
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </motion.div>
 
