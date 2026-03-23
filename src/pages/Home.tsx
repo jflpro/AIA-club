@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Shield, Users, Award, TrendingUp, Play, Info, ChevronRight, RefreshCcw } from 'lucide-react'
 import { AnonymousStorageService } from '../services/anonymousStorage'
+import VigilanceMeter from '../components/games/VigilanceMeter'
 
 export default function Home() {
   const [hasSession, setHasSession] = useState(false)
@@ -29,11 +30,11 @@ export default function Home() {
               <h1 className="text-xl font-black text-gray-900 tracking-tight">Human Firewall</h1>
             </div>
             <nav className="flex items-center space-x-6">
-              <Link to="/admin" className="text-sm font-bold text-gray-500 hover:text-gray-900 transition-colors">
-                Admin
-              </Link>
               {hasSession && (
-                <Link to="/dashboard" className="bg-gray-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition-all">
+                <Link
+                  to="/dashboard"
+                  className="bg-gray-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition-all"
+                >
                   Mon Dashboard
                 </Link>
               )}
@@ -109,6 +110,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {hasSession && (
+        <section className="py-32 bg-gray-50">
+          <div className="max-w-4xl mx-auto px-6 lg:px-8">
+            <h3 className="text-3xl font-bold text-center text-gray-900 mb-8">
+              Votre progression
+            </h3>
+            <VigilanceMeter />
+          </div>
+        </section>
+      )}
     </div>
   )
 }

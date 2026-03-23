@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { CheckCircle2, XCircle, AlertCircle, Mail, Shield, User, MapPin } from 'lucide-react'
 import { InteractiveSimulation as SimulationType, SimulationOption } from '../../types'
 
