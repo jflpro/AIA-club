@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Shield, 
@@ -18,21 +18,37 @@ export default function LandingPage() {
   const [step, setStep] = useState(0);
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const clearAllTimers = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+  };
 
   useEffect(() => {
     const session = AnonymousStorageService.getCurrentSession();
     if (session) {
       setStep(4);
+      return;
     }
 
-    const timers = [
-      setTimeout(() => setStep(1), 500),
-      setTimeout(() => setStep(2), 2500),
-      setTimeout(() => setStep(3), 5500),
-      setTimeout(() => setStep(4), 8000),
-    ];
-    return () => timers.forEach(clearTimeout);
+    const scheduleStep = (nextStep: number, delay: number) => {
+      const timer = setTimeout(() => setStep(nextStep), delay);
+      timersRef.current.push(timer);
+    };
+
+    scheduleStep(1, 500);
+    scheduleStep(2, 2500);
+    scheduleStep(3, 5500);
+    scheduleStep(4, 8000);
+
+    return () => clearAllTimers();
   }, []);
+
+  const handleSkip = () => {
+    clearAllTimers();
+    setStep(4);
+  };
 
   const handleStartTraining = () => {
     AnonymousStorageService.createSession();
@@ -160,7 +176,7 @@ export default function LandingPage() {
         </AnimatePresence>
 
         {step < 4 && (
-          <button onClick={() => setStep(4)} className="fixed top-8 right-8 text-xs font-bold text-gray-600 hover:text-white transition-colors uppercase tracking-widest">
+          <button onClick={handleSkip} className="fixed top-8 right-8 text-xs font-bold text-gray-600 hover:text-white transition-colors uppercase tracking-widest">
             {t('skip')}
           </button>
         )}
