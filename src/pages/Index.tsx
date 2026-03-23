@@ -17,6 +17,7 @@ const Index = () => {
   }, []);
 
   const handleEnter = () => {
+    console.log('Enter button clicked - navigating to dashboard');
     navigate('/dashboard');
   };
 
@@ -135,10 +136,10 @@ const Index = () => {
           </h2>
         </motion.div>
 
-        {/* Enter Button */}
+        {/* Enter Button - FIXED */}
         <motion.button
           onClick={handleEnter}
-          className="group relative bg-[#00FF41] text-black px-20 py-10 rounded-3xl font-black text-3xl flex items-center gap-6 shadow-2xl hover:shadow-[#00FF41]/60 transition-all duration-300 hover:scale-105 active:scale-95"
+          className="group relative bg-[#00FF41] text-black px-20 py-10 rounded-3xl font-black text-3xl flex items-center gap-6 shadow-2xl hover:shadow-[#00FF41]/60 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.5, duration: 1, type: "spring" }}
