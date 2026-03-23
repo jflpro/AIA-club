@@ -2,11 +2,26 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Shield, ChevronRight, AlertTriangle, CheckCircle2, RotateCcw } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  ArrowLeft, 
+  Shield, 
+  ChevronRight, 
+  AlertTriangle, 
+  CheckCircle2, 
+  RotateCcw,
+  Zap,
+  Star,
+  Trophy,
+  Brain,
+  Cpu,
+  Target
+} from 'lucide-react';
 import { modules } from '../services/moduleData';
 import { AnonymousStorageService } from '../services/anonymousStorage';
 import InteractiveSimulation from '../components/games/InteractiveSimulation';
 import { useLanguage } from '../context/LanguageContext';
+import TransformingCharacter from '../components/TransformingCharacter';
 
 export default function ModuleTraining() {
   const { moduleId } = useParams<{ moduleId: string }>();
@@ -18,7 +33,8 @@ export default function ModuleTraining() {
   const [score, setScore] = useState(0);
   const [stepCompleted, setStepCompleted] = useState(false);
   const [lastResult, setLastResult] = useState<'correct' | 'incorrect' | null>(null);
-  const [retryKey, setRetryKey] = useState(0); // Used to force remount and reshuffle on retry
+  const [retryKey, setRetryKey] = useState(0);
+  const [showCelebration, setShowCelebration] = useState(false);
 
   useEffect(() => {
     const module = modules.find(m => m.id === moduleId);
@@ -36,7 +52,6 @@ export default function ModuleTraining() {
 
   const handleNext = () => {
     if (lastResult === 'incorrect') {
-      // Reset current step to try again
       setRetryKey(prev => prev + 1);
       setStepCompleted(false);
       setLastResult(null);
@@ -44,11 +59,13 @@ export default function ModuleTraining() {
     }
 
     if (isLastContent) {
-      // Module finished
+      // Module finished - show celebration
+      setShowCelebration(true);
       AnonymousStorageService.saveModuleProgress(moduleId!, score, 100);
-      navigate('/dashboard');
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 2000);
     } else {
-      // Move to next content
       setCurrentContentIndex(prev => prev + 1);
       setStepCompleted(false);
       setLastResult(null);
@@ -59,59 +76,159 @@ export default function ModuleTraining() {
   const progressPercentage = ((currentContentIndex) / currentModule.content.length) * 100;
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-50">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-blue-900">
+      {/* Celebration Animation */}
+      <AnimatePresence>
+        {showCelebration && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none bg-black/80"
+          >
+            <motion.div
+              initial={{ y: 100, scale: 0 }}
+              animate={{ y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 200 }}
+              className="text-center"
+            >
+              <motion.div
+                animate={{ rotate: 360, scale: [1, 1.5, 1] }}
+                transition={{ duration: 1 }}
+                className="text-9xl mb-4"
+              >
+                🏆
+              </motion.div>
+              <motion.h2
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="text-6xl font-black text-yellow-400 mb-2"
+              >
+                MODULE COMPLETED!
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.7 }}
+                className="text-2xl text-white"
+              >
+                +100 AI Points Unlocked!
+              </motion.p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Enhanced Header */}
+      <motion.header 
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative z-50 bg-black/20 backdrop-blur-lg border-b border-white/10 sticky top-0"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center py-4">
-            <Link to="/dashboard" className="flex items-center text-sm font-bold text-gray-500 hover:text-gray-900 mr-4">
-              <ArrowLeft className="w-5 h-5 mr-2" />
-              {language === 'fr' ? 'Retour' : language === 'de' ? 'Zurück' : 'Back'}
-            </Link>
-            <div className="h-4 w-px bg-gray-200 mx-4" />
-            <span className="text-sm font-black text-gray-900 uppercase tracking-widest">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link to="/dashboard" className="flex items-center text-sm font-bold text-gray-300 hover:text-white mr-4 group">
+                <ArrowLeft className="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform" />
+                {language === 'fr' ? 'Retour' : language === 'de' ? 'Zurück' : 'Back'}
+              </Link>
+            </motion.div>
+            <div className="h-4 w-px bg-gray-600 mx-4" />
+            <span className="text-sm font-black text-gray-300 uppercase tracking-widest">
               {currentModule.title[language]}
             </span>
           </div>
         </div>
-      </header>
+      </motion.header>
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 py-12">
-        {/* Progress Bar */}
-        <div className="mb-12">
-          <div className="flex justify-between text-xs font-black text-gray-400 uppercase tracking-widest mb-3">
-            <span>{language === 'fr' ? 'Progression' : language === 'de' ? 'Fortschritt' : 'Progress'}</span>
-            <span className="text-blue-600">{Math.round(progressPercentage)}%</span>
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 py-12">
+        {/* Enhanced Progress Bar with animations */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mb-12"
+        >
+          <div className="flex justify-between text-xs font-black text-gray-400 uppercase tracking-widest mb-4">
+            <span className="text-yellow-400">{language === 'fr' ? 'Progression' : language === 'de' ? 'Fortschritt' : 'Progress'}</span>
+            <span className="text-yellow-400">{Math.round(progressPercentage)}%</span>
           </div>
-          <div className="h-3 w-full bg-gray-200 rounded-full overflow-hidden p-1">
-            <div 
+          <div className="h-4 w-full bg-gray-700 rounded-full overflow-hidden p-1 shadow-inner">
+            <motion.div 
+              initial={{ width: 0 }}
+              animate={{ width: `${progressPercentage}%` }}
+              transition={{ duration: 1, ease: "easeOut" }}
               className={`h-full rounded-full transition-all duration-700 ease-out ${
-                lastResult === 'incorrect' ? 'bg-rose-500' : 'bg-blue-600'
+                lastResult === 'incorrect' ? 'bg-rose-500 shadow-lg shadow-rose-500/50' : 'bg-gradient-to-r from-yellow-400 to-orange-500 shadow-lg shadow-yellow-400/50'
               }`} 
-              style={{ width: `${progressPercentage}%` }} 
             />
           </div>
-        </div>
+        </motion.div>
 
-        <div className="bg-white rounded-[2.5rem] shadow-2xl border border-gray-100 p-12 mb-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-[5rem] -z-10 opacity-50" />
+        {/* Enhanced Content Container */}
+        <motion.div 
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="bg-white/10 backdrop-blur-lg rounded-[3rem] shadow-2xl border border-white/20 p-12 mb-8 relative overflow-hidden"
+        >
+          {/* Background decorations */}
+          <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-yellow-400/20 to-orange-500/20 rounded-bl-[8rem] -z-10" />
+          <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-purple-500/20 to-pink-500/20 rounded-tr-[6rem] -z-10" />
 
           {currentContent.type === 'text' && (
-            <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-              <h2 className="text-4xl font-black text-gray-900 mb-8 leading-tight">
-                {currentContent.title[language]}
-              </h2>
-              <div className="bg-gray-50 p-8 rounded-3xl border-l-8 border-blue-600 mb-10">
-                <p className="text-xl text-gray-700 leading-relaxed font-medium italic">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="space-y-8"
+            >
+              <div className="flex items-center space-x-4 mb-8">
+                <div className="p-4 bg-gradient-to-br from-blue-500 to-purple-500 rounded-2xl">
+                  <Brain className="w-8 h-8 text-white" />
+                </div>
+                <div>
+                  <h2 className="text-5xl font-black text-white mb-2 leading-tight">
+                    {currentContent.title[language]}
+                  </h2>
+                  <div className="flex items-center space-x-2 text-yellow-400">
+                    <Zap className="w-4 h-4" />
+                    <span className="text-sm font-bold uppercase tracking-widest">AI Training Module</span>
+                  </div>
+                </div>
+              </div>
+              
+              <motion.div 
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.6 }}
+                className="bg-white/10 p-8 rounded-3xl border-l-8 border-yellow-400 backdrop-blur-sm"
+              >
+                <p className="text-xl text-gray-200 leading-relaxed font-medium italic">
                   {currentContent.content[language]}
                 </p>
-              </div>
-              <button 
-                onClick={() => setStepCompleted(true)} 
-                className="bg-blue-600 text-white px-12 py-5 rounded-2xl font-black text-xl hover:bg-blue-700 transition-all shadow-xl hover:shadow-blue-200 active:scale-95"
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="flex justify-center"
               >
-                {language === 'fr' ? 'Continuer' : language === 'de' ? 'Fortsetzen' : 'Continue'}
-              </button>
-            </div>
+                <motion.button 
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setStepCompleted(true)} 
+                  className="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-12 py-5 rounded-2xl font-black text-xl hover:shadow-2xl hover:shadow-yellow-400/50 transition-all flex items-center shadow-xl"
+                >
+                  <Zap className="w-6 h-6 mr-3 fill-current" />
+                  {language === 'fr' ? 'Continuer' : language === 'de' ? 'Fortsetzen' : 'Continue'}
+                </motion.button>
+              </motion.div>
+            </motion.div>
           )}
 
           {currentContent.type === 'simulation' && currentContent.simulation && (
@@ -120,41 +237,51 @@ export default function ModuleTraining() {
               simulation={currentContent.simulation}
               onComplete={(s) => {
                 const isCorrect = s === 100;
-                if (isCorrect) setScore(prev => prev + (100 / 3)); // 3 tests per module
+                if (isCorrect) setScore(prev => prev + (100 / 3));
                 setLastResult(isCorrect ? 'correct' : 'incorrect');
                 setStepCompleted(true);
               }}
             />
           )}
-        </div>
+        </motion.div>
 
-        {stepCompleted && (
-          <div className="flex justify-end animate-in fade-in slide-in-from-right-8 duration-500">
-            <button 
-              onClick={handleNext} 
-              className={`px-12 py-5 rounded-2xl font-black text-xl transition-all flex items-center shadow-2xl ${
-                lastResult === 'incorrect' 
-                  ? 'bg-rose-600 text-white hover:bg-rose-700 shadow-rose-100' 
-                  : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-100'
-              }`}
+        {/* Enhanced Navigation */}
+        <AnimatePresence>
+          {stepCompleted && (
+            <motion.div 
+              initial={{ opacity: 0, y: 30, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -30, scale: 0.9 }}
+              className="flex justify-end"
             >
-              {lastResult === 'incorrect' ? (
-                <>
-                  <RotateCcw className="w-6 h-6 mr-3" />
-                  {language === 'fr' ? 'Revoir' : language === 'de' ? 'Wiederholen' : 'Review'}
-                </>
-              ) : (
-                <>
-                  {isLastContent ? 
-                    (language === 'fr' ? 'Terminer' : language === 'de' ? 'Beenden' : 'Finish') : 
-                    (language === 'fr' ? 'Suivant' : language === 'de' ? 'Weiter' : 'Next')
-                  }
-                  <ChevronRight className="w-7 h-7 ml-2" />
-                </>
-              )}
-            </button>
-          </div>
-        )}
+              <motion.button 
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={handleNext} 
+                className={`px-12 py-5 rounded-2xl font-black text-xl transition-all flex items-center shadow-2xl ${
+                  lastResult === 'incorrect' 
+                    ? 'bg-gradient-to-r from-rose-500 to-red-600 text-white hover:from-rose-600 hover:to-red-700 shadow-rose-500/50' 
+                    : 'bg-gradient-to-r from-emerald-500 to-green-600 text-white hover:from-emerald-600 hover:to-green-700 shadow-emerald-500/50'
+                }`}
+              >
+                {lastResult === 'incorrect' ? (
+                  <>
+                    <RotateCcw className="w-6 h-6 mr-3" />
+                    {language === 'fr' ? 'Revoir' : language === 'de' ? 'Wiederholen' : 'Review'}
+                  </>
+                ) : (
+                  <>
+                    {isLastContent ? 
+                      (language === 'fr' ? 'Terminer' : language === 'de' ? 'Beenden' : 'Finish') : 
+                      (language === 'fr' ? 'Suivant' : language === 'de' ? 'Weiter' : 'Next')
+                    }
+                    <ChevronRight className="w-7 h-7 ml-2" />
+                  </>
+                )}
+              </motion.button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
