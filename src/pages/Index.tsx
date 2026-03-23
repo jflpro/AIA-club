@@ -172,6 +172,21 @@ const Index = () => {
     setBattleLog(prev => [...prev.slice(-6), message]);
   };
 
+  // Fonction utilitaire pour formater le coût en mana
+  const formatManaCost = (cost) => {
+    const parts = [];
+    Object.entries(cost).forEach(([color, amount]) => {
+      if (amount > 0) {
+        if (color === 'colorless') {
+          parts.push(amount.toString());
+        } else {
+          parts.push(amount + color[0].toUpperCase());
+        }
+      }
+    });
+    return parts.join('');
+  };
+
   const nextPhase = () => {
     const phases = ['untap', 'upkeep', 'draw', 'main1', 'combat', 'main2', 'end'];
     const currentIndex = phases.indexOf(phase);
@@ -294,11 +309,6 @@ const Index = () => {
       addToLog(`🔍 ${card.name} : vous cherchez une entité de domaine !`);
       drawCardFromDeck();
     }
-
-    // Passer au tour du bot
-    setTimeout(() => {
-      botTurn();
-    }, 2000);
   };
 
   const declareAttackers = () => {
@@ -469,7 +479,7 @@ const Index = () => {
           {/* Header MTG */}
           <div className="relative z-10 mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-yellow-300 text-sm font-bold">{jeanFrancoisCard.cost}</span>
+              <span className="text-yellow-300 text-sm font-bold">{formatManaCost(jeanFrancoisCard.cost)}</span>
               <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">
                 <Star className="w-4 h-4 text-black" />
               </div>
@@ -739,9 +749,7 @@ const Index = () => {
                       >
                         <div className="flex justify-between items-center mb-2">
                           <span className="text-xs font-bold">
-                            {Object.entries(card.cost).map(([color, amount]) => 
-                              color !== 'colorless' ? `${amount}${color[0].toUpperCase()} ` : `${amount} `
-                            )}
+                            {formatManaCost(card.cost)}
                           </span>
                           <div className={`w-6 h-6 rounded-full border ${card.color === 'white' ? 'bg-white border-black' : `bg-${card.color}-500 border-${card.color}-600`}`} />
                         </div>
