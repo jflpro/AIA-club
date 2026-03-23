@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Play } from 'lucide-react';
 
 interface CyberpunkInterfaceProps {
@@ -39,8 +39,8 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
     const matrixGreen = '#00FF41';
     const characters = ['A', 'I'];
     
-    const fontSize = 20;
-    const columns = Math.floor(canvas.width / (fontSize * 2));
+    const fontSize = 24; // Larger for better visibility
+    const columns = Math.floor(canvas.width / (fontSize * 2)); // Wider spacing
     
     const drops: number[] = [];
     const speeds: number[] = [];
@@ -48,7 +48,7 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
 
     for (let i = 0; i < columns; i++) {
       drops[i] = Math.random() * -100;
-      speeds[i] = Math.random() * 6 + 4;
+      speeds[i] = Math.random() * 8 + 5; // Faster rain
       charArrays[i] = [];
       
       for (let j = 0; j < 30; j++) {
@@ -57,7 +57,7 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
     }
 
     const draw = () => {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
       ctx.font = `bold ${fontSize}px monospace`;
@@ -119,37 +119,37 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
             </motion.div>
 
             {/* Face Container */}
-            <div className="relative w-80 h-80 rounded-full overflow-hidden bg-gradient-to-br from-gray-900 to-black border-4 border-green-400"
+            <div className="relative w-96 h-96 rounded-full overflow-hidden bg-gradient-to-br from-gray-900 to-black border-4 border-matrix-green"
                  style={{ boxShadow: '0 0 40px #00FF41, inset 0 0 40px rgba(0,255,65,0.3)' }}>
               
               {/* Left Half - Human */}
               <div className="absolute left-0 top-0 w-1/2 h-full bg-gradient-to-r from-amber-200 to-amber-100">
                 {/* Human Eye */}
-                <div className="absolute top-24 left-10 w-14 h-14 bg-gray-800 rounded-full">
-                  <div className="absolute top-3 left-3 w-6 h-6 bg-blue-600 rounded-full">
-                    <div className="absolute top-1 left-1 w-3 h-3 bg-black rounded-full" />
+                <div className="absolute top-32 left-12 w-16 h-16 bg-gray-800 rounded-full">
+                  <div className="absolute top-4 left-4 w-8 h-8 bg-blue-600 rounded-full">
+                    <div className="absolute top-2 left-2 w-4 h-4 bg-black rounded-full" />
                   </div>
                 </div>
                 
                 {/* Human Skin Texture */}
                 <div className="absolute inset-0 opacity-30">
-                  <div className="absolute top-16 left-6 w-3 h-3 bg-amber-300 rounded-full opacity-50" />
-                  <div className="absolute top-32 left-4 w-2 h-2 bg-amber-400 rounded-full opacity-40" />
+                  <div className="absolute top-20 left-8 w-4 h-4 bg-amber-300 rounded-full opacity-50" />
+                  <div className="absolute top-40 left-6 w-3 h-3 bg-amber-400 rounded-full opacity-40" />
                 </div>
               </div>
 
               {/* Right Half - AI */}
               <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-cyan-900 to-blue-900">
                 {/* AI Eye */}
-                <div className="absolute top-24 right-10 w-14 h-14 bg-gray-900 rounded-full border-2 border-cyan-400"
+                <div className="absolute top-32 right-12 w-16 h-16 bg-gray-900 rounded-full border-2 border-cyan-400"
                      style={{ boxShadow: '0 0 20px #00BFFF' }}>
                   <motion.div
-                    className="absolute top-3 left-3 w-6 h-6 bg-cyan-400 rounded-full"
+                    className="absolute top-4 left-4 w-8 h-8 bg-cyan-400 rounded-full"
                     animate={{ scale: [1, 1.3, 1], opacity: [1, 0.7, 1] }}
                     transition={{ duration: 2, repeat: Infinity }}
                     style={{ boxShadow: '0 0 15px #00FFFF' }}
                   >
-                    <div className="absolute top-1 left-1 w-3 h-3 bg-white rounded-full opacity-80" />
+                    <div className="absolute top-2 left-2 w-4 h-4 bg-white rounded-full opacity-80" />
                   </motion.div>
                 </div>
 
@@ -184,18 +184,18 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
                 </svg>
 
                 {/* Neon Circuit Lines */}
-                <div className="absolute top-16 right-6 w-1 h-16 bg-gradient-to-b from-transparent via-cyan-400 to-transparent opacity-80"
+                <div className="absolute top-20 right-8 w-1 h-20 bg-gradient-to-b from-transparent via-cyan-400 to-transparent opacity-80"
                      style={{ boxShadow: '0 0 10px #00BFFF' }} />
-                <div className="absolute top-32 right-10 w-16 h-1 bg-gradient-to-r from-transparent via-pink-500 to-transparent opacity-80"
+                <div className="absolute top-40 right-12 w-20 h-1 bg-gradient-to-r from-transparent via-pink-500 to-transparent opacity-80"
                      style={{ boxShadow: '0 0 10px #FF1493' }} />
               </div>
 
               {/* Central Division Line */}
-              <div className="absolute left-1/2 top-0 w-0.5 h-full bg-gradient-to-b from-transparent via-green-400 to-transparent opacity-80"
+              <div className="absolute left-1/2 top-0 w-0.5 h-full bg-gradient-to-b from-transparent via-matrix-green to-transparent opacity-80"
                    style={{ boxShadow: '0 0 20px #00FF41' }} />
 
               {/* Luminous Particles */}
-              {Array.from({ length: 8 }).map((_, i) => (
+              {Array.from({ length: 12 }).map((_, i) => (
                 <motion.div
                   key={i}
                   className="absolute w-2 h-2 rounded-full"
@@ -208,12 +208,12 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
                   animate={{
                     scale: [0, 1, 0],
                     opacity: [0, 1, 0],
-                    x: (Math.random() - 0.5) * 80,
-                    y: (Math.random() - 0.5) * 80
+                    x: (Math.random() - 0.5) * 100,
+                    y: (Math.random() - 0.5) * 100
                   }}
                   transition={{
                     duration: 3,
-                    delay: i * 0.3,
+                    delay: i * 0.2,
                     repeat: Infinity
                   }}
                 />
@@ -222,7 +222,7 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
 
             {/* Holographic Data Streams from hands */}
             <motion.div
-              className="absolute -bottom-12 -left-12 w-24 h-24"
+              className="absolute -bottom-16 -left-16 w-32 h-32"
               animate={{ 
                 rotate: -360,
                 scale: [1, 1.3, 1]
@@ -240,7 +240,7 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
             </motion.div>
 
             <motion.div
-              className="absolute -bottom-12 -right-12 w-24 h-24"
+              className="absolute -bottom-16 -right-16 w-32 h-32"
               animate={{ 
                 rotate: 360,
                 scale: [1, 1.3, 1]
@@ -268,7 +268,7 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
           >
-            <h1 className="text-5xl md:text-7xl font-black tracking-tighter"
+            <h1 className="text-6xl md:text-8xl font-black tracking-tighter"
                 style={{ 
                   color: '#FFFF00',
                   textShadow: '0 0 20px #FFFF00, 0 0 40px #FFFF00, 0 0 60px #FFFF00',
@@ -276,7 +276,7 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
                 }}>
               AIA CLUB NOW!!!
             </h1>
-            <h2 className="text-xl md:text-3xl font-black tracking-tighter mt-2"
+            <h2 className="text-2xl md:text-4xl font-black tracking-tighter mt-2"
                 style={{ 
                   color: '#00FF41',
                   textShadow: '0 0 15px #00FF41, 0 0 30px #00FF41',
