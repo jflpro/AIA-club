@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useEffect, useState } from 'react';
 import { Shield, AlertTriangle, CheckCircle, ShieldAlert } from 'lucide-react';
 import { AnonymousStorageService } from '../../services/anonymousStorage';
@@ -29,24 +27,24 @@ export default function VigilanceMeter() {
   };
 
   const getLevelText = () => {
-    if (level >= 80) return 'AI Master';
-    if (level >= 40) return 'AI Intermediate';
-    return 'AI Novice';
+    if (level >= 80) return 'Expert';
+    if (level >= 40) return 'Intermediate';
+    return 'Beginner';
   };
 
   return (
     <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 h-full flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-8">
-          <h3 className="text-xl font-black text-gray-900">AI Vigilance</h3>
+          <h3 className="text-xl font-black text-gray-900">Vigilance Level</h3>
           {getLevelIcon()}
         </div>
         
         <div className="mb-8">
           <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
-            <span>Novice</span>
+            <span>Beginner</span>
             <span className={getLevelColor()}>{getLevelText()}</span>
-            <span>Master</span>
+            <span>Expert</span>
           </div>
           
           <div className="w-full bg-gray-100 rounded-full h-6 overflow-hidden p-1">
@@ -65,7 +63,7 @@ export default function VigilanceMeter() {
         <div className={`text-6xl font-black mb-2 ${getLevelColor()}`}>
           {level}%
         </div>
-        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">AI Level</p>
+        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Vigilance</p>
       </div>
 
       {session && (

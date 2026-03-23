@@ -1,18 +1,18 @@
 export interface Module {
   id: string
-  title: string
-  description: string
+  title: { en: string; fr: string; de: string }
+  description: { en: string; fr: string; de: string }
   category: 'phishing' | 'social' | 'physical' | 'final'
   difficulty: 'beginner' | 'intermediate' | 'advanced'
   estimatedTime: number
-  objectives: string[]
+  objectives: { en: string[]; fr: string[]; de: string[] }
   content: ModuleContent[]
 }
 
 export interface ModuleContent {
   type: 'text' | 'quiz' | 'simulation'
-  title: string
-  content: string
+  title: { en: string; fr: string; de: string }
+  content: { en: string; fr: string; de: string }
   simulation?: InteractiveSimulation
   quiz?: QuizQuestion[]
 }
@@ -20,28 +20,27 @@ export interface ModuleContent {
 export interface InteractiveSimulation {
   id: string
   type: 'email' | 'social' | 'physical'
-  scenario: string
+  scenario: { en: string; fr: string; de: string }
   sender?: string
-  subject?: string
+  subject?: { en: string; fr: string; de: string }
   options: SimulationOption[]
-  redFlags?: string[]
-  explanation: string
+  explanation: { en: string; fr: string; de: string }
 }
 
 export interface SimulationOption {
   id: string
-  text: string
-  feedback: string
+  text: { en: string; fr: string; de: string }
   isCorrect: boolean
-  visualFeedback?: string
+  feedback: { en: string; fr: string; de: string }
+  visualFeedback: { en: string; fr: string; de: string }
 }
 
 export interface QuizQuestion {
   id: string
-  question: string
-  options: string[]
+  question: { en: string; fr: string; de: string }
+  options: { en: string; fr: string; de: string }[]
   correctAnswer: number
-  explanation: string
+  explanation: { en: string; fr: string; de: string }
 }
 
 export interface AnonymousSession {
