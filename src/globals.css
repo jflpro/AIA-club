@@ -83,6 +83,71 @@
   }
 }
 
+/* Cyberpunk Colors */
+.cyberpunk-pink {
+  color: #FF1493;
+}
+
+.cyberpunk-green {
+  color: #00FF41;
+}
+
+.cyberpunk-blue {
+  color: #00BFFF;
+}
+
+.cyberpunk-yellow {
+  color: #FFFF00;
+}
+
+.bg-cyberpunk-pink {
+  background-color: #FF1493;
+}
+
+.bg-cyberpunk-green {
+  background-color: #00FF41;
+}
+
+.bg-cyberpunk-blue {
+  background-color: #00BFFF;
+}
+
+.bg-cyberpunk-yellow {
+  background-color: #FFFF00;
+}
+
+.border-cyberpunk-pink {
+  border-color: #FF1493;
+}
+
+.border-cyberpunk-green {
+  border-color: #00FF41;
+}
+
+.border-cyberpunk-blue {
+  border-color: #00BFFF;
+}
+
+.border-cyberpunk-yellow {
+  border-color: #FFFF00;
+}
+
+.shadow-cyberpunk-pink {
+  box-shadow: 0 0 20px #FF1493, 0 0 40px #FF1493;
+}
+
+.shadow-cyberpunk-green {
+  box-shadow: 0 0 20px #00FF41, 0 0 40px #00FF41;
+}
+
+.shadow-cyberpunk-blue {
+  box-shadow: 0 0 20px #00BFFF, 0 0 40px #00BFFF;
+}
+
+.shadow-cyberpunk-yellow {
+  box-shadow: 0 0 20px #FFFF00, 0 0 40px #FFFF00;
+}
+
 /* Matrix Green Color */
 .text-matrix-green {
   color: #00FF41;
