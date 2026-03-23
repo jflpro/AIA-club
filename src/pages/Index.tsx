@@ -37,7 +37,7 @@ import {
   GraduationCap
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import TransformingCharacter from '../components/TransformingCharacter';
+import RealHumanToAITransformation from '../components/RealHumanToAITransformation';
 
 const Index = () => {
   const [currentConcept, setCurrentConcept] = useState(0);
@@ -102,7 +102,7 @@ const Index = () => {
     if (isAnimating) {
       const timer = setInterval(() => {
         setTransformationStage((prev) => (prev + 1) % 5);
-      }, 2000);
+      }, 3000);
       return () => clearInterval(timer);
     }
   }, [isAnimating]);
@@ -192,18 +192,18 @@ const Index = () => {
           </div>
         </motion.div>
 
-        {/* Transformation Display */}
+        {/* TRANSFORMATION RÉELLE HUMAIN → IA */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-12 mb-12">
           <div className="text-center">
-            <p className="text-sm text-gray-400 mb-4 font-bold uppercase tracking-widest">
-              Your Transformation
+            <p className="text-sm text-gray-400 mb-4 font-black uppercase tracking-widest">
+              HUMAN → AI TRANSFORMATION
             </p>
-            <TransformingCharacter stage={transformationStage} size="large" />
+            <RealHumanToAITransformation stage={transformationStage} />
             <div className="mt-6 flex justify-center gap-2">
               {[0, 1, 2, 3, 4].map((i) => (
                 <motion.div
                   key={i}
-                  className={`w-2 h-2 rounded-full transition-all ${
+                  className={`w-3 h-3 rounded-full transition-all ${
                     transformationStage >= i ? 'bg-green-400 shadow-lg shadow-green-400/50' : 'bg-gray-600'
                   }`}
                   whileHover={{ scale: 1.2 }}
