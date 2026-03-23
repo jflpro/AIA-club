@@ -1,25 +1,29 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   Shield, 
-  AlertTriangle, 
-  Mail, 
   Lock, 
   ChevronRight, 
   MousePointer2, 
-  CheckCircle2,
   ShieldAlert,
   Clock
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { AnonymousStorageService } from '../services/anonymousStorage';
 
 export default function LandingPage() {
   const [step, setStep] = useState(0);
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Check if session already exists to allow skipping
+    const session = AnonymousStorageService.getCurrentSession();
+    if (session) {
+      setStep(4); // Go straight to the start button if session exists
+    }
+
     const timers = [
       setTimeout(() => setStep(1), 500),   // 0-2s: Hook
       setTimeout(() => setStep(2), 2500),  // 2-5s: Tension
@@ -30,6 +34,8 @@ export default function LandingPage() {
   }, []);
 
   const handleStartTraining = () => {
+    // IMPORTANT: Create session before navigating to avoid the redirect loop in Dashboard
+    AnonymousStorageService.createSession();
     navigate('/dashboard');
   };
 
@@ -279,6 +285,16 @@ export default function LandingPage() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Skip Button */}
+        {step < 4 && (
+          <button 
+            onClick={() => setStep(4)}
+            className="fixed top-8 right-8 text-xs font-bold text-gray-600 hover:text-white transition-colors uppercase tracking-widest"
+          >
+            Skip Animation
+          </button>
+        )}
 
         {/* Footer Progress Indicator */}
         <div className="fixed bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
