@@ -8,12 +8,16 @@ const Index = () => {
   const [gameStarted, setGameStarted] = useState(false);
   const [playerLife, setPlayerLife] = useState(20);
   const [enemyLife, setEnemyLife] = useState(20);
-  const [playerMana, setPlayerMana] = useState({ white: 0, blue: 0, black: 0, red: 0, green: 0 });
+  const [playerMana, setPlayerMana] = useState({ white: 0, blue: 0, black: 0, red: 0, green: 0, colorless: 0 });
   const [hand, setHand] = useState([]);
   const [battleLog, setBattleLog] = useState([]);
   const [playerCreatures, setPlayerCreatures] = useState([]);
   const [enemyCreatures, setEnemyCreatures] = useState([]);
   const [turn, setTurn] = useState('player');
+  const [phase, setPhase] = useState('untap');
+  const [canPlayLand, setCanPlayLand] = useState(true);
+  const [attackingCreatures, setAttackingCreatures] = useState([]);
+  const [blockingCreatures, setBlockingCreatures] = useState([]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -31,284 +35,383 @@ const Index = () => {
     green: '#059669'
   };
 
+  // Carte spéciale Jean-François - The One Ring
+  const jeanFrancoisCard = {
+    id: 'jeanfrancois-theonering',
+    name: 'Jean-François, The One Ring',
+    cost: { blue: 1, green: 1, black: 1, white: 1, red: 1 },
+    type: 'Legendary Artifact Creature - Developer',
+    power: 10,
+    toughness: 10,
+    color: 'colorless',
+    ability: 'Indestructible, Hexproof. When Jean-François enters, transform all monoliths into microservices. Dev +10/+10',
+    flavor: '"One Developer to rule them all, One Developer to find them, One Developer to bring them all and in the microservices bind them"',
+    effect: 'legendary',
+    buff: { power: 10, toughness: 10 },
+    number: '001/001'
+  };
+
   // Cartes MTG avec effets réels contre le bot
   const mtgCards = [
+    jeanFrancoisCard,
     {
-      id: 'junior-dev',
-      name: 'Junior Developer',
-      cost: { blue: 1 },
-      type: 'Creature - Dev',
-      power: 1,
-      toughness: 1,
-      color: 'blue',
-      ability: 'Dev +1/+1: When this enters, scry 1 (look at top card of deck)',
-      flavor: '"Learning the codebase, one commit at a time"',
-      effect: 'creature',
-      buff: { power: 1, toughness: 1 }
-    },
-    {
-      id: 'senior-dev',
-      name: 'Senior Developer',
-      cost: { blue: 2, colorless: 1 },
-      type: 'Creature - Dev',
-      power: 3,
-      toughness: 3,
-      color: 'blue',
-      ability: 'Dev +3/+3: When this enters, draw a card',
-      flavor: '"I\'ve seen this bug before..."',
-      effect: 'creature',
-      buff: { power: 3, toughness: 3 }
-    },
-    {
-      id: 'tech-lead',
-      name: 'Tech Lead',
-      cost: { blue: 1, white: 2 },
-      type: 'Creature - Dev Lord',
-      power: 4,
-      toughness: 4,
-      color: 'blue',
-      ability: 'Dev +4/+4, Other Dev creatures you control get +1/+1',
-      flavor: '"Let me review that PR"',
-      effect: 'lord',
-      buff: { power: 4, toughness: 4 }
-    },
-    {
-      id: 'system-admin',
-      name: 'System Administrator',
-      cost: { white: 1, green: 1 },
-      type: 'Creature - Admin',
+      id: 'go-microservice',
+      name: 'Go Microservice',
+      cost: { blue: 1, colorless: 1 },
+      type: 'Creature - Service',
       power: 2,
-      toughness: 4,
-      color: 'white',
-      ability: 'Admin +2/+4, Vigilance (can attack and block)',
-      flavor: '"Have you tried turning it off and on again?"',
-      effect: 'creature',
-      buff: { power: 2, toughness: 4 }
-    },
-    {
-      id: 'devops-engineer',
-      name: 'DevOps Engineer',
-      cost: { red: 1, green: 1 },
-      type: 'Creature - DevOps',
-      power: 3,
       toughness: 2,
-      color: 'red',
-      ability: 'DevOps +3/+2, Haste (can attack immediately)',
-      flavor: '"It works on my machine, let me containerize it"',
+      color: 'blue',
+      ability: 'Service +2/+2: Scalable architecture',
+      flavor: '"Scalable by design, resilient by nature"',
       effect: 'creature',
-      buff: { power: 3, toughness: 2 }
+      buff: { power: 2, toughness: 2 }
     },
     {
-      id: 'database-admin',
-      name: 'Database Administrator',
-      cost: { black: 2 },
-      type: 'Creature - DBA',
-      power: 2,
-      toughness: 5,
-      color: 'black',
-      ability: 'DBA +2/+5, When this enters, destroy target artifact (enemy artifact)',
-      flavor: '"SELECT * FROM users WHERE clue > 0"',
-      effect: 'removal',
-      buff: { power: 2, toughness: 5 }
+      id: 'rabbitmq-queue',
+      name: 'RabbitMQ Queue',
+      cost: { colorless: 2 },
+      type: 'Artifact',
+      power: 0,
+      toughness: 3,
+      color: 'colorless',
+      ability: 'Queue +0/+3: Tap to add one mana for event processing',
+      flavor: '"The messenger between microservices"',
+      effect: 'mana',
+      buff: { power: 0, toughness: 3 }
     },
     {
       id: 'kubernetes-pod',
       name: 'Kubernetes Pod',
       cost: { green: 2 },
       type: 'Artifact Creature - Pod',
-      power: 2,
-      toughness: 2,
+      power: 3,
+      toughness: 3,
       color: 'green',
-      ability: 'Pod +2/+2, When this enters, create a 1/1 Service token',
-      flavor: '"Auto-scaling in progress"',
+      ability: 'Pod +3/+3: Auto-scale, create 1/1 Service token',
+      flavor: '"Orchestrating containers at scale"',
       effect: 'token',
-      buff: { power: 2, toughness: 2 }
+      buff: { power: 3, toughness: 3 }
     },
     {
-      id: 'rabbitmq-queue',
-      name: 'RabbitMQ Queue',
-      cost: { colorless: 3 },
+      id: 'mysql-database',
+      name: 'MySQL Database',
+      cost: { white: 1, colorless: 1 },
       type: 'Artifact',
       power: 0,
       toughness: 4,
-      color: 'colorless',
-      ability: 'Queue: Tap to add one mana of any color for messaging',
-      flavor: '"Message received, processing..."',
-      effect: 'mana',
+      color: 'white',
+      ability: 'Database +0/+4: Relational data storage',
+      flavor: '"ACID compliant since 1995"',
+      effect: 'defender',
       buff: { power: 0, toughness: 4 }
     },
     {
-      id: 'code-review',
-      name: 'Code Review',
-      cost: { blue: 1, white: 1 },
-      type: 'Instant',
-      power: 0,
-      toughness: 0,
-      color: 'blue',
-      ability: 'Counter target spell (block enemy action), draw a card',
-      flavor: '"This needs more tests"',
-      effect: 'counter',
-      buff: { power: 0, toughness: 0 }
-    },
-    {
-      id: 'deployment',
-      name: 'Deployment',
-      cost: { green: 1, red: 1 },
+      id: 'ddd-strategy',
+      name: 'DDD Strategy',
+      cost: { black: 2 },
       type: 'Sorcery',
       power: 0,
       toughness: 0,
-      color: 'green',
-      ability: 'Deploy: Put a +1/+1 counter on each creature you control',
-      flavor: '"Deploying to production"',
-      effect: 'buff_all',
-      buff: { power: 1, toughness: 1 }
+      color: 'black',
+      ability: 'Strategy: Search library for domain entity, put in hand',
+      flavor: '"Bounded contexts define the battlefield"',
+      effect: 'search',
+      buff: { power: 0, toughness: 0 }
+    },
+    {
+      id: 'event-driven',
+      name: 'Event-Driven Architecture',
+      cost: { red: 1, blue: 1 },
+      type: 'Enchantment',
+      power: 0,
+      toughness: 0,
+      color: 'red',
+      ability: 'Event-Driven: All spells have flash, asynchronous',
+      flavor: '"Decoupled systems, maximum flexibility"',
+      effect: 'flash',
+      buff: { power: 0, toughness: 0 }
+    },
+    {
+      id: 'monolith-transformation',
+      name: 'Monolith Transformation',
+      cost: { blue: 2, green: 2 },
+      type: 'Sorcery',
+      power: 0,
+      toughness: 0,
+      color: 'blue',
+      ability: 'Transform: Destroy target monolith, create 3 2/2 microservice tokens',
+      flavor: '"Breaking down the monolith, one service at a time"',
+      effect: 'transform',
+      buff: { power: 0, toughness: 0 }
+    },
+    {
+      id: 'api-gateway',
+      name: 'API Gateway',
+      cost: { colorless: 4 },
+      type: 'Artifact',
+      power: 0,
+      toughness: 5,
+      color: 'colorless',
+      ability: 'Gateway +0/+5: All your creatures get +1/+1 and vigilance',
+      flavor: '"The single entry point to rule them all"',
+      effect: 'buff_lord',
+      buff: { power: 0, toughness: 5 }
     }
   ];
 
-  // Animation d'intro - Carte de base MTG
-  const introCard = {
-    name: "Jean-François Langlois",
-    type: "Legendary Creature - Go Developer",
-    cost: "{U}{G}{C}",
-    power: 3,
-    toughness: 3,
-    color: "from-blue-900 via-green-900 to-gray-900",
-    ability: "When Jean-François enters, transform any monolith into microservices",
-    flavor: "\"Greatness, at any cost - especially technical debt\""
-  };
-
   const startGame = () => {
     setGameStarted(true);
-    setHand(mtgCards.slice(0, 4));
+    setHand([jeanFrancoisCard, ...mtgCards.slice(0, 3)]);
     addToLog("🎮 Combat initié ! Affrontez le bot Cardmarket !");
+    addToLog("🎯 Phase: Début de tour - Dégagement");
+    setPhase('untap');
   };
 
   const addToLog = (message) => {
-    setBattleLog(prev => [...prev.slice(-4), message]);
+    setBattleLog(prev => [...prev.slice(-6), message]);
+  };
+
+  const nextPhase = () => {
+    const phases = ['untap', 'upkeep', 'draw', 'main1', 'combat', 'main2', 'end'];
+    const currentIndex = phases.indexOf(phase);
+    const nextIndex = (currentIndex + 1) % phases.length;
+    const nextPhaseName = phases[nextIndex];
+    
+    setPhase(nextPhaseName);
+    
+    // Actions spécifiques aux phases
+    switch (nextPhaseName) {
+      case 'untap':
+        setCanPlayLand(true);
+        setAttackingCreatures([]);
+        setBlockingCreatures([]);
+        addToLog("🔄 Phase: Dégagement - Toutes les cartes se dégagent");
+        break;
+      case 'upkeep':
+        addToLog("⏰ Phase: Entretien - Effets de maintien");
+        break;
+      case 'draw':
+        drawCard();
+        break;
+      case 'main1':
+        addToLog("🏠 Phase: Principale 1 - Jouez des cartes");
+        break;
+      case 'combat':
+        addToLog("⚔️ Phase: Combat - Déclarez vos attaquants");
+        break;
+      case 'main2':
+        addToLog("🏠 Phase: Principale 2 - Dernière chance de jouer");
+        break;
+      case 'end':
+        addToLog("🏁 Phase: Fin de tour");
+        setTimeout(() => {
+          setTurn('enemy');
+          enemyTurn();
+        }, 1000);
+        break;
+    }
+  };
+
+  const drawCard = () => {
+    const remainingCards = mtgCards.filter(c => !hand.find(h => h.id === c.id));
+    if (remainingCards.length > 0) {
+      const newCard = remainingCards[Math.floor(Math.random() * remainingCards.length)];
+      setHand(prev => [...prev, newCard]);
+      addToLog(`🃏 Vous piochez: ${newCard.name}`);
+    } else {
+      addToLog("📚 Plus de cartes dans le deck !");
+    }
   };
 
   const playCard = (card) => {
-    if (turn !== 'player') {
-      addToLog("⏳ Ce n'est pas votre tour !");
+    if (turn !== 'player' || (phase !== 'main1' && phase !== 'main2')) {
+      addToLog("❌ Vous ne pouvez jouer des cartes qu'en phase principale !");
       return;
     }
 
-    // Vérifier le coût en mana (simplifié)
+    // Vérifier le coût en mana
     const totalCost = Object.values(card.cost).reduce((a, b) => a + b, 0);
-    if (totalCost > 5) { // Système de mana simplifié
+    const availableMana = Object.values(playerMana).reduce((a, b) => a + b, 0);
+    
+    if (totalCost > availableMana) {
       addToLog("💧 Pas assez de mana !");
       return;
     }
 
+    // Dépenser le mana
+    const newMana = { ...playerMana };
+    Object.entries(card.cost).forEach(([color, amount]) => {
+      if (color !== 'colorless') {
+        newMana[color] = Math.max(0, newMana[color] - amount);
+      }
+    });
+    setPlayerMana(newMana);
+
     // Jouer la carte
     setHand(prev => prev.filter(c => c.id !== card.id));
     
-    if (card.effect === 'creature' || card.effect === 'lord') {
+    if (card.effect === 'creature' || card.effect === 'lord' || card.effect === 'legendary') {
       setPlayerCreatures(prev => [...prev, card]);
       addToLog(`🗡️ ${card.name} entre en jeu (${card.power}/${card.toughness}) !`);
       
-      // Attaquer automatiquement
-      setTimeout(() => {
-        attackWithCreature(card);
-      }, 1000);
+      if (card.id === 'jeanfrancois-theonering') {
+        addToLog("✨ JEAN-FRANÇOIS ENTRE EN JEU ! Le One Ring est activé !");
+        // Effet spécial: transformer tous les monolithes
+        setEnemyCreatures(prev => prev.filter(c => !c.name.includes('Monolith')));
+        setEnemyLife(prev => prev - 5);
+        addToLog("💥 Transformation complète ! Les monolithes disparaissent !");
+      }
     } else if (card.effect === 'removal') {
-      // Détruire une créature ennemie
       if (enemyCreatures.length > 0) {
         const destroyed = enemyCreatures[0];
         setEnemyCreatures(prev => prev.slice(1));
-        setEnemyLife(prev => prev - 2);
         addToLog(`💥 ${card.name} détruit ${destroyed.name} !`);
       } else {
         setEnemyLife(prev => prev - 3);
         addToLog(`💥 ${card.name} inflige 3 dégâts directs !`);
       }
-    } else if (card.effect === 'token') {
-      setPlayerCreatures(prev => [...prev, card]);
-      addToLog(`🚀 ${card.name} crée un token 1/1 !`);
-      setTimeout(() => {
-        attackWithCreature(card);
-      }, 1000);
+    } else if (card.effect === 'transform') {
+      // Détruire des monolithes et créer des tokens
+      const monoliths = enemyCreatures.filter(c => c.name.includes('Monolith'));
+      setEnemyCreatures(prev => prev.filter(c => !c.name.includes('Monolith')));
+      addToLog(`💥 ${card.name} transforme ${monoliths.length} monolithes !`);
+      
+      // Créer des tokens
+      for (let i = 0; i < 3; i++) {
+        const token = { name: 'Microservice Token', power: 2, toughness: 2, id: `token-${Date.now()}-${i}` };
+        setPlayerCreatures(prev => [...prev, token]);
+      }
+      addToLog("🚀 3 tokens Microservice 2/2 créés !");
     } else if (card.effect === 'buff_all') {
       setPlayerCreatures(prev => prev.map(c => ({
         ...c,
         power: c.power + 1,
         toughness: c.toughness + 1
       })));
-      addToLog(`⚡ Toutes vos créatures gagnent +1/+1 !`);
-    } else if (card.effect === 'counter') {
-      addToLog(`🛡️ ${card.name} contre une action ennemie !`);
+      addToLog(`⚡ ${card.name} : toutes les créatures +1/+1 !`);
+    } else if (card.effect === 'search') {
+      addToLog(`🔍 ${card.name} : vous cherchez une entité de domaine !`);
+      drawCard();
     }
-
-    // Passer au tour du bot
-    setTimeout(() => {
-      botTurn();
-    }, 2000);
   };
 
-  const attackWithCreature = (creature) => {
-    const damage = creature.power;
+  const declareAttackers = () => {
+    if (phase !== 'combat') {
+      addToLog("❌ Vous ne pouvez attaquer qu'en phase de combat !");
+      return;
+    }
     
-    // Choisir la cible (créature ennemie ou joueur)
-    if (enemyCreatures.length > 0) {
-      // Attaquer une créature ennemie
-      const target = enemyCreatures[0];
-      const newEnemyCreatures = enemyCreatures.slice(1);
-      setEnemyCreatures(newEnemyCreatures);
-      addToLog(`⚔️ ${creature.name} attaque ${target.name} !`);
-      
-      // Retour de combat
-      if (creature.toughness <= target.power) {
-        setPlayerCreatures(prev => prev.filter(c => c.id !== creature.id));
-        addToLog(`💀 ${creature.name} est détruit par ${target.name} !`);
-      }
-    } else {
-      // Attaquer directement le joueur
-      setEnemyLife(prev => Math.max(0, prev - damage));
-      addToLog(`🎯 ${creature.name} inflige ${damage} dégâts au bot !`);
+    if (playerCreatures.length === 0) {
+      addToLog("❌ Aucune créature pour attaquer !");
+      return;
     }
+
+    setAttackingCreatures(playerCreatures);
+    addToLog(`⚔️ ${playerCreatures.length} créature(s) déclarent l'attaque !`);
+    
+    // Le bot déclare des bloqueurs
+    setTimeout(() => {
+      if (enemyCreatures.length > 0) {
+        const blockers = enemyCreatures.slice(0, Math.min(playerCreatures.length, enemyCreatures.length));
+        setBlockingCreatures(blockers);
+        addToLog(`🛡️ Le bot bloque avec ${blockers.length} créature(s) !`);
+        
+        // Résolution du combat
+        setTimeout(() => resolveCombat(), 1500);
+      } else {
+        // Dégâts directs
+        const totalDamage = playerCreatures.reduce((sum, c) => sum + c.power, 0);
+        setEnemyLife(prev => Math.max(0, prev - totalDamage));
+        addToLog(`🎯 ${totalDamage} dégâts directs au bot !`);
+        setAttackingCreatures([]);
+      }
+    }, 1000);
   };
 
-  const botTurn = () => {
-    setTurn('enemy');
+  const resolveCombat = () => {
+    // Combat simplifié : chaque attaquant combat un bloqueur
+    const attacking = [...attackingCreatures];
+    const blocking = [...blockingCreatures];
+    
+    for (let i = 0; i < Math.min(attacking.length, blocking.length); i++) {
+      const attacker = attacking[i];
+      const blocker = blocking[i];
+      
+      // L'attaquant inflige des dégâts au bloqueur
+      if (blocker.toughness <= attacker.power) {
+        setEnemyCreatures(prev => prev.filter(c => c.id !== blocker.id));
+        addToLog(`💀 ${attacker.name} détruit ${blocker.name} !`);
+      }
+      
+      // Le bloqueur inflige des dégâts à l'attaquant
+      if (attacker.toughness <= blocker.power) {
+        setPlayerCreatures(prev => prev.filter(c => c.id !== attacker.id));
+        addToLog(`💀 ${blocker.name} détruit ${attacker.name} !`);
+      }
+    }
+    
+    // Dégâts non bloqués
+    const unblockedDamage = attacking.slice(blocking.length).reduce((sum, c) => sum + c.power, 0);
+    if (unblockedDamage > 0) {
+      setEnemyLife(prev => Math.max(0, prev - unblockedDamage));
+      addToLog(`🎯 ${unblockedDamage} dégâts non bloqués !`);
+    }
+    
+    setAttackingCreatures([]);
+    setBlockingCreatures([]);
+  };
+
+  const enemyTurn = () => {
     addToLog("🤖 Tour du bot Cardmarket...");
     
+    // Phases simplifiées du bot
     setTimeout(() => {
-      // Le bot joue une carte aléatoire
+      // 1. Dégagement
+      addToLog("🔄 Bot: Dégagement");
+      
+      // 2. Pioche
       const botCards = [
-        { name: 'Legacy PHP Code', power: 2, toughness: 2, effect: 'creature' },
-        { name: 'Monolithic Architecture', power: 3, toughness: 3, effect: 'creature' },
-        { name: 'Technical Debt', power: 1, toughness: 4, effect: 'creature' },
-        { name: 'Database Lock', power: 0, effect: 'removal' }
+        { name: 'Legacy PHP Monolith', power: 3, toughness: 3, effect: 'creature' },
+        { name: 'Technical Debt', power: 2, toughness: 4, effect: 'creature' },
+        { name: 'Database Lock', power: 1, toughness: 5, effect: 'creature' },
+        { name: 'Outdated Dependencies', power: 4, toughness: 2, effect: 'creature' }
       ];
       
-      const botCard = botCards[Math.floor(Math.random() * botCards.length)];
+      const newCard = botCards[Math.floor(Math.random() * botCards.length)];
+      addToLog(`🃏 Bot pioche: ${newCard.name}`);
       
-      if (botCard.effect === 'creature') {
-        setEnemyCreatures(prev => [...prev, botCard]);
-        addToLog(`🤖 Bot joue ${botCard.name} (${botCard.power}/${botCard.toughness}) !`);
+      // 3. Jouer une carte
+      setTimeout(() => {
+        setEnemyCreatures(prev => [...prev, newCard]);
+        addToLog(`🗡️ Bot joue ${newCard.name} (${newCard.power}/${newCard.toughness}) !`);
         
-        // Attaque du bot
+        // 4. Attaque
         setTimeout(() => {
-          const damage = botCard.power;
-          setPlayerLife(prev => Math.max(0, prev - damage));
-          addToLog(`🤖 ${botCard.name} vous inflige ${damage} dégâts !`);
+          if (enemyCreatures.length > 0) {
+            const totalPower = enemyCreatures.reduce((sum, c) => sum + c.power, 0);
+            setPlayerLife(prev => Math.max(0, prev - totalPower));
+            addToLog(`⚔️ Bot attaque pour ${totalPower} dégâts !`);
+          }
           
-          setTurn('player');
-          addToLog("🎯 C'est votre tour !");
+          // 5. Fin du tour
+          setTimeout(() => {
+            setTurn('player');
+            setPhase('untap');
+            setCanPlayLand(true);
+            addToLog("🎯 C'est votre tour !");
+          }, 1500);
         }, 1500);
-      } else {
-        addToLog(`🤖 Bot utilise ${botCard.name} !`);
-        setTurn('player');
-        addToLog("🎯 C'est votre tour !");
-      }
-    }, 1500);
+      }, 1000);
+    }, 1000);
   };
 
   const drawCard = () => {
     const remainingCards = mtgCards.filter(c => !hand.find(h => h.id === c.id));
     if (remainingCards.length > 0) {
-      setHand(prev => [...prev, remainingCards[0]]);
-      addToLog("🃏 Vous piochez une carte !");
+      const newCard = remainingCards[Math.floor(Math.random() * remainingCards.length)];
+      setHand(prev => [...prev, newCard]);
+      addToLog(`🃏 Vous piochez: ${newCard.name}`);
     } else {
       addToLog("📚 Plus de cartes dans le deck !");
     }
@@ -321,6 +424,7 @@ const Index = () => {
       setGameStarted(false);
     } else if (enemyLife <= 0) {
       addToLog("🎉 Victoire ! Vous avez vaincu le bot Cardmarket !");
+      addToLog("🏆 Jean-François, The One Ring a triomphé !");
       setGameStarted(false);
     }
   }, [playerLife, enemyLife]);
@@ -356,7 +460,7 @@ const Index = () => {
 
         {/* Carte d'intro MTG */}
         <motion.div
-          className={`w-96 h-[500px] bg-gradient-to-br ${introCard.color} rounded-lg p-6 shadow-2xl border-4 border-yellow-400 relative overflow-hidden`}
+          className="w-96 h-[500px] bg-gradient-to-br from-blue-900 via-green-900 to-gray-900 rounded-lg p-6 shadow-2xl border-4 border-yellow-400 relative overflow-hidden"
           initial={{ scale: 0, rotate: -180, opacity: 0 }}
           animate={{ scale: 1, rotate: 0, opacity: 1 }}
           transition={{ duration: 2, type: "spring" }}
@@ -371,13 +475,13 @@ const Index = () => {
           {/* Header MTG */}
           <div className="relative z-10 mb-4">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-yellow-300 text-sm font-bold">{introCard.cost}</span>
+              <span className="text-yellow-300 text-sm font-bold">{jeanFrancoisCard.cost}</span>
               <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center">
                 <Star className="w-4 h-4 text-black" />
               </div>
             </div>
-            <h3 className="text-white font-black text-xl mb-1">{introCard.name}</h3>
-            <p className="text-yellow-300 text-xs">{introCard.type}</p>
+            <h3 className="text-white font-black text-xl mb-1">{jeanFrancoisCard.name}</h3>
+            <p className="text-yellow-300 text-xs">{jeanFrancoisCard.type}</p>
           </div>
 
           {/* Art de la carte */}
@@ -390,25 +494,28 @@ const Index = () => {
           >
             <div className="text-center">
               <Code className="w-16 h-16 text-white mx-auto mb-2" />
-              <div className="text-white text-sm font-bold">Microservices Architect</div>
+              <div className="text-white text-sm font-bold">The One Developer</div>
             </div>
           </motion.div>
 
           {/* Texte de carte */}
           <div className="relative z-10 flex-1">
-            <p className="text-white text-sm mb-3 leading-tight">{introCard.ability}</p>
-            <p className="text-yellow-200 text-xs italic">"{introCard.flavor}"</p>
+            <p className="text-white text-sm mb-3 leading-tight">{jeanFrancoisCard.ability}</p>
+            <p className="text-yellow-200 text-xs italic">"{jeanFrancoisCard.flavor}"</p>
           </div>
 
-          {/* Stats */}
+          {/* Stats et numéro de collection */}
           <div className="relative z-10 flex justify-between items-center mt-4 pt-2 border-t border-yellow-400/50">
             <div className="flex items-center gap-2">
               <Swords className="w-4 h-4 text-red-400" />
-              <span className="text-red-400 font-bold">{introCard.power}</span>
+              <span className="text-red-400 font-bold">{jeanFrancoisCard.power}</span>
+            </div>
+            <div className="text-yellow-300 text-xs font-bold">
+              {jeanFrancoisCard.number}
             </div>
             <div className="flex items-center gap-2">
               <Heart className="w-4 h-4 text-green-400" />
-              <span className="text-green-400 font-bold">{introCard.toughness}</span>
+              <span className="text-green-400 font-bold">{jeanFrancoisCard.toughness}</span>
             </div>
           </div>
         </motion.div>
@@ -422,10 +529,10 @@ const Index = () => {
         >
           <h2 className="text-4xl font-black text-white mb-2">
             <span className="bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">
-              TRANSFORMING MONOLITHS
+              THE ONE RING AWAKENS
             </span>
           </h2>
-          <p className="text-lg text-blue-200">Into Scalable Microservices</p>
+          <p className="text-lg text-blue-200">Jean-François, The Developer</p>
         </motion.div>
       </div>
     );
@@ -514,13 +621,13 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Mini Jeu MTG */}
+      {/* Mini Jeu MTG Complet */}
       <section id="game" className="py-20 px-6 lg:px-8 bg-gray-900/50">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-5xl font-black text-blue-300 mb-4">Mini Jeu MTG</h2>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Combattez le bot Cardmarket avec vos compétences techniques !
+              Combattez avec Jean-François, The One Ring (001/001) contre le bot Cardmarket !
             </p>
           </div>
 
@@ -530,15 +637,15 @@ const Index = () => {
                 onClick={startGame}
                 className="bg-gradient-to-r from-blue-600 to-green-600 text-white px-12 py-6 rounded-2xl font-black text-2xl hover:from-blue-700 hover:to-green-700 transition-all shadow-2xl"
               >
-                Affronter le Bot Cardmarket
+                Commencer le Combat Légendaire
               </button>
             </div>
           ) : (
-            <div className="grid lg:grid-cols-4 gap-8">
+            <div className="grid lg:grid-cols-3 gap-8">
               {/* Zone de combat principale */}
-              <div className="lg:col-span-3">
+              <div className="lg:col-span-2 space-y-6">
                 {/* Zone de combat créatures */}
-                <div className="bg-gray-800 rounded-2xl p-6 mb-6">
+                <div className="bg-gray-800 rounded-2xl p-6">
                   <h3 className="text-xl font-black text-gray-200 mb-4">Champ de Bataille</h3>
                   
                   {/* Créatures ennemies */}
@@ -559,17 +666,18 @@ const Index = () => {
                     <h4 className="text-blue-400 font-bold mb-3">Vos Créatures ({playerCreatures.length})</h4>
                     <div className="flex gap-3 flex-wrap">
                       {playerCreatures.map((creature, index) => (
-                        <div key={index} className="bg-blue-900/50 border border-blue-500/30 rounded-lg p-3">
+                        <div key={index} className={`rounded-lg p-3 border-2 ${creature.id === 'jeanfrancois-theonering' ? 'bg-yellow-900/50 border-yellow-500/50' : 'bg-blue-900/50 border-blue-500/30'}`}>
                           <div className="text-sm font-bold text-blue-200">{creature.name}</div>
                           <div className="text-xs text-blue-300">{creature.power}/{creature.toughness}</div>
+                          {creature.number && <div className="text-xs text-yellow-300 font-bold">{creature.number}</div>}
                         </div>
                       ))}
                     </div>
                   </div>
                 </div>
 
-                {/* Vie et mana */}
-                <div className="grid grid-cols-2 gap-6 mb-6">
+                {/* Vie et phase actuelle */}
+                <div className="grid grid-cols-2 gap-6">
                   <div className="bg-gray-800 rounded-2xl p-6">
                     <h4 className="text-red-400 font-bold mb-2">Bot Cardmarket</h4>
                     <div className="text-3xl font-black text-red-400">{enemyLife}</div>
@@ -583,6 +691,40 @@ const Index = () => {
                   </div>
                 </div>
 
+                {/* Contrôles de phase */}
+                <div className="bg-gray-800 rounded-2xl p-6">
+                  <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-xl font-black text-gray-200">Phase: {phase}</h3>
+                    <div className="text-sm text-gray-400">Tour: {turn === 'player' ? 'Votre tour' : 'Tour du bot'}</div>
+                  </div>
+                  
+                  <div className="flex gap-3 flex-wrap">
+                    <button
+                      onClick={nextPhase}
+                      disabled={turn !== 'player'}
+                      className="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Phase Suivante
+                    </button>
+                    
+                    <button
+                      onClick={declareAttackers}
+                      disabled={turn !== 'player' || phase !== 'combat'}
+                      className="bg-red-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-red-700 disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Déclarer Attaquants
+                    </button>
+                    
+                    <button
+                      onClick={drawCard}
+                      disabled={turn !== 'player' || (phase !== 'main1' && phase !== 'main2')}
+                      className="bg-green-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors"
+                    >
+                      Piocher Carte
+                    </button>
+                  </div>
+                </div>
+
                 {/* Main (Hand) */}
                 <div className="bg-gray-800 rounded-2xl p-6">
                   <h3 className="text-xl font-black text-gray-200 mb-4">Votre Main</h3>
@@ -590,12 +732,14 @@ const Index = () => {
                     {hand.map((card) => (
                       <motion.div
                         key={card.id}
-                        className={`bg-gradient-to-br ${card.color === 'blue' ? 'from-blue-900 to-blue-800' : 
+                        className={`rounded-lg p-4 border-2 cursor-pointer hover:scale-105 transition-transform ${card.id === 'jeanfrancois-theonering' 
+                          ? 'bg-gradient-to-br from-yellow-900 via-yellow-800 to-yellow-700 border-yellow-500/50 shadow-lg shadow-yellow-500/25' 
+                          : card.color === 'blue' ? 'from-blue-900 to-blue-800' : 
                           card.color === 'green' ? 'from-green-900 to-green-800' :
                           card.color === 'white' ? 'from-gray-100 to-gray-200 text-black' :
                           card.color === 'red' ? 'from-red-900 to-red-800' :
                           card.color === 'black' ? 'from-gray-900 to-black' :
-                          'from-gray-700 to-gray-800'} rounded-lg p-4 border-2 cursor-pointer hover:scale-105 transition-transform`}
+                          'from-gray-700 to-gray-800'} bg-gradient-to-br border-gray-600`}
                         onClick={() => playCard(card)}
                         whileHover={{ y: -5 }}
                       >
@@ -613,33 +757,65 @@ const Index = () => {
                         {card.power > 0 && (
                           <div className="flex justify-between text-xs font-bold">
                             <span className="text-red-400">{card.power}/{card.toughness}</span>
+                            {card.number && <span className="text-yellow-300">{card.number}</span>}
                           </div>
                         )}
                       </motion.div>
                     ))}
                   </div>
-                  
-                  <button
-                    onClick={drawCard}
-                    className="mt-4 bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition-colors"
-                  >
-                    Piocher une carte
-                  </button>
                 </div>
               </div>
 
-              {/* Journal de combat */}
-              <div className="bg-gray-800 rounded-2xl p-6">
-                <h3 className="text-xl font-black text-gray-200 mb-4">Journal de Combat</h3>
-                <div className="space-y-2 h-32 overflow-y-auto">
-                  {battleLog.map((log, index) => (
-                    <div key={index} className="text-sm text-gray-300 font-mono">
-                      {log}
-                    </div>
-                  ))}
+              {/* Journal de combat et infos */}
+              <div className="space-y-6">
+                {/* Journal de combat */}
+                <div className="bg-gray-800 rounded-2xl p-6">
+                  <h3 className="text-xl font-black text-gray-200 mb-4">Journal de Combat</h3>
+                  <div className="space-y-2 h-48 overflow-y-auto">
+                    {battleLog.map((log, index) => (
+                      <div key={index} className="text-sm text-gray-300 font-mono">
+                        {log}
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-4 text-xs text-gray-500">
-                  Tour: {turn === 'player' ? 'Votre tour' : 'Tour du bot'}
+
+                {/* Carte spéciale */}
+                <div className="bg-gradient-to-br from-yellow-900 via-yellow-800 to-yellow-700 rounded-2xl p-6 border-2 border-yellow-500/50 shadow-lg shadow-yellow-500/25">
+                  <h3 className="text-xl font-black text-yellow-200 mb-4 flex items-center gap-2">
+                    <Star className="w-6 h-6 text-yellow-400" />
+                    Carte Légendaire
+                  </h3>
+                  <div className="text-center">
+                    <div className="text-2xl font-black text-yellow-100 mb-2">Jean-François</div>
+                    <div className="text-lg text-yellow-200 mb-2">The One Ring</div>
+                    <div className="text-sm text-yellow-300 mb-4">Legendary Artifact Creature - Developer</div>
+                    <div className="text-xs text-yellow-400 mb-2">Indestructible, Hexproof</div>
+                    <div className="text-xs text-yellow-400">Dev +10/+10 • 001/001</div>
+                  </div>
+                </div>
+
+                {/* Compétences */}
+                <div className="bg-gray-800 rounded-2xl p-6">
+                  <h3 className="text-xl font-black text-gray-200 mb-4">Compétences Cardmarket</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 bg-blue-500 rounded-full" />
+                      <span className="text-gray-300">Go 1.23+</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 bg-green-500 rounded-full" />
+                      <span className="text-gray-300">RabbitMQ 4</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 bg-white border border-gray-400 rounded-full" />
+                      <span className="text-gray-300">MySQL 8</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-3 h-3 bg-purple-500 rounded-full" />
+                      <span className="text-gray-300">Kubernetes</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
