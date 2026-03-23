@@ -305,7 +305,7 @@ const CyberpunkInterface: React.FC<CyberpunkInterfaceProps> = ({ onStart }) => {
             </motion.button>
             
             <div className="text-white font-bold text-lg" style={{ fontFamily: 'monospace' }}>
-              {'16:00>>>18:00 MONDAY TO FRIDAY'}
+              16:00>>>18:00 MONDAY TO FRIDAY
             </div>
           </motion.div>
         </div>
