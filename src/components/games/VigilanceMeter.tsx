@@ -1,50 +1,52 @@
-import { useEffect, useState } from 'react'
-import { Shield, AlertTriangle, CheckCircle, ShieldAlert } from 'lucide-react'
-import { AnonymousStorageService } from '../../services/anonymousStorage'
+"use client";
+
+import React, { useEffect, useState } from 'react';
+import { Shield, AlertTriangle, CheckCircle, ShieldAlert } from 'lucide-react';
+import { AnonymousStorageService } from '../../services/anonymousStorage';
 
 export default function VigilanceMeter() {
-  const [level, setLevel] = useState(0)
-  const [session, setSession] = useState<any>(null)
+  const [level, setLevel] = useState(0);
+  const [session, setSession] = useState<any>(null);
 
   useEffect(() => {
-    const currentSession = AnonymousStorageService.getCurrentSession()
+    const currentSession = AnonymousStorageService.getCurrentSession();
     if (currentSession) {
-      setSession(currentSession)
-      setLevel(currentSession.vigilanceLevel || 0)
+      setSession(currentSession);
+      setLevel(currentSession.vigilanceLevel || 0);
     }
-  }, [])
+  }, []);
 
   const getLevelColor = () => {
-    if (level >= 80) return 'text-emerald-600'
-    if (level >= 40) return 'text-amber-600'
-    return 'text-rose-600'
-  }
+    if (level >= 80) return 'text-emerald-600';
+    if (level >= 40) return 'text-amber-600';
+    return 'text-rose-600';
+  };
 
   const getLevelIcon = () => {
-    if (level >= 80) return <CheckCircle className="w-8 h-8 text-emerald-600" />
-    if (level >= 40) return <Shield className="w-8 h-8 text-amber-600" />
-    return <ShieldAlert className="w-8 h-8 text-rose-600" />
-  }
+    if (level >= 80) return <CheckCircle className="w-8 h-8 text-emerald-600" />;
+    if (level >= 40) return <Shield className="w-8 h-8 text-amber-600" />;
+    return <ShieldAlert className="w-8 h-8 text-rose-600" />;
+  };
 
   const getLevelText = () => {
-    if (level >= 80) return 'Pare-feu Humain'
-    if (level >= 40) return 'Vigilant'
-    return 'Vulnérable'
-  }
+    if (level >= 80) return 'IA Maître';
+    if (level >= 40) return 'IA Intermédiaire';
+    return 'IA Novice';
+  };
 
   return (
     <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 h-full flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-8">
-          <h3 className="text-xl font-black text-gray-900">Vigilance</h3>
+          <h3 className="text-xl font-black text-gray-900">Vigilance IA</h3>
           {getLevelIcon()}
         </div>
         
         <div className="mb-8">
           <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
-            <span>Vulnérable</span>
+            <span>Novice</span>
             <span className={getLevelColor()}>{getLevelText()}</span>
-            <span>Protégé</span>
+            <span>Maître</span>
           </div>
           
           <div className="w-full bg-gray-100 rounded-full h-6 overflow-hidden p-1">
@@ -63,7 +65,7 @@ export default function VigilanceMeter() {
         <div className={`text-6xl font-black mb-2 ${getLevelColor()}`}>
           {level}%
         </div>
-        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Niveau de protection</p>
+        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Niveau IA</p>
       </div>
 
       {session && (
@@ -79,5 +81,5 @@ export default function VigilanceMeter() {
         </div>
       )}
     </div>
-  )
+  );
 }
