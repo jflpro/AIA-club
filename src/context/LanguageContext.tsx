@@ -12,7 +12,6 @@ interface LanguageContextType {
 
 const translations = {
   fr: {
-    // UI
     home: "Accueil",
     dashboard: "Tableau de bord",
     start: "Commencer",
@@ -46,26 +45,9 @@ const translations = {
     security_alert: "Alerte de Sécurité",
     account_locked: "Votre compte a été verrouillé",
     suspicious_activity: "Activité suspecte détectée. Vérifiez votre identité immédiatement.",
-    // Quest
-    quest_title: "La Quête du Saint Firewall",
-    quest_desc: "Relevez les défis ultimes de l'Infiltré. Maîtrisez l'audio et l'attaque pour devenir The Lord of Firewall.",
-    quest_button: "ENTRER DANS LA LÉGENDE",
-    vishing_title: "L'Appel du Support Fantôme",
-    vishing_desc: "Écoutez attentivement l'appel et identifiez les anomalies.",
-    redteam_title: "Atelier de l'Infiltré",
-    redteam_desc: "Construisez l'attaque parfaite pour comprendre comment elles fonctionnent.",
-    chat_title: "L'Infiltré (IA)",
-    chat_desc: "Un pirate tente de vous manipuler par chat. Ne cédez pas !",
-    vishing_play: "ÉCOUTER L'APPEL",
-    vishing_stop: "ARRÊTER",
-    vishing_flags: "Signes suspects détectés :",
-    redteam_target: "Cible visée",
-    redteam_bait: "Appât (Message)",
-    redteam_test: "TESTER LA PUISSANCE",
-    lord_rank: "THE LORD OF FIREWALL",
     // Landing Stats
     stat_phishing: "Des cyberattaques commencent par un email de phishing.",
-    stat_anon: "Anonymat garanti. Formation conforme RGPD.",
+    stat_anon: "100% Anonyme. Formation conforme RGPD.",
     stat_modules: "Modules interactifs pour une défense réelle.",
     // Simulation
     scenario_immersive: "Scénario Immersif",
@@ -77,74 +59,7 @@ const translations = {
     expert_tip: "Conseil de l'Expert",
     visual_feedback: "Analyse Visuelle"
   },
-  de: {
-    // UI
-    home: "Startseite",
-    dashboard: "Dashboard",
-    start: "Starten",
-    continue: "Fortsetzen",
-    restart: "Neustarten",
-    modules: "Schulungsmodule",
-    progress: "Ihr Fortschritt",
-    vigilance: "Wachsamkeitsstufe",
-    score: "Gesamtpunktzahl",
-    completion: "Abschluss",
-    back: "Zurück",
-    next: "Weiter",
-    finish: "Beenden",
-    expert_advice: "Expertenrat",
-    visual_analysis: "Visuelle Analyse",
-    correct: "Hervorragender Reflex!",
-    incorrect: "Achtung, Gefahr!",
-    review: "Risiken überprüfen",
-    certification: "Zertifizierungstest",
-    min: "Min",
-    skip: "Animation überspringen",
-    start_training: "Schulung starten",
-    target: "ZIEL",
-    solution: "LÖSUNG",
-    tech_stops: "Technologie stoppt 90% der Angriffe.",
-    human_stops: "Die menschliche Firewall stoppt den Rest.",
-    risk_critical: "Risikostufe: KRITISCH",
-    phishing_attack: "DIES WAR EIN PHISHING-ANGRIFF.",
-    would_click: "WÜRDEN SIE KLICKEN?",
-    action_required: "AKTION INNERHALB VON 2 STUNDEN ERFORDERLICH",
-    security_alert: "Sicherheitswarnung",
-    account_locked: "Ihr Konto wurde gesperrt",
-    suspicious_activity: "Verdächtige Aktivitäten erkannt. Überprüfen Sie sofort Ihre Identität.",
-    // Quest
-    quest_title: "Die Suche nach der Heiligen Firewall",
-    quest_desc: "Stellen Sie sich den ultimativen Herausforderungen des Infiltrators. Meistern Sie Audio und Angriff, um The Lord of Firewall zu werden.",
-    quest_button: "IN DIE LEGENDE EINTRETEN",
-    vishing_title: "Der Anruf des Phantom-Supports",
-    vishing_desc: "Hören Sie sich den Anruf genau an und identifizieren Sie Anomalien.",
-    redteam_title: "Infiltrator-Workshop",
-    redteam_desc: "Bauen Sie den perfekten Angriff auf, um zu verstehen, wie sie funktionieren.",
-    chat_title: "Der Infiltrator (KI)",
-    chat_desc: "Ein Hacker versucht, Sie per Chat zu manipulieren. Geben Sie nicht nach!",
-    vishing_play: "ANRUF ANHÖREN",
-    vishing_stop: "STOPP",
-    vishing_flags: "Verdächtige Zeichen erkannt:",
-    redteam_target: "Zielgruppe",
-    redteam_bait: "Köder (Nachricht)",
-    redteam_test: "STÄRKE TESTEN",
-    lord_rank: "THE LORD OF FIREWALL",
-    // Landing Stats
-    stat_phishing: "Der Cyberangriffe beginnen mit einer Phishing-E-Mail.",
-    stat_anon: "Anonymität garantiert. DSGVO-konforme Schulung.",
-    stat_modules: "Interaktive Module für reale Verteidigung.",
-    // Simulation
-    scenario_immersive: "Immersives Szenario",
-    analyze_situation: "Analysieren Sie die Situation und wählen Sie die beste Aktion.",
-    from: "Von:",
-    subject: "Betreff:",
-    excellent_reflex: "Hervorragender Reflex!",
-    warning_danger: "Achtung, Gefahr!",
-    expert_tip: "Expertenrat",
-    visual_feedback: "Visuelle Analyse"
-  },
   en: {
-    // UI
     home: "Home",
     dashboard: "Dashboard",
     start: "Start",
@@ -178,26 +93,9 @@ const translations = {
     security_alert: "Security Alert",
     account_locked: "Your account has been locked",
     suspicious_activity: "Suspicious activity detected. Verify your identity immediately.",
-    // Quest
-    quest_title: "The Quest for the Holy Firewall",
-    quest_desc: "Take on the ultimate challenges of the Infiltrator. Master audio and attack to become The Lord of Firewall.",
-    quest_button: "ENTER THE LEGEND",
-    vishing_title: "The Phantom Support Call",
-    vishing_desc: "Listen carefully to the call and identify anomalies.",
-    redteam_title: "Infiltrator Workshop",
-    redteam_desc: "Build the perfect attack to understand how they work.",
-    chat_title: "The Infiltrator (AI)",
-    chat_desc: "A hacker is trying to manipulate you via chat. Don't give in!",
-    vishing_play: "LISTEN TO CALL",
-    vishing_stop: "STOP",
-    vishing_flags: "Suspicious signs detected:",
-    redteam_target: "Target",
-    redteam_bait: "Bait (Message)",
-    redteam_test: "TEST POWER",
-    lord_rank: "THE LORD OF FIREWALL",
     // Landing Stats
     stat_phishing: "Of cyber attacks start with a phishing email.",
-    stat_anon: "Anonymity guaranteed. GDPR compliant training.",
+    stat_anon: "100% Anonymous. GDPR compliant training.",
     stat_modules: "Interactive modules for real-world defense.",
     // Simulation
     scenario_immersive: "Immersive Scenario",
@@ -208,6 +106,54 @@ const translations = {
     warning_danger: "Warning, Danger!",
     expert_tip: "Expert Tip",
     visual_feedback: "Visual Analysis"
+  },
+  de: {
+    home: "Startseite",
+    dashboard: "Dashboard",
+    start: "Starten",
+    continue: "Fortsetzen",
+    restart: "Neustarten",
+    modules: "Schulungsmodule",
+    progress: "Ihr Fortschritt",
+    vigilance: "Wachsamkeitsstufe",
+    score: "Gesamtpunktzahl",
+    completion: "Abschluss",
+    back: "Zurück",
+    next: "Weiter",
+    finish: "Beenden",
+    expert_advice: "Expertenrat",
+    visual_analysis: "Visuelle Analyse",
+    correct: "Hervorragender Reflex!",
+    incorrect: "Achtung, Gefahr!",
+    review: "Risiken überprüfen",
+    certification: "Zertifizierungstest",
+    min: "Min",
+    skip: "Animation überspringen",
+    start_training: "Schulung starten",
+    target: "ZIEL",
+    solution: "LÖSUNG",
+    tech_stops: "Technologie stoppt 90% der Angriffe.",
+    human_stops: "Die menschliche Firewall stoppt den Rest.",
+    risk_critical: "Risikostufe: KRITISCH",
+    phishing_attack: "DIES WAR EIN PHISHING-ANGRIFF.",
+    would_click: "WÜRDEN SIE KLICKEN?",
+    action_required: "AKTION INNERHALB VON 2 STUNDEN ERFORDERLICH",
+    security_alert: "Sicherheitswarnung",
+    account_locked: "Ihr Konto wurde gesperrt",
+    suspicious_activity: "Verdächtige Aktivitäten erkannt. Überprüfen Sie sofort Ihre Identität.",
+    // Landing Stats
+    stat_phishing: "Der Cyberangriffe beginnen mit einer Phishing-E-Mail.",
+    stat_anon: "100% Anonym. DSGVO-konforme Schulung.",
+    stat_modules: "Interaktive Module für reale Verteidigung.",
+    // Simulation
+    scenario_immersive: "Immersives Szenario",
+    analyze_situation: "Analysieren Sie die Situation und wählen Sie die beste Aktion.",
+    from: "Von:",
+    subject: "Betreff:",
+    excellent_reflex: "Hervorragender Reflex!",
+    warning_danger: "Achtung, Gefahr!",
+    expert_tip: "Expertenrat",
+    visual_feedback: "Visuelle Analyse"
   }
 };
 
@@ -215,12 +161,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('hf_language');
+    const saved = localStorage.getItem('aia_language');
     return (saved as Language) || 'fr';
   });
 
   useEffect(() => {
-    localStorage.setItem('hf_language', language);
+    localStorage.setItem('aia_language', language);
   }, [language]);
 
   const t = (key: string) => {
