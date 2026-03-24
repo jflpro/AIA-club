@@ -2,11 +2,11 @@
 
 **La formation IA qui transforme votre carrière en 30 jours**
 
-## 📋 Description
+## 🎯 Mission
 
-Transformez votre carrière en 30 jours avec la formation IA la plus intensive. Certificats reconnus, experts Silicon Valley, résultats garantis.
+Transformer des débutants en experts IA en 30 jours grâce à une méthode éprouvée et immersive.
 
-## 🎯 Features
+## ✨ Concepts Uniques
 
 ### 🎮 **Mission Impossible Gamification**
 - Chaque jour = une mission secrète
@@ -29,18 +29,15 @@ Transformez votre carrière en 30 jours avec la formation IA la plus intensive. 
 - **Animations**: Framer Motion
 - **Icons**: Lucide React
 - **Build**: Vite
-- **Routing**: React Router
-- **State**: Local Storage
-- **Multi-langue**: Français, Anglais, Allemand
 
 ## 📦 Installation
 
 ```bash
 # Cloner le repository
-git clone https://github.com/jflpro/gentle-axolotl-trot.git
+git clone https://github.com/[votre-nom]/aia-club.git
 
 # Entrer dans le dossier
-cd gentle-axolotl-trot
+cd aia-club
 
 # Installer les dépendances
 npm install
@@ -60,13 +57,6 @@ npm install -g vercel
 vercel
 ```
 
-### Netlify
-```bash
-npm install -g netlify-cli
-npm run build
-netlify deploy --prod --dir=dist
-```
-
 ## 📊 Statistiques Impressionnantes
 
 - **50,000+** membres actifs
@@ -76,35 +66,11 @@ netlify deploy --prod --dir=dist
 
 ## 🎨 Features
 
-- ✅ Interface immersive avec animations Matrix
+- ✅ Interface immersive avec animations fluides
 - ✅ Design moderne et épuré
 - ✅ Responsive sur tous les appareils
 - ✅ Optimisé pour la conversion
 - ✅ Animations époustouflantes
-- ✅ Multi-langue (FR/EN/DE)
-- ✅ 100% anonyme et RGPD compliant
-
-## 🏆 Parcours de Formation
-
-### Semaine 1: Fondamentaux IA & Automation
-- Certificat: AI Fundamentals
-- Automatisation 80% des tâches
-- Prompt Engineering avancé
-
-### Semaine 2: Applications IA Avancées
-- Certificat: Advanced AI Applications  
-- Machine Learning & Data Analysis
-- API Integration
-
-### Semaine 3: Stratégie Business IA
-- Certificat: AI Business Strategy
-- Business Intelligence
-- ROI Analysis
-
-### Semaine 4: Leadership & Transformation
-- Certificat: Expert IA & Transformation
-- AI Leadership
-- Strategic Implementation
 
 ## 📄 Licence
 
@@ -117,11 +83,3 @@ Les contributions sont les bienvenues !
 ---
 
 **AIA CLUB** - Préparez-vous à dominer l'ère de l'intelligence artificielle.
-
-## 🔗 Liens Utiles
-
-- [Site Web](https://aia-club.vercel.app)
-- [Documentation](https://github.com/jflpro/gentle-axolotl-trot/wiki)
-- [Support](mailto:support@aia-club.com)
-
-Made with ❤️ by the AIA Club Team
