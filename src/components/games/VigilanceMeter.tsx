@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { Award, TrendingUp, Target, Zap } from 'lucide-react';
-import { AnonymousStorageService } from '../services/anonymousStorage';
+import React, { useEffect, useState } from "react";
+import { Award, TrendingUp, Target, Zap } from "lucide-react";
+import { AnonymousStorageService } from "../../services/anonymousStorage";
 
 export default function VigilanceMeter() {
   const [level, setLevel] = useState(0);
