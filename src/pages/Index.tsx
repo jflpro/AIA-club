@@ -96,6 +96,42 @@ const Index = () => {
       {/* Content with faces and button */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen">
         
+        {/* AIA CLUB Publicité - AU DESSUS DU "WHERE..." */}
+        <motion.div 
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 1 }}
+          className="text-center mb-12 max-w-4xl"
+        >
+          <div className="bg-gradient-to-r from-cyan-500 to-blue-600 p-8 rounded-3xl text-white shadow-2xl shadow-cyan-500/50 border border-cyan-400/30">
+            <h2 className="text-3xl md:text-4xl font-black mb-6 tracking-tight">
+              🚀 AIA CLUB - VRAIE FORMATION AVEC RÉSULTATS CONCRETS
+            </h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+              <div>
+                <h3 className="text-xl font-black mb-4 text-cyan-200">📜 4 CERTIFICATS OFFICIELS</h3>
+                <p className="text-cyan-100 font-medium mb-2">1 certificat par semaine</p>
+                <ul className="text-sm text-cyan-100 space-y-1">
+                  <li>• Automatiser 80% des tâches quotidiennes</li>
+                  <li>• Créer des apps IA sans coder</li>
+                  <li>• Analyser des données complexes</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h3 className="text-xl font-black mb-4 text-blue-200">💼 BOOST CARRIÈRE x100</h3>
+                <p className="text-blue-100 font-medium mb-2">Formation 4 semaines intensive</p>
+                <ul className="text-sm text-blue-100 space-y-1">
+                  <li>• Experts du top niveau mondial</li>
+                  <li>• Projets réels, app et portfolio</li>
+                  <li>• Opportunités d'emploi boostées</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Faces Section */}
         <motion.div 
           className="flex items-center justify-center gap-16 mb-16"
@@ -128,12 +164,11 @@ const Index = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 1 }}
         >
-          <h1 className="text-4xl md:text-6xl font-black text-matrix-green mb-4 tracking-wider">
+          <h1 className="text-4xl md:text-6xl font-black text-white mb-6">
             WHERE MACHINES MEET HUMANS
-          </h1>
-          <h2 className="text-2xl md:text-4xl font-black text-matrix-green tracking-wider">
+            <br />
             AND IDEAS SPARK
-          </h2>
+          </h1>
         </motion.div>
 
         {/* Enter Button - FIXED */}
