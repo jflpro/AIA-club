@@ -21,7 +21,7 @@ const Index = () => {
     navigate('/dashboard');
   };
 
-  // AI Face Component
+  // AI Face Component with smile
   const AIFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -45,6 +45,9 @@ const Index = () => {
           transition={{ duration: 1, repeat: Infinity, delay: 0.5 }}
         />
         
+        {/* AI Smile */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-12 h-3 bg-white rounded-full" />
+        
         {/* AI Interface Lines */}
         {stage >= 3 && (
           <>
@@ -61,7 +64,7 @@ const Index = () => {
     </motion.div>
   );
 
-  // Human Face Component
+  // Human Face Component with smile
   const HumanFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -77,8 +80,8 @@ const Index = () => {
         <div className="absolute top-8 left-6 w-4 h-4 bg-gray-800 rounded-full" />
         <div className="absolute top-8 right-6 w-4 h-4 bg-gray-800 rounded-full" />
         
-        {/* Human Mouth */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-8 h-2 bg-gray-800 rounded-full" />
+        {/* Human Smile */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-10 h-3 bg-gray-800 rounded-full" />
       </div>
       
       {/* Human Label */}
@@ -170,29 +173,6 @@ const Index = () => {
             AND IDEAS SPARK
           </h1>
         </motion.div>
-
-        {/* Enter Button - FIXED */}
-        <motion.button
-          onClick={handleEnter}
-          className="group relative bg-[#00FF41] text-black px-20 py-10 rounded-3xl font-black text-3xl flex items-center gap-6 shadow-2xl hover:shadow-[#00FF41]/60 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 1, type: "spring" }}
-          whileHover={{ 
-            boxShadow: '0 0 40px #00FF41, 0 0 80px #00FF41, 0 0 120px #00FF41',
-            textShadow: '0 0 10px rgba(0,0,0,0.5)'
-          }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <span>ENTER THE MATRIX</span>
-          <motion.div
-            animate={{ x: [0, 12, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="text-4xl"
-          >
-            →
-          </motion.div>
-        </motion.button>
       </div>
     </div>
   );
