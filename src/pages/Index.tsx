@@ -45,7 +45,7 @@ const Index = () => {
           transition={{ duration: 1, repeat: Infinity, delay: 0.5 }}
         />
         
-        {/* AI Big Smile */}
+        {/* AI Big Smile - REQUIRED SMILE */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-14 h-6 bg-white rounded-full" />
         
         {/* AI Interface Lines */}
@@ -64,7 +64,7 @@ const Index = () => {
     </motion.div>
   );
 
-  // Human Face Component with big smile
+  // Human Face Component with big smile - REQUIRED SMILE
   const HumanFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -80,7 +80,7 @@ const Index = () => {
         <div className="absolute top-8 left-6 w-4 h-4 bg-gray-800 rounded-full" />
         <div className="absolute top-8 right-6 w-4 h-4 bg-gray-800 rounded-full" />
         
-        {/* Human Big Smile */}
+        {/* Human Big Smile - REQUIRED SMILE */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-12 h-6 bg-gray-800 rounded-full" />
       </div>
       
@@ -99,7 +99,7 @@ const Index = () => {
       {/* Content with faces and button */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen">
         
-        {/* AIA CLUB Publicité - AU DESSUS DU "WHERE..." */}
+        {/* AIA CLUB Advertisement - ABOVE "WHERE..." */}
         <motion.div 
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -108,27 +108,27 @@ const Index = () => {
         >
           <div className="bg-gradient-to-r from-cyan-500 to-blue-600 p-8 rounded-3xl text-white shadow-2xl shadow-cyan-500/50 border border-cyan-400/30">
             <h2 className="text-3xl md:text-4xl font-black mb-6 tracking-tight">
-              🚀 AIA CLUB - VRAIE FORMATION AVEC RÉSULTATS CONCRETS
+              🚀 AIA CLUB - REAL TRAINING WITH CONCRETE RESULTS
             </h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
               <div>
-                <h3 className="text-xl font-black mb-4 text-cyan-200">📜 4 CERTIFICATS OFFICIELS</h3>
-                <p className="text-cyan-100 font-medium mb-2">1 certificat par semaine</p>
+                <h3 className="text-xl font-black mb-4 text-cyan-200">📜 4 OFFICIAL CERTIFICATES</h3>
+                <p className="text-cyan-100 font-medium mb-2">1 certificate per week</p>
                 <ul className="text-sm text-cyan-100 space-y-1">
-                  <li>• Automatiser 80% des tâches quotidiennes</li>
-                  <li>• Créer des apps IA sans coder</li>
-                  <li>• Analyser des données complexes</li>
+                  <li>• Automate 80% of daily tasks</li>
+                  <li>• Create AI apps without coding</li>
+                  <li>• Analyze complex data</li>
                 </ul>
               </div>
               
               <div>
-                <h3 className="text-xl font-black mb-4 text-blue-200">💼 BOOST CARRIÈRE x100</h3>
-                <p className="text-blue-100 font-medium mb-2">Formation 4 semaines intensive</p>
+                <h3 className="text-xl font-black mb-4 text-blue-200">💼 CAREER BOOST x100</h3>
+                <p className="text-blue-100 font-medium mb-2">4-week intensive training</p>
                 <ul className="text-sm text-blue-100 space-y-1">
-                  <li>• Experts du top niveau mondial</li>
-                  <li>• Projets réels, app et portfolio</li>
-                  <li>• Opportunités d'emploi boostées</li>
+                  <li>• Top-level global experts</li>
+                  <li>• Real projects, app & portfolio</li>
+                  <li>• Boosted job opportunities</li>
                 </ul>
               </div>
             </div>
