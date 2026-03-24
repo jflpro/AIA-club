@@ -21,16 +21,9 @@ const Index = () => {
     navigate('/dashboard');
   };
 
-  // AI Face Emoji with big smile
+  // AI Face Emoji - STATIC
   const AIFace = ({ stage }: { stage: number }) => (
-    <motion.div 
-      className="relative w-32 h-32"
-      animate={{ 
-        scale: [1, 1.1, 1],
-        rotate: stage >= 3 ? [0, 5, -5, 0] : 0
-      }}
-      transition={{ duration: 2, repeat: Infinity }}
-    >
+    <div className="relative w-32 h-32">
       {/* AI Core Head - GREEN MATRIX */}
       <div className="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-full shadow-2xl shadow-green-500/50 flex items-center justify-center">
         {/* AI Emoji with big smile */}
@@ -41,19 +34,12 @@ const Index = () => {
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-green-400 font-black text-sm uppercase tracking-widest">
         AI
       </div>
-    </motion.div>
+    </div>
   );
 
-  // Human Face Emoji with big smile - CONVERTED TO GREEN MATRIX
+  // Human Face Emoji - STATIC GREEN MATRIX
   const HumanFace = ({ stage }: { stage: number }) => (
-    <motion.div 
-      className="relative w-32 h-32"
-      animate={{ 
-        scale: stage <= 2 ? [1, 1.05, 1] : [1, 0.9, 1],
-        y: stage >= 3 ? [0, -5, 0] : 0
-      }}
-      transition={{ duration: 2, repeat: Infinity }}
-    >
+    <div className="relative w-32 h-32">
       {/* Human Head - CONVERTED TO GREEN MATRIX */}
       <div className="absolute inset-0 bg-gradient-to-br from-green-300 to-green-500 rounded-full shadow-lg flex items-center justify-center">
         {/* Human Emoji with big smile */}
@@ -64,7 +50,7 @@ const Index = () => {
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-green-400 font-black text-sm uppercase tracking-widest">
         HUMAN
       </div>
-    </motion.div>
+    </div>
   );
 
   // Transformation Progress Bar - STABLE AND FIXED
@@ -73,12 +59,7 @@ const Index = () => {
     const stages = ['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'];
     
     return (
-      <motion.div 
-        className="w-full max-w-md mx-auto mb-8"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5 }}
-      >
+      <div className="w-full max-w-md mx-auto mb-8">
         <div className="bg-black/80 rounded-2xl p-6 border border-green-500/50 backdrop-blur-sm">
           <h3 className="text-green-400 font-black text-center mb-4 uppercase tracking-wider">
             Transformation Progress
@@ -113,7 +94,7 @@ const Index = () => {
             </span>
           </div>
         </div>
-      </motion.div>
+      </div>
     );
   };
 
@@ -125,13 +106,8 @@ const Index = () => {
       {/* Content with faces and button */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen">
         
-        {/* AIA CLUB Advertisement - ABOVE "WHERE..." */}
-        <motion.div 
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 1 }}
-          className="text-center mb-12 max-w-4xl"
-        >
+        {/* AIA CLUB Advertisement - STATIC */}
+        <div className="text-center mb-12 max-w-4xl">
           <div className="bg-gradient-to-r from-green-500 to-green-600 p-8 rounded-3xl text-black shadow-2xl shadow-green-500/50 border border-green-400/30">
             <h2 className="text-3xl md:text-4xl font-black mb-6 tracking-tight">
               🚀 AIA CLUB - REAL TRAINING WITH CONCRETE RESULTS
@@ -159,49 +135,34 @@ const Index = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Transformation Progress Bar - STABLE AND FIXED */}
         <TransformationProgress stage={transformationStage} />
 
-        {/* Faces Section */}
-        <motion.div 
-          className="flex items-center justify-center gap-16 mb-16"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 1 }}
-        >
+        {/* Faces Section - STATIC */}
+        <div className="flex items-center justify-center gap-16 mb-16">
           <HumanFace stage={transformationStage} />
-          <motion.div 
+          <div 
             className="text-6xl font-black text-matrix-green"
-            animate={{ 
-              opacity: [0.5, 1, 0.5],
-              scale: [1, 1.2, 1]
-            }}
-            transition={{ duration: 2, repeat: Infinity }}
             style={{ 
               color: '#00FF41',
               textShadow: '0 0 20px #00FF41'
             }}
           >
             VS
-          </motion.div>
+          </div>
           <AIFace stage={transformationStage} />
-        </motion.div>
+        </div>
 
-        {/* Slogan - GREEN MATRIX */}
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 1 }}
-        >
+        {/* Slogan - GREEN MATRIX STATIC */}
+        <div className="text-center mb-16">
           <h1 className="text-4xl md:text-6xl font-black text-green-400 mb-6" style={{ color: '#00FF41' }}>
             WHERE MACHINES MEET HUMANS
             <br />
             AND IDEAS SPARK
           </h1>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
