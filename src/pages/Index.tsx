@@ -21,7 +21,7 @@ const Index = () => {
     navigate('/dashboard');
   };
 
-  // AI Face Component with smile
+  // AI Face Component with big smile
   const AIFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -45,14 +45,14 @@ const Index = () => {
           transition={{ duration: 1, repeat: Infinity, delay: 0.5 }}
         />
         
-        {/* AI Smile */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-12 h-3 bg-white rounded-full" />
+        {/* AI Big Smile */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-14 h-6 bg-white rounded-full" />
         
         {/* AI Interface Lines */}
         {stage >= 3 && (
           <>
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-12 h-1 bg-cyan-400 rounded" />
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-8 h-1 bg-cyan-300 rounded" />
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-12 h-1 bg-cyan-400 rounded" />
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-8 h-1 bg-cyan-300 rounded" />
           </>
         )}
       </div>
@@ -64,7 +64,7 @@ const Index = () => {
     </motion.div>
   );
 
-  // Human Face Component with smile
+  // Human Face Component with big smile
   const HumanFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -80,8 +80,8 @@ const Index = () => {
         <div className="absolute top-8 left-6 w-4 h-4 bg-gray-800 rounded-full" />
         <div className="absolute top-8 right-6 w-4 h-4 bg-gray-800 rounded-full" />
         
-        {/* Human Smile */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-10 h-3 bg-gray-800 rounded-full" />
+        {/* Human Big Smile */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-12 h-6 bg-gray-800 rounded-full" />
       </div>
       
       {/* Human Label */}
