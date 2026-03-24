@@ -67,7 +67,7 @@ const Index = () => {
     </motion.div>
   );
 
-  // Transformation Progress Bar - FIXED GREEN MATRIX
+  // Transformation Progress Bar - STABLE AND FIXED
   const TransformationProgress = ({ stage }: { stage: number }) => {
     const progress = (stage / 4) * 100;
     const stages = ['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'];
@@ -84,7 +84,7 @@ const Index = () => {
             Transformation Progress
           </h3>
           
-          {/* Progress Bar - FIXED GREEN MATRIX */}
+          {/* Progress Bar - STABLE GREEN MATRIX */}
           <div className="w-full bg-gray-900 rounded-full h-4 mb-4 overflow-hidden border border-green-500/30">
             <div 
               className="h-full bg-green-500 rounded-full transition-all duration-500"
@@ -161,7 +161,7 @@ const Index = () => {
           </div>
         </motion.div>
 
-        {/* Transformation Progress Bar - FIXED GREEN MATRIX */}
+        {/* Transformation Progress Bar - STABLE AND FIXED */}
         <TransformationProgress stage={transformationStage} />
 
         {/* Faces Section */}
@@ -189,14 +189,14 @@ const Index = () => {
           <AIFace stage={transformationStage} />
         </motion.div>
 
-        {/* Slogan */}
+        {/* Slogan - GREEN MATRIX */}
         <motion.div 
           className="text-center mb-16"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1, duration: 1 }}
         >
-          <h1 className="text-4xl md:text-6xl font-black text-white mb-6">
+          <h1 className="text-4xl md:text-6xl font-black text-green-400 mb-6" style={{ color: '#00FF41' }}>
             WHERE MACHINES MEET HUMANS
             <br />
             AND IDEAS SPARK
