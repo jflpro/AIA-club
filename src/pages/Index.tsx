@@ -44,7 +44,7 @@ const Index = () => {
     </motion.div>
   );
 
-  // Human Face Emoji with big smile
+  // Human Face Emoji with big smile - CONVERTED TO GREEN MATRIX
   const HumanFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -54,14 +54,14 @@ const Index = () => {
       }}
       transition={{ duration: 2, repeat: Infinity }}
     >
-      {/* Human Head */}
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-200 to-amber-400 rounded-full shadow-lg flex items-center justify-center">
+      {/* Human Head - CONVERTED TO GREEN MATRIX */}
+      <div className="absolute inset-0 bg-gradient-to-br from-green-300 to-green-500 rounded-full shadow-lg flex items-center justify-center">
         {/* Human Emoji with big smile */}
         <div className="text-6xl">😊</div>
       </div>
       
-      {/* Human Label */}
-      <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-amber-400 font-black text-sm uppercase tracking-widest">
+      {/* Human Label - CONVERTED TO GREEN */}
+      <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-green-400 font-black text-sm uppercase tracking-widest">
         HUMAN
       </div>
     </motion.div>
