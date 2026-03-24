@@ -1,12 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Zap } from 'lucide-react';
-import { LanguageSelector } from './LanguageSelector';
-import { useLanguage } from '../context/LanguageContext';
 
 export default function Header() {
-  const { t } = useLanguage();
-
   return (
     <header className="sticky top-0 z-50 bg-black/90 backdrop-blur-sm border-b border-matrix-green/30">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -22,9 +18,8 @@ export default function Header() {
           
           <nav className="flex items-center space-x-6">
             <Link to="/dashboard" className="text-gray-400 hover:text-matrix-green transition-colors font-medium">
-              {t('dashboard')}
+              Dashboard
             </Link>
-            <LanguageSelector />
           </nav>
         </div>
       </div>

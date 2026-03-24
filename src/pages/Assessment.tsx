@@ -8,51 +8,51 @@ const questions = [
   {
     id: 1,
     icon: <Timer className="w-8 h-8 text-matrix-green" />,
-    question: "Combien d'heures par semaine perdez-vous sur des tâches répétitives qui pourraient être automatisées par l'IA ?",
+    question: "How many hours per week do you waste on repetitive tasks that AI could automate?",
     options: [
-      { text: "Moins de 5h", value: 1 },
-      { text: "Entre 5h et 15h", value: 2 },
-      { text: "Plus de 15h (Je perds un temps précieux)", value: 3 }
+      { text: "Less than 5h", value: 1 },
+      { text: "Between 5h and 15h", value: 2 },
+      { text: "More than 15h (I am losing precious time)", value: 3 }
     ]
   },
   {
     id: 2,
     icon: <TrendingUp className="w-8 h-8 text-matrix-green" />,
-    question: "Savez-vous que 80% des métiers seront radicalement transformés par l'IA d'ici 2030 ?",
+    question: "Are you aware that 80% of jobs will be radically transformed by AI by 2030?",
     options: [
-      { text: "Je ne savais pas, c'est inquiétant", value: 1 },
-      { text: "J'en ai entendu parler mais je ne suis pas prêt", value: 2 },
-      { text: "Je veux être celui qui maîtrise cette transformation", value: 3 }
+      { text: "I didn't know, that's concerning", value: 1 },
+      { text: "I've heard of it but I'm not ready", value: 2 },
+      { text: "I want to be the one mastering this change", value: 3 }
     ]
   },
   {
     id: 3,
     icon: <Zap className="w-8 h-8 text-matrix-green" />,
-    question: "Avez-vous déjà créé une application ou un outil personnalisé avec l'IA sans coder ?",
+    question: "Have you ever created a custom application or tool with AI without coding?",
     options: [
-      { text: "Jamais, je ne savais pas que c'était possible", value: 1 },
-      { text: "J'ai essayé mais c'est trop complexe seul", value: 2 },
-      { text: "Pas encore, mais je sais que c'est le futur", value: 3 }
+      { text: "Never, I didn't know it was possible", value: 1 },
+      { text: "I tried but it's too complex alone", value: 2 },
+      { text: "Not yet, but I know it's the future", value: 3 }
     ]
   },
   {
     id: 4,
     icon: <Target className="w-8 h-8 text-matrix-green" />,
-    question: "Quelle serait l'augmentation de votre valeur sur le marché si vous maîtrisiez les outils des experts de la Silicon Valley ?",
+    question: "What would be the increase in your market value if you mastered Silicon Valley expert tools?",
     options: [
-      { text: "+20% (Evolution standard)", value: 1 },
-      { text: "+50% (Expertise recherchée)", value: 2 },
-      { text: "x2 ou plus (Transformation totale de carrière)", value: 3 }
+      { text: "+20% (Standard evolution)", value: 1 },
+      { text: "+50% (Highly sought-after expertise)", value: 2 },
+      { text: "x2 or more (Total career transformation)", value: 3 }
     ]
   },
   {
     id: 5,
     icon: <AlertTriangle className="w-8 h-8 text-matrix-green" />,
-    question: "Êtes-vous prêt à laisser passer la plus grande révolution technologique de notre siècle ?",
+    question: "Are you ready to let the greatest technological revolution of our century pass you by?",
     options: [
-      { text: "Non, je ne veux pas rester sur le bord de la route", value: 3 },
-      { text: "Je sens que c'est le moment d'agir", value: 3 },
-      { text: "Je veux rejoindre l'élite de l'IA maintenant", value: 3 }
+      { text: "No, I don't want to be left behind", value: 3 },
+      { text: "I feel it's time to act", value: 3 },
+      { text: "I want to join the AI elite now", value: 3 }
     ]
   }
 ];
@@ -94,7 +94,7 @@ export default function Assessment() {
             >
               <div className="flex justify-between items-center mb-8">
                 <div className="text-matrix-green font-black text-sm tracking-widest uppercase">
-                  Évaluation Anonyme - Étape {currentStep + 1}/5
+                  Anonymous Assessment - Step {currentStep + 1}/5
                 </div>
                 <div className="flex gap-1">
                   {questions.map((_, i) => (
@@ -141,16 +141,16 @@ export default function Assessment() {
               </div>
               
               <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
-                DIAGNOSTIC TERMINÉ
+                DIAGNOSTIC COMPLETE
               </h2>
               
               <div className="bg-black/10 p-6 rounded-2xl mb-8 text-left">
-                <p className="text-xl font-bold mb-4">⚠️ ANALYSE CRITIQUE :</p>
+                <p className="text-xl font-bold mb-4">⚠️ CRITICAL ANALYSIS:</p>
                 <p className="font-medium leading-relaxed">
-                  Votre profil montre un potentiel d'automatisation de <span className="font-black underline">85%</span>. 
-                  Chaque jour sans formation IA est une perte de valeur sur le marché. 
+                  Your profile shows an automation potential of <span className="font-black underline">85%</span>. 
+                  Every day without AI training is a loss of market value. 
                   <br /><br />
-                  L'opportunité AIA Club est ouverte pour une durée limitée. Ne laissez pas les autres prendre l'avance technologique.
+                  The AIA Club opportunity is open for a limited time. Don't let others take the technological lead.
                 </p>
               </div>
 
@@ -161,12 +161,12 @@ export default function Assessment() {
                 className="w-full bg-black text-matrix-green py-6 rounded-2xl font-black text-2xl flex items-center justify-center gap-4 hover:bg-gray-900 transition-all shadow-xl"
               >
                 <Zap className="w-8 h-8" />
-                SAISIR L'OPPORTUNITÉ MAINTENANT
+                SEIZE THE OPPORTUNITY NOW
                 <ArrowRight className="w-6 h-6" />
               </motion.button>
               
               <p className="mt-6 text-sm font-bold opacity-60 uppercase tracking-widest">
-                Accès immédiat aux 4 certificats et à la communauté
+                Immediate access to 4 certificates and the community
               </p>
             </motion.div>
           )}

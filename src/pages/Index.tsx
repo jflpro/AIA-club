@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import MatrixRain from '../components/MatrixRain';
-import { Zap, ArrowRight, Users, Award, Target, TrendingUp } from 'lucide-react';
+import { Zap, ArrowRight } from 'lucide-react';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -19,39 +19,28 @@ const Index = () => {
     navigate('/assessment');
   };
 
-  // AI Face Emoji - STATIC
-  const AIFace = ({ stage }: { stage: number }) => (
+  const AIFace = () => (
     <div className="relative w-32 h-32">
-      {/* AI Core Head - GREEN MATRIX */}
       <div className="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-full shadow-2xl shadow-green-500/50 flex items-center justify-center">
-        {/* AI Emoji with big smile */}
         <div className="text-6xl">🤖</div>
       </div>
-      
-      {/* AI Label */}
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-green-400 font-black text-sm uppercase tracking-widest">
         AI
       </div>
     </div>
   );
 
-  // Human Face Emoji - STATIC GREEN MATRIX
-  const HumanFace = ({ stage }: { stage: number }) => (
+  const HumanFace = () => (
     <div className="relative w-32 h-32">
-      {/* Human Head - CONVERTED TO GREEN MATRIX */}
       <div className="absolute inset-0 bg-gradient-to-br from-green-300 to-green-500 rounded-full shadow-lg flex items-center justify-center">
-        {/* Human Emoji with big smile */}
         <div className="text-6xl">😊</div>
       </div>
-      
-      {/* Human Label - CONVERTED TO GREEN */}
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-green-400 font-black text-sm uppercase tracking-widest">
         HUMAN
       </div>
     </div>
   );
 
-  // Transformation Progress Bar - STABLE AND FIXED
   const TransformationProgress = ({ stage }: { stage: number }) => {
     const progress = (stage / 4) * 100;
     const stages = ['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'];
@@ -62,16 +51,12 @@ const Index = () => {
           <h3 className="text-green-400 font-black text-center mb-4 uppercase tracking-wider">
             Transformation Progress
           </h3>
-          
-          {/* Progress Bar - STABLE GREEN MATRIX */}
           <div className="w-full bg-gray-900 rounded-full h-4 mb-4 overflow-hidden border border-green-500/30">
             <div 
               className="h-full bg-green-500 rounded-full transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
-          
-          {/* Stage Indicator */}
           <div className="flex justify-between text-xs text-gray-400 mb-2">
             {stages.map((stageName, index) => (
               <span 
@@ -84,8 +69,6 @@ const Index = () => {
               </span>
             ))}
           </div>
-          
-          {/* Current Stage */}
           <div className="text-center">
             <span className="text-green-400 font-black text-lg">
               {stages[stage]} - {Math.round(progress)}%
@@ -98,13 +81,10 @@ const Index = () => {
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-black">
-      {/* Matrix Rain Background Only */}
       <MatrixRain />
       
-      {/* Content with faces and button */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen">
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-6">
         
-        {/* AIA CLUB Advertisement - STATIC */}
         <div className="text-center mb-12 max-w-4xl">
           <div className="bg-gradient-to-r from-green-500 to-green-600 p-8 rounded-3xl text-black shadow-2xl shadow-green-500/50 border border-green-400/30">
             <h2 className="text-3xl md:text-4xl font-black mb-6 tracking-tight">
@@ -135,34 +115,24 @@ const Index = () => {
           </div>
         </div>
 
-        {/* Transformation Progress Bar - STABLE AND FIXED */}
         <TransformationProgress stage={transformationStage} />
 
-        {/* Faces Section - STATIC */}
         <div className="flex items-center justify-center gap-16 mb-16">
-          <HumanFace stage={transformationStage} />
-          <div 
-            className="text-6xl font-black text-matrix-green"
-            style={{ 
-              color: '#00FF41',
-              textShadow: '0 0 20px #00FF41'
-            }}
-          >
+          <HumanFace />
+          <div className="text-6xl font-black text-matrix-green" style={{ color: '#00FF41', textShadow: '0 0 20px #00FF41' }}>
             VS
           </div>
-          <AIFace stage={transformationStage} />
+          <AIFace />
         </div>
 
-        {/* Slogan - GREEN MATRIX STATIC */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-6xl font-black text-green-400 mb-6" style={{ color: '#00FF41' }}>
-            WHERE MACHINES MEET HUMANS
+            EVOLVE OR BECOME OBSOLETE.
             <br />
-            AND IDEAS SPARK
+            THE AI REVOLUTION WAITS FOR NO ONE.
           </h1>
         </div>
 
-        {/* CTA Button - AIA CLUB STYLE */}
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -174,19 +144,18 @@ const Index = () => {
           <ArrowRight className="w-5 h-5" />
         </motion.button>
 
-        {/* Stats Section */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           <div className="bg-black/50 p-6 rounded-2xl border border-green-500/30 backdrop-blur-sm">
-            <div className="text-3xl font-black text-green-400 mb-2">50,000+</div>
-            <div className="text-gray-400 text-sm font-medium">Membres Actifs</div>
+            <div className="text-3xl font-black text-green-400 mb-2">Active Members</div>
+            <div className="text-gray-400 text-sm font-medium">Global Community</div>
           </div>
           <div className="bg-black/50 p-6 rounded-2xl border border-green-500/30 backdrop-blur-sm">
             <div className="text-3xl font-black text-green-400 mb-2">98.7%</div>
-            <div className="text-gray-400 text-sm font-medium">Taux de Réussite</div>
+            <div className="text-gray-400 text-sm font-medium">Success Rate</div>
           </div>
           <div className="bg-black/50 p-6 rounded-2xl border border-green-500/30 backdrop-blur-sm">
-            <div className="text-3xl font-black text-green-400 mb-2">30 Jours</div>
-            <div className="text-gray-400 text-sm font-medium">Formation Intensive</div>
+            <div className="text-3xl font-black text-green-400 mb-2">30 Days</div>
+            <div className="text-gray-400 text-sm font-medium">Intensive Training</div>
           </div>
         </div>
       </div>

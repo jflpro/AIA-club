@@ -22,9 +22,9 @@ export default function VigilanceMeter() {
   };
 
   const getLevelText = () => {
-    if (level >= 80) return 'Expert IA';
-    if (level >= 40) return 'Praticien IA';
-    return 'Apprenti IA';
+    if (level >= 80) return 'AI Expert';
+    if (level >= 40) return 'AI Practitioner';
+    return 'AI Apprentice';
   };
 
   return (
@@ -35,7 +35,7 @@ export default function VigilanceMeter() {
       className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-8 border border-gray-600 shadow-2xl"
     >
       <div className="flex items-center justify-between mb-8">
-        <h3 className="text-xl font-black text-white">Niveau Matrix</h3>
+        <h3 className="text-xl font-black text-white">Matrix Level</h3>
         <div className="p-3 bg-matrix-green/20 rounded-lg">
           <Award className="w-6 h-6 text-matrix-green" />
         </div>
@@ -43,7 +43,7 @@ export default function VigilanceMeter() {
       
       <div className="mb-8">
         <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
-          <span>Débutant</span>
+          <span>Beginner</span>
           <span className={getLevelColor()}>{getLevelText()}</span>
           <span>Expert</span>
         </div>
@@ -70,7 +70,7 @@ export default function VigilanceMeter() {
         >
           {level}%
         </motion.div>
-        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Compétences IA</p>
+        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">AI Skills</p>
       </div>
 
       {session && (
@@ -78,7 +78,7 @@ export default function VigilanceMeter() {
           <div className="flex items-center justify-between p-4 bg-gray-700 rounded-xl">
             <div className="flex items-center gap-3">
               <Target className="w-5 h-5 text-blue-400" />
-              <span className="text-gray-300 text-sm">Modules Complétés</span>
+              <span className="text-gray-300 text-sm">Modules Completed</span>
             </div>
             <span className="text-white font-bold">{session.completedModules?.length || 0}/4</span>
           </div>
@@ -86,7 +86,7 @@ export default function VigilanceMeter() {
           <div className="flex items-center justify-between p-4 bg-gray-700 rounded-xl">
             <div className="flex items-center gap-3">
               <TrendingUp className="w-5 h-5 text-emerald-400" />
-              <span className="text-gray-300 text-sm">Score Total</span>
+              <span className="text-gray-300 text-sm">Total Score</span>
             </div>
             <span className="text-white font-bold">{session.totalScore || 0}</span>
           </div>
@@ -94,7 +94,7 @@ export default function VigilanceMeter() {
           <div className="flex items-center justify-between p-4 bg-gray-700 rounded-xl">
             <div className="flex items-center gap-3">
               <Zap className="w-5 h-5 text-purple-400" />
-              <span className="text-gray-300 text-sm">Certificats</span>
+              <span className="text-gray-300 text-sm">Certificates</span>
             </div>
             <span className="text-matrix-green font-bold">{Math.floor((session.completedModules?.length || 0) / 4 * 4)}/4</span>
           </div>
@@ -103,7 +103,7 @@ export default function VigilanceMeter() {
 
       <div className="mt-6 p-4 bg-matrix-green/10 rounded-xl border border-matrix-green/20">
         <p className="text-matrix-green text-xs text-center font-bold uppercase tracking-wider">
-          Prochain certificat: {level >= 80 ? 'TOUS OBTENUS!' : `${80 - level}% restants`}
+          Next certificate: {level >= 80 ? 'ALL OBTAINED!' : `${80 - level}% remaining`}
         </p>
       </div>
     </motion.div>
