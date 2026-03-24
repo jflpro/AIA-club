@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Award, TrendingUp, Target, Zap } from "lucide-react";
-import { AnonymousStorageService } from "../services/anonymousStorage";
+import { AnonymousStorageService } from "../../services/anonymousStorage";
+import { motion } from "framer-motion";
 
 export default function VigilanceMeter() {
   const [level, setLevel] = useState(0);
@@ -27,7 +28,12 @@ export default function VigilanceMeter() {
   };
 
   return (
-    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-8 border border-gray-600 shadow-2xl">
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.5 }}
+      className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-8 border border-gray-600 shadow-2xl"
+    >
       <div className="flex items-center justify-between mb-8">
         <h3 className="text-xl font-black text-white">Niveau Matrix</h3>
         <div className="p-3 bg-matrix-green/20 rounded-lg">
@@ -43,20 +49,27 @@ export default function VigilanceMeter() {
         </div>
         
         <div className="w-full bg-gray-700 rounded-full h-6 overflow-hidden p-1">
-          <div 
+          <motion.div 
+            initial={{ width: 0 }}
+            animate={{ width: `${level}%` }}
+            transition={{ duration: 1, ease: "easeOut" }}
             className={`h-full rounded-full transition-all duration-1000 ease-out ${
               level >= 80 ? 'bg-emerald-500' : 
               level >= 40 ? 'bg-blue-500' : 'bg-purple-500'
             }`}
-            style={{ width: `${level}%` }}
           />
         </div>
       </div>
 
       <div className="text-center mb-8">
-        <div className={`text-5xl font-black mb-2 ${getLevelColor()}`}>
+        <motion.div 
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
+          className={`text-5xl font-black mb-2 ${getLevelColor()}`}
+        >
           {level}%
-        </div>
+        </motion.div>
         <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Compétences IA</p>
       </div>
 
@@ -93,6 +106,6 @@ export default function VigilanceMeter() {
           Prochain certificat: {level >= 80 ? 'TOUS OBTENUS!' : `${80 - level}% restants`}
         </p>
       </div>
-    </div>
+    </motion.div>
   );
 }
