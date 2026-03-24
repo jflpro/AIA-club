@@ -144,13 +144,16 @@ export default function Assessment() {
                 DIAGNOSTIC COMPLETE
               </h2>
               
-              <div className="bg-black/10 p-6 rounded-2xl mb-8 text-left">
-                <p className="text-xl font-bold mb-4">⚠️ CRITICAL ANALYSIS:</p>
-                <p className="font-medium leading-relaxed">
-                  Your profile shows an automation potential of <span className="font-black underline">85%</span>. 
+              <div className="bg-black/10 p-8 rounded-2xl mb-8 text-center border-2 border-black/20">
+                <p className="text-2xl font-black mb-4 text-black uppercase tracking-tighter">
+                  THE FUTURE IS ALREADY HERE. <br />
+                  DON'T BE THE ONE LEFT BEHIND.
+                </p>
+                <p className="font-bold text-lg leading-relaxed opacity-80">
+                  Your profile shows an automation potential of <span className="underline">85%</span>. 
                   Every day without AI training is a loss of market value. 
                   <br /><br />
-                  The AIA Club opportunity is open for a limited time. Don't let others take the technological lead.
+                  <span className="bg-black text-matrix-green px-2 py-1 rounded">JOIN THE ELITE 1% WHO MASTER THE MATRIX.</span>
                 </p>
               </div>
 
