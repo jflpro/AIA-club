@@ -67,7 +67,7 @@ const Index = () => {
     </motion.div>
   );
 
-  // Transformation Progress Bar
+  // Transformation Progress Bar - NO BLINKING
   const TransformationProgress = ({ stage }: { stage: number }) => {
     const progress = (stage / 4) * 100;
     const stages = ['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'];
@@ -84,13 +84,11 @@ const Index = () => {
             Transformation Progress
           </h3>
           
-          {/* Progress Bar */}
+          {/* Progress Bar - NO ANIMATION */}
           <div className="w-full bg-gray-700 rounded-full h-4 mb-4 overflow-hidden">
-            <motion.div 
-              className="h-full bg-gradient-to-r from-amber-500 via-purple-500 to-cyan-500 rounded-full"
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 1, ease: "easeOut" }}
+            <div 
+              className="h-full bg-gradient-to-r from-amber-500 via-purple-500 to-cyan-500 rounded-full transition-all duration-500"
+              style={{ width: `${progress}%` }}
             />
           </div>
           
@@ -163,7 +161,7 @@ const Index = () => {
           </div>
         </motion.div>
 
-        {/* Transformation Progress Bar */}
+        {/* Transformation Progress Bar - NO BLINKING */}
         <TransformationProgress stage={transformationStage} />
 
         {/* Faces Section */}
