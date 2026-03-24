@@ -2,8 +2,8 @@ export interface Module {
   id: string
   title: { en: string; fr: string; de: string }
   description: { en: string; fr: string; de: string }
-  category: 'phishing' | 'social' | 'physical' | 'final'
-  difficulty: 'beginner' | 'intermediate' | 'advanced'
+  category: 'ai-fundamentals' | 'ai-advanced' | 'ai-strategy' | 'ai-leadership'
+  difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert'
   estimatedTime: number
   objectives: { en: string[]; fr: string[]; de: string[] }
   content: ModuleContent[]
@@ -19,7 +19,7 @@ export interface ModuleContent {
 
 export interface InteractiveSimulation {
   id: string
-  type: 'email' | 'social' | 'physical'
+  type: 'project' | 'email' | 'social' | 'physical'
   scenario: { en: string; fr: string; de: string }
   sender?: string
   subject?: { en: string; fr: string; de: string }
@@ -51,6 +51,7 @@ export interface AnonymousSession {
   totalScore: number
   completedModules: string[]
   vigilanceLevel: number
+  certificates: Certificate[]
 }
 
 export interface ModuleScore {
@@ -59,4 +60,14 @@ export interface ModuleScore {
   maxScore: number
   completedAt: Date
   attempts: number
+}
+
+export interface Certificate {
+  id: string
+  title: string
+  week: number
+  completedAt: Date
+  skills: string[]
+  instructor: string
+  project: string
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Shield, AlertTriangle, CheckCircle, ShieldAlert } from 'lucide-react';
-import { AnonymousStorageService } from '../../services/anonymousStorage';
+import { Award, TrendingUp, Target, Zap } from 'lucide-react';
+import { AnonymousStorageService } from '../services/anonymousStorage';
 
 export default function VigilanceMeter() {
   const [level, setLevel] = useState(0);
@@ -16,68 +16,83 @@ export default function VigilanceMeter() {
 
   const getLevelColor = () => {
     if (level >= 80) return 'text-emerald-600';
-    if (level >= 40) return 'text-amber-600';
-    return 'text-rose-600';
-  };
-
-  const getLevelIcon = () => {
-    if (level >= 80) return <CheckCircle className="w-8 h-8 text-emerald-600" />;
-    if (level >= 40) return <Shield className="w-8 h-8 text-amber-600" />;
-    return <ShieldAlert className="w-8 h-8 text-rose-600" />;
+    if (level >= 40) return 'text-blue-600';
+    return 'text-purple-600';
   };
 
   const getLevelText = () => {
-    if (level >= 80) return 'Expert';
-    if (level >= 40) return 'Intermediate';
-    return 'Beginner';
+    if (level >= 80) return 'Expert IA';
+    if (level >= 40) return 'Praticien IA';
+    return 'Apprenti IA';
   };
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100 h-full flex flex-col justify-between">
-      <div>
-        <div className="flex items-center justify-between mb-8">
-          <h3 className="text-xl font-black text-gray-900">Vigilance Level</h3>
-          {getLevelIcon()}
+    <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl p-8 border border-gray-600 shadow-2xl">
+      <div className="flex items-center justify-between mb-8">
+        <h3 className="text-xl font-black text-white">Niveau Matrix</h3>
+        <div className="p-3 bg-matrix-green/20 rounded-lg">
+          <Award className="w-6 h-6 text-matrix-green" />
+        </div>
+      </div>
+      
+      <div className="mb-8">
+        <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
+          <span>Débutant</span>
+          <span className={getLevelColor()}>{getLevelText()}</span>
+          <span>Expert</span>
         </div>
         
-        <div className="mb-8">
-          <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
-            <span>Beginner</span>
-            <span className={getLevelColor()}>{getLevelText()}</span>
-            <span>Expert</span>
-          </div>
-          
-          <div className="w-full bg-gray-100 rounded-full h-6 overflow-hidden p-1">
-            <div 
-              className={`h-full rounded-full transition-all duration-1000 ease-out ${
-                level >= 80 ? 'bg-emerald-500' : 
-                level >= 40 ? 'bg-amber-500' : 'bg-rose-500'
-              }`}
-              style={{ width: `${level}%` }}
-            />
-          </div>
+        <div className="w-full bg-gray-700 rounded-full h-6 overflow-hidden p-1">
+          <div 
+            className={`h-full rounded-full transition-all duration-1000 ease-out ${
+              level >= 80 ? 'bg-emerald-500' : 
+              level >= 40 ? 'bg-blue-500' : 'bg-purple-500'
+            }`}
+            style={{ width: `${level}%` }}
+          />
         </div>
       </div>
 
-      <div className="text-center">
-        <div className={`text-6xl font-black mb-2 ${getLevelColor()}`}>
+      <div className="text-center mb-8">
+        <div className={`text-5xl font-black mb-2 ${getLevelColor()}`}>
           {level}%
         </div>
-        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Vigilance</p>
+        <p className="text-gray-400 font-bold text-sm uppercase tracking-widest">Compétences IA</p>
       </div>
 
       {session && (
-        <div className="mt-8 pt-6 border-t border-gray-100 grid grid-cols-2 gap-4">
-          <div className="text-center">
-            <p className="text-[10px] font-black text-gray-400 uppercase mb-1">Modules</p>
-            <p className="text-xl font-black text-gray-900">{session.completedModules?.length || 0}/15</p>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-xl">
+            <div className="flex items-center gap-3">
+              <Target className="w-5 h-5 text-blue-400" />
+              <span className="text-gray-300 text-sm">Modules Complétés</span>
+            </div>
+            <span className="text-white font-bold">{session.completedModules?.length || 0}/4</span>
           </div>
-          <div className="text-center">
-            <p className="text-[10px] font-black text-gray-400 uppercase mb-1">Score</p>
-            <p className="text-xl font-black text-gray-900">{session.totalScore || 0}</p>
+          
+          <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-xl">
+            <div className="flex items-center gap-3">
+              <TrendingUp className="w-5 h-5 text-emerald-400" />
+              <span className="text-gray-300 text-sm">Score Total</span>
+            </div>
+            <span className="text-white font-bold">{session.totalScore || 0}</span>
+          </div>
+          
+          <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-xl">
+            <div className="flex items-center gap-3">
+              <Zap className="w-5 h-5 text-purple-400" />
+              <span className="text-gray-300 text-sm">Certificats</span>
+            </div>
+            <span className="text-matrix-green font-bold">{Math.floor((session.completedModules?.length || 0) / 4 * 4)}/4</span>
           </div>
         </div>
       )}
+
+      <div className="mt-6 p-4 bg-matrix-green/10 rounded-xl border border-matrix-green/20">
+        <p className="text-matrix-green text-xs text-center font-bold uppercase tracking-wider">
+          Prochain certificat: {level >= 80 ? 'TOUS OBTENUS!' : `${80 - level}% restants`}
+        </p>
+      </div>
     </div>
   );
 }
