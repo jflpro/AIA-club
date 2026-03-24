@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { Zap, ArrowRight, AlertTriangle, Timer, TrendingUp, Target, ShieldCheck } from 'lucide-react';
+import { Zap, ArrowRight, AlertTriangle, Timer, TrendingUp, Target, ShieldCheck, Rocket, Clock, BarChart3 } from 'lucide-react';
 import MatrixRain from '../components/MatrixRain';
 
 const questions = [
@@ -82,7 +82,7 @@ export default function Assessment() {
     <div className="min-h-screen bg-black relative overflow-hidden flex items-center justify-center p-6">
       <MatrixRain />
       
-      <div className="relative z-10 w-full max-w-2xl">
+      <div className="relative z-10 w-full max-w-3xl">
         <AnimatePresence mode="wait">
           {!isFinished ? (
             <motion.div
@@ -94,7 +94,7 @@ export default function Assessment() {
             >
               <div className="flex justify-between items-center mb-8">
                 <div className="text-matrix-green font-black text-sm tracking-widest uppercase">
-                  Anonymous Assessment - Step {currentStep + 1}/5
+                  AIA CLUB ASSESSMENT - Step {currentStep + 1}/5
                 </div>
                 <div className="flex gap-1">
                   {questions.map((_, i) => (
@@ -134,42 +134,67 @@ export default function Assessment() {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-gradient-to-br from-matrix-green to-emerald-600 p-10 md:p-16 rounded-3xl text-black shadow-2xl shadow-matrix-green/50 border border-white/20 text-center"
+              className="bg-black/90 border-2 border-matrix-green/50 p-8 md:p-12 rounded-[2.5rem] text-white shadow-[0_0_50px_rgba(0,255,65,0.2)] backdrop-blur-2xl text-center"
             >
-              <div className="mb-8 inline-block p-4 bg-black/20 rounded-full">
-                <ShieldCheck className="w-16 h-16" />
-              </div>
+              <motion.div 
+                initial={{ y: -20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.2 }}
+                className="mb-6 inline-block p-4 bg-matrix-green/20 rounded-full border border-matrix-green/40"
+              >
+                <ShieldCheck className="w-12 h-12 text-matrix-green" />
+              </motion.div>
               
-              <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
+              <h2 className="text-4xl md:text-6xl font-black mb-4 tracking-tighter text-matrix-green">
                 DIAGNOSTIC COMPLETE
               </h2>
               
-              <div className="bg-black/10 p-8 rounded-2xl mb-8 text-center border-2 border-black/20">
-                <p className="text-2xl font-black mb-4 text-black uppercase tracking-tighter">
-                  THE FUTURE IS ALREADY HERE. <br />
-                  DON'T BE THE ONE LEFT BEHIND.
+              <p className="text-xl md:text-2xl font-bold mb-10 text-gray-300 italic">
+                "The AI Revolution is here. Will you lead or be left behind?"
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                <div className="bg-white/5 p-6 rounded-3xl border border-white/10 flex flex-col items-center">
+                  <Rocket className="w-8 h-8 text-matrix-green mb-3" />
+                  <div className="text-3xl font-black text-white">85%</div>
+                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">Automation Potential</div>
+                </div>
+                <div className="bg-white/5 p-6 rounded-3xl border border-white/10 flex flex-col items-center">
+                  <BarChart3 className="w-8 h-8 text-blue-400 mb-3" />
+                  <div className="text-3xl font-black text-white">2X</div>
+                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">Market Value Boost</div>
+                </div>
+                <div className="bg-white/5 p-6 rounded-3xl border border-white/10 flex flex-col items-center">
+                  <Clock className="w-8 h-8 text-purple-400 mb-3" />
+                  <div className="text-3xl font-black text-white">15h+</div>
+                  <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">Weekly Time Saved</div>
+                </div>
+              </div>
+              
+              <div className="bg-matrix-green/10 p-8 rounded-3xl mb-10 text-center border border-matrix-green/30">
+                <p className="text-2xl font-black mb-4 text-white uppercase tracking-tighter">
+                  YOUR 30-DAY TRANSFORMATION STARTS NOW.
                 </p>
-                <p className="font-bold text-lg leading-relaxed opacity-80">
-                  Your profile shows an automation potential of <span className="underline">85%</span>. 
-                  Every day without AI training is a loss of market value. 
-                  <br /><br />
-                  <span className="bg-black text-matrix-green px-2 py-1 rounded">JOIN THE ELITE 1% WHO MASTER THE MATRIX.</span>
+                <p className="font-medium text-lg text-gray-300 leading-relaxed">
+                  You have the potential to become an <span className="text-matrix-green font-black">AI ELITE</span>. 
+                  Every day you wait, your competitors are gaining the technological lead. 
+                  Seize your spot in the AIA Club today.
                 </p>
               </div>
 
               <motion.button
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0,255,65,0.4)" }}
                 whileTap={{ scale: 0.95 }}
                 onClick={startTraining}
-                className="w-full bg-black text-matrix-green py-6 rounded-2xl font-black text-2xl flex items-center justify-center gap-4 hover:bg-gray-900 transition-all shadow-xl"
+                className="w-full bg-matrix-green text-black py-6 rounded-2xl font-black text-2xl flex items-center justify-center gap-4 hover:bg-green-400 transition-all shadow-xl"
               >
                 <Zap className="w-8 h-8" />
-                SEIZE THE OPPORTUNITY NOW
+                JOIN THE AIA CLUB ELITE
                 <ArrowRight className="w-6 h-6" />
               </motion.button>
               
-              <p className="mt-6 text-sm font-bold opacity-60 uppercase tracking-widest">
-                Immediate access to 4 certificates and the community
+              <p className="mt-6 text-xs font-black text-gray-500 uppercase tracking-[0.3em]">
+                Immediate access to 4 certificates & global community
               </p>
             </motion.div>
           )}
