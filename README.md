@@ -1,4 +1,4 @@
-# 🚀 AIA CLUB NOW
+# 🚀 AIA CLUB
 
 **La formation IA qui transforme votre carrière en 30 jours**
 
@@ -34,10 +34,10 @@ Transformer des débutants en experts IA en 30 jours grâce à une méthode épr
 
 ```bash
 # Cloner le repository
-git clone https://github.com/[votre-nom]/aia-club-now.git
+git clone https://github.com/[votre-nom]/aia-club.git
 
 # Entrer dans le dossier
-cd aia-club-now
+cd aia-club
 
 # Installer les dépendances
 npm install
@@ -82,4 +82,4 @@ Les contributions sont les bienvenues !
 
 ---
 
-**AIA CLUB NOW** - Préparez-vous à dominer l'ère de l'intelligence artificielle.
+**AIA CLUB** - Préparez-vous à dominer l'ère de l'intelligence artificielle.

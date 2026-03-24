@@ -1,7 +1,7 @@
 {
-  "name": "aia-club-now",
+  "name": "aia-club",
   "version": "1.0.0",
-  "description": "AIA Club NOW - La formation IA qui transforme votre carrière en 30 jours",
+  "description": "AIA Club - La formation IA qui transforme votre carrière en 30 jours",
   "type": "module",
   "scripts": {
     "dev": "vite",

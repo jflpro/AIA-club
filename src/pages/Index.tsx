@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import MatrixRain from '../components/MatrixRain';
+import { Zap, ArrowRight, Users, Award, Target, TrendingUp } from 'lucide-react';
 
 const Index = () => {
   const navigate = useNavigate();
@@ -17,7 +18,6 @@ const Index = () => {
   }, []);
 
   const handleEnter = () => {
-    console.log('Enter button clicked - navigating to dashboard');
     navigate('/dashboard');
   };
 
@@ -162,6 +162,34 @@ const Index = () => {
             <br />
             AND IDEAS SPARK
           </h1>
+        </div>
+
+        {/* CTA Button - AIA CLUB STYLE */}
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={handleEnter}
+          className="bg-gradient-to-r from-green-500 to-green-600 text-black px-12 py-6 rounded-2xl font-black text-xl flex items-center gap-3 hover:from-green-400 hover:to-green-500 transition-all shadow-2xl shadow-green-500/50 border border-green-400/30"
+        >
+          <Zap className="w-6 h-6" />
+          ENTER AIA CLUB
+          <ArrowRight className="w-5 h-5" />
+        </motion.button>
+
+        {/* Stats Section */}
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="bg-black/50 p-6 rounded-2xl border border-green-500/30 backdrop-blur-sm">
+            <div className="text-3xl font-black text-green-400 mb-2">50,000+</div>
+            <div className="text-gray-400 text-sm font-medium">Membres Actifs</div>
+          </div>
+          <div className="bg-black/50 p-6 rounded-2xl border border-green-500/30 backdrop-blur-sm">
+            <div className="text-3xl font-black text-green-400 mb-2">98.7%</div>
+            <div className="text-gray-400 text-sm font-medium">Taux de Réussite</div>
+          </div>
+          <div className="bg-black/50 p-6 rounded-2xl border border-green-500/30 backdrop-blur-sm">
+            <div className="text-3xl font-black text-green-400 mb-2">30 Jours</div>
+            <div className="text-gray-400 text-sm font-medium">Formation Intensive</div>
+          </div>
         </div>
       </div>
     </div>
