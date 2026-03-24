@@ -150,77 +150,107 @@ export const modules: Module[] = [
         content: { 
           en: 'Learn to develop comprehensive AI strategies that align with business goals and drive measurable ROI across the organization.',
           fr: 'Apprenez à développer des stratégies IA complètes qui s\'alignent avec les objectifs business et génèrent un ROI mesurable dans toute l\'organisation.',
-          de: 'Lernen Sie, umfassende KI-Strategien zu entwickeln, die sich mit Geschäftszielen ausrichten und messbaren ROI in der ges<dyad-write path="src/types/index.ts">
-export interface Module {
-  id: string
-  title: { en: string; fr: string; de: string }
-  description: { en: string; fr: string; de: string }
-  category: 'ai-fundamentals' | 'ai-advanced' | 'ai-strategy' | 'ai-leadership'
-  difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert'
-  estimatedTime: number
-  objectives: { en: string[]; fr: string[]; de: string[] }
-  content: ModuleContent[]
-}
-
-export interface ModuleContent {
-  type: 'text' | 'quiz' | 'simulation'
-  title: { en: string; fr: string; de: string }
-  content: { en: string; fr: string; de: string }
-  simulation?: InteractiveSimulation
-  quiz?: QuizQuestion[]
-}
-
-export interface InteractiveSimulation {
-  id: string
-  type: 'project' | 'email' | 'social' | 'physical'
-  scenario: { en: string; fr: string; de: string }
-  sender?: string
-  subject?: { en: string; fr: string; de: string }
-  options: SimulationOption[]
-  explanation: { en: string; fr: string; de: string }
-}
-
-export interface SimulationOption {
-  id: string
-  text: { en: string; fr: string; de: string }
-  isCorrect: boolean
-  feedback: { en: string; fr: string; de: string }
-  visualFeedback: { en: string; fr: string; de: string }
-}
-
-export interface QuizQuestion {
-  id: string
-  question: { en: string; fr: string; de: string }
-  options: { en: string; fr: string; de: string }[]
-  correctAnswer: number
-  explanation: { en: string; fr: string; de: string }
-}
-
-export interface AnonymousSession {
-  sessionId: string
-  startTime: Date
-  currentModule: number
-  scores: ModuleScore[]
-  totalScore: number
-  completedModules: string[]
-  vigilanceLevel: number
-  certificates: Certificate[]
-}
-
-export interface ModuleScore {
-  moduleId: string
-  score: number
-  maxScore: number
-  completedAt: Date
-  attempts: number
-}
-
-export interface Certificate {
-  id: string
-  title: string
-  week: number
-  completedAt: Date
-  skills: string[]
-  instructor: string
-  project: string
-}
+          de: 'Lernen Sie, umfassende KI-Strategien zu entwickeln, die sich mit Geschäftszielen ausrichten und messbaren ROI in der gesamten Organisation erzielen.'
+        }
+      },
+      {
+        type: 'simulation',
+        title: { en: 'AI ROI Analysis Project', fr: 'Projet d\'Analyse ROI IA', de: 'KI-ROI-Analyse Projekt' },
+        content: { en: 'Calculate the return on investment for AI initiatives and build a business case.', fr: 'Calculez le retour sur investissement pour les initiatives IA et construisez un business case.', de: 'Berechnen Sie die Rendite für KI-Initiativen und erstellen Sie einen Business Case.' },
+        simulation: {
+          id: 'sim-ai3',
+          type: 'project',
+          scenario: {
+            en: 'Your company wants to implement AI for customer service. Calculate the ROI and build a compelling business case for the board.',
+            fr: 'Votre entreprise veut implémenter l\'IA pour le service client. Calculez le ROI et construisez un business case convaincant pour le conseil.',
+            de: 'Ihr Unternehmen möchte KI für den Kundenservice implementieren. Berechnen Sie die ROI und erstellen Sie einen überzeugenden Business Case für den Vorstand.'
+          },
+          options: [
+            { 
+              id: 'o1', 
+              text: { en: 'Calculate 300% ROI with cost savings & efficiency gains', fr: 'Calculer 300% ROI avec économies de coûts et gains d\'efficacité', de: '300% ROI mit Kosteneinsparungen und Effizienzgewinnen berechnen' }, 
+              isCorrect: true, 
+              feedback: { en: 'Outstanding! Board approved immediately.', fr: 'Exceptionnel! Conseil approuvé immédiatement.', de: 'Herausragend! Vorstand sofort genehmigt.' }, 
+              visualFeedback: { en: 'AI implementation approved - $5M budget allocated.', fr: 'Implémentation IA approuvée - budget de 5M$ alloué.', de: 'KI-Implementierung genehmigt - 5M$ Budget zugewiesen.' } 
+            },
+            { 
+              id: 'o2', 
+              text: { en: 'Focus only on technology benefits', fr: 'Se concentrer uniquement sur les avantages technologiques', de: 'Sich nur auf Technologie-Vorteile konzentrieren' }, 
+              isCorrect: false, 
+              feedback: { en: 'Missed the business impact!', fr: 'Impact business manqué!', de: 'Business-Impact verpasst!' }, 
+              visualFeedback: { en: 'Board unconvinced - project delayed 6 months.', fr: 'Conseil non convaincu - projet retardé de 6 mois.', de: 'Vorstand nicht überzeugt - Projekt um 6 Monate verzögert.' } 
+            }
+          ],
+          explanation: {
+            en: 'AI ROI must show clear business value. Quantify cost savings, efficiency gains, and revenue impact to secure executive buy-in.',
+            fr: 'Le ROI IA doit montrer une valeur business claire. Quantifiez les économies de coûts, gains d\'efficacité et impact revenu pour sécuriser l\'adhésion exécutive.',
+            de: 'KI-ROI muss klaren Business-Wert zeigen. Quantifizieren Sie Kosteneinsparungen, Effizienzgewinne und Umsatz-Auswirkungen, um Executive-Buy-in zu sichern.'
+          }
+        }
+      }
+    ]
+  },
+  {
+    id: 'matrix-week4',
+    title: { en: 'AI Leadership & Transformation', fr: 'Leadership & Transformation IA', de: 'KI-Leadership & Transformation' },
+    description: { 
+      en: 'Become an AI leader who drives organizational transformation. Master change management, team leadership, and strategic implementation.',
+      fr: 'Devenez un leader IA qui conduit la transformation organisationnelle. Maîtrisez le changement management, le leadership d\'équipe et l\'implémentation stratégique.',
+      de: 'Werden Sie ein KI-Leader, der organisatorische Transformation vorantreibt. Meistern Sie Change Management, Team-Leadership und strategische Implementierung.'
+    },
+    category: 'ai-leadership',
+    difficulty: 'expert',
+    estimatedTime: 200,
+    objectives: {
+      en: ['Lead AI transformation', 'Manage AI teams', 'Drive organizational change', 'Scale AI initiatives'],
+      fr: ['Diriger la transformation IA', 'Gérer des équipes IA', 'Conduire le changement organisationnel', 'Mettre à l\'échelle les initiatives IA'],
+      de: ['KI-Transformation führen', 'KI-Teams managen', 'Organisatorischen Wandel vorantreiben', 'KI-Initiativen skalieren']
+    },
+    content: [
+      {
+        type: 'text',
+        title: { en: 'AI Leadership & Change Management', fr: 'Leadership IA & Changement Management', de: 'KI-Leadership & Change Management' },
+        content: { 
+          en: 'Learn to lead AI transformation initiatives, manage cross-functional teams, and drive organizational change at scale.',
+          fr: 'Apprenez à diriger des initiatives de transformation IA, gérer des équipes interfonctionnelles et conduire le changement organisationnel à grande échelle.',
+          de: 'Lernen Sie, KI-Transformationsinitiativen zu führen, funktionsübergreifende Teams zu managen und organisatorischen Wandel im großen Maßstab voranzutreiben.'
+        }
+      },
+      {
+        type: 'simulation',
+        title: { en: 'AI Transformation Leadership', fr: 'Leadership Transformation IA', de: 'KI-Transformations-Leadership' },
+        content: { en: 'Lead a complete AI transformation across multiple departments and teams.', fr: 'Diriger une transformation IA complète à travers plusieurs départements et équipes.', de: 'Eine vollständige KI-Transformation über mehrere Abteilungen und Teams führen.' },
+        simulation: {
+          id: 'sim-ai4',
+          type: 'project',
+          scenario: {
+            en: 'You\'re leading AI transformation across 5 departments with 200+ employees. Manage resistance, train teams, and deliver measurable results in 90 days.',
+            fr: 'Vous dirigez la transformation IA dans 5 départements avec 200+ employés. Gérez la résistance, formez les équipes et livrez des résultats mesurables en 90 jours.',
+            de: 'Sie führen KI-Transformation in 5 Abteilungen mit 200+ Mitarbeitern. Managen Sie Widerstand, schulen Sie Teams und liefern Sie messbare Ergebnisse in 90 Tagen.'
+          },
+          options: [
+            { 
+              id: 'o1', 
+              text: { en: 'Implement phased rollout with training & support', fr: 'Implémenter déploiement progressif avec formation & support', de: 'Phasigen Rollout mit Schulung & Support implementieren' }, 
+              isCorrect: true, 
+              feedback: { en: 'Transformation successful! Company-wide adoption achieved.', fr: 'Transformation réussie! Adoption à l\'échelle de l\'entreprise atteinte.', de: 'Transformation erfolgreich! Unternehmensweite Adoption erreicht.' }, 
+              visualFeedback: { en: '95% adoption rate - $10M annual value created.', fr: 'Taux d\'adoption 95% - valeur annuelle de 10M$ créée.', de: '95% Adoptionsrate - 10M$ jährlicher Wert geschaffen.' } 
+            },
+            { 
+              id: 'o2', 
+              text: { en: 'Force immediate company-wide implementation', fr: 'Forcer l\'implémentation immédiate à l\'échelle de l\'entreprise', de: 'Sofortige unternehmensweite Implementierung erzwingen' }, 
+              isCorrect: false, 
+              feedback: { en: 'Too aggressive! Resistance killed the initiative.', fr: 'Trop agressif! La résistance a tué l\'initiative.', de: 'Zu aggressiv! Widerstand hat die Initiative getötet.' }, 
+              visualFeedback: { en: 'Only 30% adoption - project considered failure.', fr: 'Seulement 30% d\'adoption - projet considéré comme échec.', de: 'Nur 30% Adoption - Projekt als Fehlschlag betrachtet.' } 
+            }
+          ],
+          explanation: {
+            en: 'Successful AI transformation requires careful change management, comprehensive training, and phased implementation to overcome resistance.',
+            fr: 'Une transformation IA réussie nécessite un changement management soigneux, une formation complète et une implémentation progressive pour surmonter la résistance.',
+            de: 'Erfolgreiche KI-Transformation erfordert sorgfältiges Change Management, umfassende Schulung und schrittweise Implementierung, um Widerstand zu überwinden.'
+          }
+        }
+      }
+    ]
+  }
+]
