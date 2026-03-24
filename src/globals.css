@@ -32,3 +32,166 @@
 .animate-scanline {
   animation: scanline 4s linear infinite;
 }
+
+/* Custom scrollbar for Matrix theme */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #00FF41;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #00FF00;
+}
+
+/* Matrix-style text glow */
+.text-glow {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 30px currentColor;
+}
+
+/* Card depth effect */
+.card-depth {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 1px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Glow effect for buttons */
+.glow-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-effect::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00FF41, #00FF00, #00FF41);
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.glow-effect:hover::before {
+  opacity: 0.5;
+  animation: glow 2s linear infinite;
+}
+
+@keyframes glow {
+  0% {
+    filter: blur(5px) opacity(0.5);
+  }
+  50% {
+    filter: blur(10px) opacity(0.8);
+  }
+  100% {
+    filter: blur(5px) opacity(0.5);
+  }
+}
+
+/* Pulse animation for AI elements */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 65, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(0, 255, 65, 0);
+  }
+}
+
+/* Matrix-style background */
+.matrix-bg {
+  background: 
+    radial-gradient(ellipse at center, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #000 0%, #001100 100%);
+}
+
+/* Futuristic button styles */
+.btn-futuristic {
+  background: linear-gradient(45deg, #00FF41, #00FF00);
+  border: 2px solid #00FF41;
+  color: #000;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-futuristic:hover {
+  background: linear-gradient(45deg, #00FF00, #00FF41);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-futuristic:active {
+  transform: translateY(0);
+}
+
+/* Matrix-style cards */
+.matrix-card {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.matrix-card:hover {
+  border-color: rgba(0, 255, 65, 0.6);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+}
+
+/* Loading animation */
+@keyframes matrix-load {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-matrix-load {
+  animation: matrix-load 0.6s ease-out;
+}
+
+/* Text scanning effect */
+@keyframes text-scan {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-text-scan {
+  animation: text-scan 0.8s ease-out;
+}

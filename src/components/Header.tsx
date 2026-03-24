@@ -1,11 +1,11 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Zap } from 'lucide-react';
-import { LanguageSelector } from './LanguageSelector';
-import { useLanguage } from '../context/LanguageContext';
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { Zap } from 'lucide-react'
+import { LanguageSelector } from './LanguageSelector'
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Header() {
-  const { t } = useLanguage();
+  const { t } = useLanguage()
 
   return (
     <header className="sticky top-0 z-50 bg-black/90 backdrop-blur-sm border-b border-matrix-green/30">
@@ -24,10 +24,13 @@ export default function Header() {
             <Link to="/dashboard" className="text-gray-400 hover:text-matrix-green transition-colors font-medium">
               {t('dashboard')}
             </Link>
+            <Link to="/quest" className="text-gray-400 hover:text-matrix-green transition-colors font-medium">
+              Quest
+            </Link>
             <LanguageSelector />
           </nav>
         </div>
       </div>
     </header>
-  );
+  )
 }

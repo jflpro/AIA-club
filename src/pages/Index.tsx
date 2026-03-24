@@ -1,62 +1,56 @@
-"use client";
+import React, { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
+import MatrixRain from '../components/MatrixRain'
+import { Zap, ArrowRight, Users, Award, Target, TrendingUp } from 'lucide-react'
+import { AnonymousStorageService } from '../services/anonymousStorage'
+import { useLanguage } from '../context/LanguageContext'
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import MatrixRain from '../components/MatrixRain';
-import { Zap, ArrowRight, Users, Award, Target, TrendingUp } from 'lucide-react';
-
-const Index = () => {
-  const navigate = useNavigate();
-  const [transformationStage, setTransformationStage] = useState(0);
+export default function Index() {
+  const navigate = useNavigate()
+  const { t } = useLanguage()
+  const [transformationStage, setTransformationStage] = useState(0)
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTransformationStage((prev) => (prev + 1) % 5);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, []);
+      setTransformationStage((prev) => (prev + 1) % 5)
+    }, 2000)
+    return () => clearInterval(timer)
+  }, [])
 
   const handleEnter = () => {
-    navigate('/dashboard');
-  };
+    AnonymousStorageService.createSession()
+    navigate('/dashboard')
+  }
 
   // AI Face Emoji - STATIC
   const AIFace = ({ stage }: { stage: number }) => (
     <div className="relative w-32 h-32">
-      {/* AI Core Head - GREEN MATRIX */}
       <div className="absolute inset-0 bg-gradient-to-br from-green-400 to-green-600 rounded-full shadow-2xl shadow-green-500/50 flex items-center justify-center">
-        {/* AI Emoji with big smile */}
         <div className="text-6xl">🤖</div>
       </div>
-      
-      {/* AI Label */}
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-green-400 font-black text-sm uppercase tracking-widest">
         AI
       </div>
     </div>
-  );
+  )
 
   // Human Face Emoji - STATIC GREEN MATRIX
   const HumanFace = ({ stage }: { stage: number }) => (
     <div className="relative w-32 h-32">
-      {/* Human Head - CONVERTED TO GREEN MATRIX */}
       <div className="absolute inset-0 bg-gradient-to-br from-green-300 to-green-500 rounded-full shadow-lg flex items-center justify-center">
-        {/* Human Emoji with big smile */}
         <div className="text-6xl">😊</div>
       </div>
-      
-      {/* Human Label - CONVERTED TO GREEN */}
       <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-green-400 font-black text-sm uppercase tracking-widest">
         HUMAN
       </div>
     </div>
-  );
+  )
 
   // Transformation Progress Bar - STABLE AND FIXED
   const TransformationProgress = ({ stage }: { stage: number }) => {
-    const progress = (stage / 4) * 100;
-    const stages = ['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'];
+    const progress = (stage / 4) * 100
+    const stages = ['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme']
     
     return (
       <div className="w-full max-w-md mx-auto mb-8">
@@ -65,15 +59,13 @@ const Index = () => {
             Transformation Progress
           </h3>
           
-          {/* Progress Bar - STABLE GREEN MATRIX */}
-          <div className="w-full bg-gray-900 rounded-full h-4 mb-4 overflow-hidden border border-green-500/30">
+          <div className="w-full bg-gray-900 rounded-full h-6 overflow-hidden border border-green-500/30">
             <div 
               className="h-full bg-green-500 rounded-full transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
           
-          {/* Stage Indicator */}
           <div className="flex justify-between text-xs text-gray-400 mb-2">
             {stages.map((stageName, index) => (
               <span 
@@ -87,7 +79,6 @@ const Index = () => {
             ))}
           </div>
           
-          {/* Current Stage */}
           <div className="text-center">
             <span className="text-green-400 font-black text-lg">
               {stages[stage]} - {Math.round(progress)}%
@@ -95,8 +86,8 @@ const Index = () => {
           </div>
         </div>
       </div>
-    );
-  };
+    )
+  }
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-black">
@@ -193,7 +184,5 @@ const Index = () => {
         </div>
       </div>
     </div>
-  );
-};
-
-export default Index;
+  )
+}

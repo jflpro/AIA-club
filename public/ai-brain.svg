@@ -1,10 +1,8 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- AI Brain Icon -->
-  <rect width="32" height="32" rx="8" fill="#00FF41"/>
-  <path d="M16 8C12 8 8 12 8 16C8 20 12 24 16 24C20 24 24 20 24 16C24 12 20 8 16 8Z" fill="black"/>
-  <path d="M12 12L20 12M12 16L20 16M12 20L20 20" stroke="#00FF41" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="10" cy="10" r="1" fill="#00FF41"/>
-  <circle cx="22" cy="10" r="1" fill="#00FF41"/>
-  <circle cx="10" cy="22" r="1" fill="#00FF41"/>
-  <circle cx="22" cy="22" r="1" fill="#00FF41"/>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="12" fill="#00FF41"/>
+  <path d="M32 16C23.163 16 16 23.163 16 32s7.163 16 16 16 16-7.163 16-16-7.163-16-16-16zm0 28c-6.627 0-12-5.373-12-12s5.373-12 12-12 12 5.373 12 12-5.373 12-12 12z" fill="black"/>
+  <circle cx="24" cy="28" r="3" fill="black"/>
+  <circle cx="40" cy="28" r="3" fill="black"/>
+  <path d="M28 40c0 2.209 1.791 4 4 4s4-1.791 4-4" stroke="black" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 20l4 4m20-4l-4 4" stroke="black" stroke-width="2" stroke-linecap="round"/>
 </svg>

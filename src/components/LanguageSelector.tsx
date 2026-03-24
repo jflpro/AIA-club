@@ -1,20 +1,18 @@
-"use client";
-
-import React, { useState } from 'react';
-import { Globe } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
+import React, { useState } from 'react'
+import { Globe } from 'lucide-react'
+import { useLanguage } from '../context/LanguageContext'
 
 export const LanguageSelector = () => {
-  const { language, setLanguage } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
+  const { language, setLanguage } = useLanguage()
+  const [isOpen, setIsOpen] = useState(false)
 
   const langs = [
     { code: 'fr', label: 'Français', flag: '🇫🇷' },
     { code: 'en', label: 'English', flag: '🇬🇧' },
     { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
-  ];
+  ]
 
-  const currentLang = langs.find(lang => lang.code === language);
+  const currentLang = langs.find(lang => lang.code === language)
 
   return (
     <div className="relative">
@@ -30,16 +28,16 @@ export const LanguageSelector = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+        <div className="absolute right-0 mt-2 w-48 bg-black border border-matrix-green/30 rounded-lg shadow-lg py-2 z-50">
           {langs.map((lang) => (
             <button
               key={lang.code}
               onClick={() => {
-                setLanguage(lang.code as any);
-                setIsOpen(false);
+                setLanguage(lang.code as any)
+                setIsOpen(false)
               }}
-              className={`w-full text-left px-4 py-2 hover:bg-gray-100 transition-colors flex items-center gap-3 ${
-                language === lang.code ? 'bg-blue-50 text-blue-600' : 'text-gray-700'
+              className={`w-full text-left px-4 py-2 hover:bg-matrix-green/10 transition-colors flex items-center gap-3 ${
+                language === lang.code ? 'bg-matrix-green/20 text-matrix-green' : 'text-white'
               }`}
             >
               <span>{lang.flag}</span>
@@ -49,5 +47,5 @@ export const LanguageSelector = () => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}

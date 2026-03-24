@@ -1,13 +1,11 @@
-"use client";
+import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react'
 
-import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
-
-type Language = 'fr' | 'de' | 'en';
+type Language = 'fr' | 'de' | 'en'
 
 interface LanguageContextType {
-  language: Language;
-  setLanguage: (lang: Language) => void;
-  t: (key: string) => string;
+  language: Language
+  setLanguage: (lang: Language) => void
+  t: (key: string) => string
 }
 
 const translations = {
@@ -57,7 +55,20 @@ const translations = {
     excellent_reflex: "Excellent Reflex!",
     warning_danger: "Warning, Danger!",
     expert_tip: "Expert Tip",
-    visual_feedback: "Visual Analysis"
+    visual_feedback: "Visual Analysis",
+    // AIA Club specific
+    enter_club: "ENTER AIA CLUB",
+    transformation_progress: "Transformation Progress",
+    human: "HUMAN",
+    ai: "AI",
+    active_members: "Active Members",
+    success_rate: "Success Rate",
+    intensive_training: "Intensive Training",
+    official_certificates: "Official Certificates",
+    global_experts: "Global Experts",
+    real_projects: "Real Projects",
+    career_boost: "Career Boost x100",
+    quest: "Quest"
   },
   fr: {
     home: "Accueil",
@@ -105,7 +116,20 @@ const translations = {
     excellent_reflex: "Excellent Réflexe !",
     warning_danger: "Attention, Danger !",
     expert_tip: "Conseil de l'Expert",
-    visual_feedback: "Analyse Visuelle"
+    visual_feedback: "Analyse Visuelle",
+    // AIA Club specific
+    enter_club: "ENTRER DANS AIA CLUB",
+    transformation_progress: "Progression de Transformation",
+    human: "HUMAIN",
+    ai: "IA",
+    active_members: "Membres Actifs",
+    success_rate: "Taux de Réussite",
+    intensive_training: "Formation Intensive",
+    official_certificates: "Certificats Officiels",
+    global_experts: "Experts Mondiaux",
+    real_projects: "Projets Réels",
+    career_boost: "Boost Carrière x100",
+    quest: "Quête"
   },
   de: {
     home: "Startseite",
@@ -153,35 +177,48 @@ const translations = {
     excellent_reflex: "Hervorragender Reflex!",
     warning_danger: "Achtung, Gefahr!",
     expert_tip: "Expertenrat",
-    visual_feedback: "Visuelle Analyse"
+    visual_feedback: "Visuelle Analyse",
+    // AIA Club specific
+    enter_club: "AIA CLUB BETRETEN",
+    transformation_progress: "Transformationsfortschritt",
+    human: "MENSCH",
+    ai: "KI",
+    active_members: "Aktive Mitglieder",
+    success_rate: "Erfolgsrate",
+    intensive_training: "Intensive Schulung",
+    official_certificates: "Offizielle Zertifikate",
+    global_experts: "Globale Experten",
+    real_projects: "Reale Projekte",
+    career_boost: "Karriere-Boost x100",
+    quest: "Quest"
   }
-};
+}
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('aia_language');
-    return (saved as Language) || 'en'; // Default to English
-  });
+    const saved = localStorage.getItem('aia_language')
+    return (saved as Language) || 'fr'
+  })
 
   useEffect(() => {
-    localStorage.setItem('aia_language', language);
-  }, [language]);
+    localStorage.setItem('aia_language', language)
+  }, [language])
 
   const t = (key: string) => {
-    return translations[language][key as keyof typeof translations['en']] || key;
-  };
+    return translations[language][key as keyof typeof translations['en']] || key
+  }
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
       {children}
     </LanguageContext.Provider>
-  );
-};
+  )
+}
 
 export const useLanguage = () => {
-  const context = useContext(LanguageContext);
-  if (!context) throw new Error('useLanguage must be used within a LanguageProvider');
-  return context;
-};
+  const context = useContext(LanguageContext)
+  if (!context) throw new Error('useLanguage must be used within a LanguageProvider')
+  return context
+}
