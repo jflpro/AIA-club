@@ -16,7 +16,7 @@ const Index = () => {
   }, []);
 
   const handleEnter = () => {
-    navigate('/dashboard');
+    navigate('/assessment');
   };
 
   // AI Face Emoji - STATIC
