@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Award, Users, Target, TrendingUp, Calendar, BookOpen, Briefcase, Zap, Star, CheckCircle, Play, Clock } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { AnonymousStorageService } from '../services/anonymousStorage';
 import { modules } from '../services/moduleData';
 import VigilanceMeter from '../components/games/VigilanceMeter';
@@ -232,7 +231,7 @@ export default function Dashboard() {
                 </div>
                 <div className="w-full bg-gray-700 rounded-full h-4 overflow-hidden">
                   <div 
-                    className="bg-matrix-green h-4 rounded-full transition-all duration-300"
+                    className="bg-matrix-green h-4 rounded-full transition-all duration-500"
                     style={{ width: `${getProgressPercentage()}%` }}
                   />
                 </div>
@@ -240,13 +239,13 @@ export default function Dashboard() {
 
               <div className="grid grid-cols-2 gap-6">
                 <div className="text-center p-6 bg-gray-700 rounded-xl">
-                  <div className="text-2xl font-bold text-matrix-green mb-2">
+                  <div className="text-3xl font-black text-matrix-green mb-2">
                     {session.totalScore || 0}
                   </div>
                   <div className="text-sm text-gray-400 font-medium">Score Matrix</div>
                 </div>
                 <div className="text-center p-6 bg-gray-700 rounded-xl">
-                  <div className="text-2xl font-bold text-matrix-green mb-2">
+                  <div className="text-3xl font-black text-matrix-green mb-2">
                     {Math.round(getProgressPercentage())}%
                   </div>
                   <div className="text-sm text-gray-400 font-medium">Complétion</div>
