@@ -31,7 +31,7 @@ dist-ssr
 .env.test.local
 .env.production.local
 
-# AIA Club specific
+# AIAclub specific
 .vercel
 *.log
 build/

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Award, TrendingUp, Target, Zap } from "lucide-react";
-import { AnonymousStorageService } from "../../services/anonymousStorage";
+import { AnonymousStorageService } from "../services/anonymousStorage";
 
 export default function VigilanceMeter() {
   const [level, setLevel] = useState(0);
@@ -62,7 +62,7 @@ export default function VigilanceMeter() {
 
       {session && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-xl">
+          <div className="flex items-center justify-between p-4 bg-gray-700 rounded-xl">
             <div className="flex items-center gap-3">
               <Target className="w-5 h-5 text-blue-400" />
               <span className="text-gray-300 text-sm">Modules Complétés</span>
@@ -70,7 +70,7 @@ export default function VigilanceMeter() {
             <span className="text-white font-bold">{session.completedModules?.length || 0}/4</span>
           </div>
           
-          <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-xl">
+          <div className="flex items-center justify-between p-4 bg-gray-700 rounded-xl">
             <div className="flex items-center gap-3">
               <TrendingUp className="w-5 h-5 text-emerald-400" />
               <span className="text-gray-300 text-sm">Score Total</span>
@@ -78,7 +78,7 @@ export default function VigilanceMeter() {
             <span className="text-white font-bold">{session.totalScore || 0}</span>
           </div>
           
-          <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-xl">
+          <div className="flex items-center justify-between p-4 bg-gray-700 rounded-xl">
             <div className="flex items-center gap-3">
               <Zap className="w-5 h-5 text-purple-400" />
               <span className="text-gray-300 text-sm">Certificats</span>

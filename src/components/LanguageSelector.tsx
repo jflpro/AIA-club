@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useState } from 'react';
 import { Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';

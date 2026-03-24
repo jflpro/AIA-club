@@ -1,5 +1,3 @@
-"use client";
-
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 type Language = 'fr' | 'de' | 'en';

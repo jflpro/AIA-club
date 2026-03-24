@@ -16,7 +16,7 @@ export default function Header() {
               <Zap className="w-6 h-6 text-black" />
             </div>
             <h1 className="text-xl font-black text-matrix-green tracking-tight">
-              AIA CLUB
+              AIAclub
             </h1>
           </Link>
           

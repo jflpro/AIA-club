@@ -150,107 +150,77 @@ export const modules: Module[] = [
         content: { 
           en: 'Learn to develop comprehensive AI strategies that align with business goals and drive measurable ROI across the organization.',
           fr: 'Apprenez à développer des stratégies IA complètes qui s\'alignent avec les objectifs business et génèrent un ROI mesurable dans toute l\'organisation.',
-          de: 'Lernen Sie, umfassende KI-Strategien zu entwickeln, die sich mit Geschäftszielen ausrichten und messbaren ROI in der gesamten Organisation erzielen.'
-        }
-      },
-      {
-        type: 'simulation',
-        title: { en: 'Business Process Automation', fr: 'Automatisation des Processus Business', de: 'Geschäftsprozess-Automatisierung' },
-        content: { en: 'Design and implement AI-driven process optimization for maximum efficiency.', fr: 'Concevoir et implémenter l\'optimisation de processus pilotée par IA pour une efficacité maximale.', de: 'KI-gestützte Prozessoptimierung für maximale Effizienz entwerfen und implementieren.' },
-        simulation: {
-          id: 'sim-ai3',
-          type: 'project',
-          scenario: {
-            en: 'Your company spends 500 hours monthly on manual invoice processing. Design an AI system to automate 90% of this workflow.',
-            fr: 'Votre entreprise passe 500 heures par mois sur le traitement manuel des factures. Concevez un système IA pour automatiser 90% de ce workflow.',
-            de: 'Ihr Unternehmen verbringt monatlich 500 Stunden mit manueller Rechnungsverarbeitung. Entwerfen Sie ein KI-System, um 90% dieses Workflows zu automatisieren.'
-          },
-          options: [
-            { 
-              id: 'o1', 
-              text: { en: 'Implement end-to-end AI automation with validation', fr: 'Implémenter l\'automatisation IA complète avec validation', de: 'End-zu-End-KI-Automatisierung mit Validierung implementieren' }, 
-              isCorrect: true, 
-              feedback: { en: 'Outstanding! 92% automation achieved.', fr: 'Remarquable! 92% d\'automatisation atteinte.', de: 'Herausragend! 92% Automatisierung erreicht.' }, 
-              visualFeedback: { en: 'Saving 460 hours monthly - $138,000 annually.', fr: 'Économie de 460 heures mensuelles - 138 000$ annuellement.', de: 'Spart 460 Stunden monatlich - 138.000$ jährlich.' } 
-            },
-            { 
-              id: 'o2', 
-              text: { en: 'Partial automation with manual checks', fr: 'Automatisation partielle avec vérifications manuelles', de: 'Teilautomatisierung mit manuellen Überprüfungen' }, 
-              isCorrect: false, 
-              feedback: { en: 'Suboptimal approach!', fr: 'Approche sous-optimale!', de: 'Suboptimaler Ansatz!' }, 
-              visualFeedback: { en: 'Only 60% automation - still wasting 200 hours monthly.', fr: 'Seulement 60% d\'automatisation - gaspillage de 200 heures mensuelles.', de: 'Nur 60% Automatisierung - verschwendet noch 200 Stunden monatlich.' } 
-            }
-          ],
-          explanation: {
-            en: 'End-to-end AI automation with proper validation can achieve 90%+ efficiency gains while maintaining accuracy and compliance.',
-            fr: 'L\'automatisation IA complète avec validation appropriée peut atteindre 90%+ de gains d\'efficacité tout en maintenant la précision et la conformité.',
-            de: 'End-zu-End-KI-Automatisierung mit ordnungsgemäßer Validierung kann 90%+ Effizienzsteigerungen erreichen, während Genauigkeit und Compliance beibehalten werden.'
-          }
-        }
-      }
-    ]
-  },
-  {
-    id: 'matrix-week4',
-    title: { en: 'AI Leadership & Transformation', fr: 'Leadership & Transformation IA', de: 'KI-Leadership & Transformation' },
-    description: { 
-      en: 'Become an AI leader. Master strategic implementation, team management, and drive organizational transformation.',
-      fr: 'Devenez un leader IA. Maîtrisez l\'implémentation stratégique, la gestion d\'équipe et pilotez la transformation organisationnelle.',
-      de: 'Werden Sie ein KI-Leader. Meistern Sie strategische Implementierung, Team-Management und treiben Sie organisationale Transformation voran.'
-    },
-    category: 'ai-leadership',
-    difficulty: 'expert',
-    estimatedTime: 200,
-    objectives: {
-      en: ['Lead AI initiatives', 'Manage AI teams', 'Drive transformation', 'Become AI thought leader'],
-      fr: ['Diriger des initiatives IA', 'Gérer des équipes IA', 'Pilotez la transformation', 'Devenir leader de pensée IA'],
-      de: ['KI-Initiativen führen', 'KI-Teams managen', 'Transformation vorantreiben', 'KI-Thought-Leader werden']
-    },
-    content: [
-      {
-        type: 'text',
-        title: { en: 'AI Leadership Excellence', fr: 'Excellence en Leadership IA', de: 'KI-Leadership-Exzellenz' },
-        content: { 
-          en: 'Master the skills needed to lead AI initiatives, manage cross-functional teams, and drive organizational transformation at scale.',
-          fr: 'Maîtrisez les compétences nécessaires pour diriger des initiatives IA, gérer des équipes interfonctionnelles et piloter la transformation organisationnelle à grande échelle.',
-          de: 'Meistern Sie die Fähigkeiten, die benötigt werden, um KI-Initiativen zu führen, funktionsübergreifende Teams zu managen und organisationale Transformation im großen Maßstab voranzutreiben.'
-        }
-      },
-      {
-        type: 'simulation',
-        title: { en: 'Enterprise AI Transformation', fr: 'Transformation IA d\'Entreprise', de: 'Enterprise-KI-Transformation' },
-        content: { en: 'Lead a complete AI transformation across a 500-person organization.', fr: 'Dirigez une transformation IA complète dans une organisation de 500 personnes.', de: 'Führen Sie eine vollständige KI-Transformation in einer 500-Personen-Organisation.' },
-        simulation: {
-          id: 'sim-ai4',
-          type: 'project',
-          scenario: {
-            en: 'You\'re appointed AI Transformation Lead for a 500-person company. Resistance is high, budget is $2M, and you need to show ROI within 6 months while changing the company culture.',
-            fr: 'Vous êtes nommé Responsable Transformation IA pour une entreprise de 500 personnes. La résistance est forte, le budget est de 2M$, et vous devez montrer le ROI en 6 mois tout en changeant la culture d\'entreprise.',
-            de: 'Sie werden zum KI-Transformationsleiter für ein 500-Personen-Unternehmen ernannt. Der Widerstand ist hoch, das Budget beträgt 2M$, und Sie müssen ROI innerhalb von 6 Monaten zeigen, während Sie die Unternehmenskultur ändern.'
-          },
-          options: [
-            { 
-              id: 'o1', 
-              text: { en: 'Strategic phased approach with quick wins', fr: 'Approche stratégique par phases avec victoires rapides', de: 'Strategischer phasenweiser Ansatz mit schnellen Erfolgen' }, 
-              isCorrect: true, 
-              feedback: { en: 'Exceptional leadership!', fr: 'Leadership exceptionnel!', de: 'Außergewöhnliche Führung!' }, 
-              visualFeedback: { en: '98% adoption rate - $5M annual savings achieved.', fr: 'Taux d\'adoption de 98% - économies de 5M$ annuelles atteintes.', de: '98% Adoptionsrate - 5M$ jährliche Einsparungen erreicht.' } 
-            },
-            { 
-              id: 'o2', 
-              text: { en: 'Force implementation across all departments', fr: 'Forcer l\'implémentation dans tous les départements', de: 'Implementierung in allen Abteilungen erzwingen' }, 
-              isCorrect: false, 
-              feedback: { en: 'Leadership failure!', fr: 'Échec de leadership!', de: 'Führungsversagen!' }, 
-              visualFeedback: { en: 'Only 30% adoption - project failed, budget wasted.', fr: 'Seulement 30% d\'adoption - projet échoué, budget gaspillé.', de: 'Nur 30% Adoptionsrate - Projekt gescheitert, Budget verschwendet.' } 
-            }
-          ],
-          explanation: {
-            en: 'Successful AI transformation requires strategic change management, quick wins to build momentum, and inclusive leadership that brings people along.',
-            fr: 'Une transformation IA réussie nécessite un changement de gestion stratégique, des victoires rapides pour créer de la dynamique, et un leadership inclusif qui accompagne les gens.',
-            de: 'Erfolgreiche KI-Transformation erfordert strategisches Change Management, schnelle Erfolge zur Schaffung von Schwung, und integrative Führung, die Menschen mitnimmt.'
-          }
-        }
-      }
-    ]
-  }
-]
+          de: 'Lernen Sie, umfassende KI-Strategien zu entwickeln, die sich mit Geschäftszielen ausrichten und messbaren ROI in der ges<dyad-write path="src/types/index.ts">
+export interface Module {
+  id: string
+  title: { en: string; fr: string; de: string }
+  description: { en: string; fr: string; de: string }
+  category: 'ai-fundamentals' | 'ai-advanced' | 'ai-strategy' | 'ai-leadership'
+  difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert'
+  estimatedTime: number
+  objectives: { en: string[]; fr: string[]; de: string[] }
+  content: ModuleContent[]
+}
+
+export interface ModuleContent {
+  type: 'text' | 'quiz' | 'simulation'
+  title: { en: string; fr: string; de: string }
+  content: { en: string; fr: string; de: string }
+  simulation?: InteractiveSimulation
+  quiz?: QuizQuestion[]
+}
+
+export interface InteractiveSimulation {
+  id: string
+  type: 'project' | 'email' | 'social' | 'physical'
+  scenario: { en: string; fr: string; de: string }
+  sender?: string
+  subject?: { en: string; fr: string; de: string }
+  options: SimulationOption[]
+  explanation: { en: string; fr: string; de: string }
+}
+
+export interface SimulationOption {
+  id: string
+  text: { en: string; fr: string; de: string }
+  isCorrect: boolean
+  feedback: { en: string; fr: string; de: string }
+  visualFeedback: { en: string; fr: string; de: string }
+}
+
+export interface QuizQuestion {
+  id: string
+  question: { en: string; fr: string; de: string }
+  options: { en: string; fr: string; de: string }[]
+  correctAnswer: number
+  explanation: { en: string; fr: string; de: string }
+}
+
+export interface AnonymousSession {
+  sessionId: string
+  startTime: Date
+  currentModule: number
+  scores: ModuleScore[]
+  totalScore: number
+  completedModules: string[]
+  vigilanceLevel: number
+  certificates: Certificate[]
+}
+
+export interface ModuleScore {
+  moduleId: string
+  score: number
+  maxScore: number
+  completedAt: Date
+  attempts: number
+}
+
+export interface Certificate {
+  id: string
+  title: string
+  week: number
+  completedAt: Date
+  skills: string[]
+  instructor: string
+  project: string
+}
