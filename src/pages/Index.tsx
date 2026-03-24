@@ -21,7 +21,7 @@ const Index = () => {
     navigate('/dashboard');
   };
 
-  // AI Face Component with big smile
+  // AI Face Emoji with big smile
   const AIFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -32,29 +32,9 @@ const Index = () => {
       transition={{ duration: 2, repeat: Infinity }}
     >
       {/* AI Core Head */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full shadow-2xl shadow-cyan-500/50">
-        {/* AI Eyes */}
-        <motion.div 
-          className="absolute top-8 left-6 w-4 h-4 bg-white rounded-full"
-          animate={{ opacity: stage >= 3 ? [1, 0.3, 1] : 1 }}
-          transition={{ duration: 1, repeat: Infinity }}
-        />
-        <motion.div 
-          className="absolute top-8 right-6 w-4 h-4 bg-white rounded-full"
-          animate={{ opacity: stage >= 3 ? [1, 0.3, 1] : 1 }}
-          transition={{ duration: 1, repeat: Infinity, delay: 0.5 }}
-        />
-        
-        {/* AI Big Smile - REQUIRED SMILE */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-14 h-6 bg-white rounded-full" />
-        
-        {/* AI Interface Lines */}
-        {stage >= 3 && (
-          <>
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-12 h-1 bg-cyan-400 rounded" />
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-8 h-1 bg-cyan-300 rounded" />
-          </>
-        )}
+      <div className="absolute inset-0 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-full shadow-2xl shadow-cyan-500/50 flex items-center justify-center">
+        {/* AI Emoji with big smile */}
+        <div className="text-6xl">🤖</div>
       </div>
       
       {/* AI Label */}
@@ -64,7 +44,7 @@ const Index = () => {
     </motion.div>
   );
 
-  // Human Face Component with big smile - REQUIRED SMILE
+  // Human Face Emoji with big smile
   const HumanFace = ({ stage }: { stage: number }) => (
     <motion.div 
       className="relative w-32 h-32"
@@ -75,13 +55,9 @@ const Index = () => {
       transition={{ duration: 2, repeat: Infinity }}
     >
       {/* Human Head */}
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-200 to-amber-400 rounded-full shadow-lg">
-        {/* Human Eyes */}
-        <div className="absolute top-8 left-6 w-4 h-4 bg-gray-800 rounded-full" />
-        <div className="absolute top-8 right-6 w-4 h-4 bg-gray-800 rounded-full" />
-        
-        {/* Human Big Smile - REQUIRED SMILE */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-12 h-6 bg-gray-800 rounded-full" />
+      <div className="absolute inset-0 bg-gradient-to-br from-amber-200 to-amber-400 rounded-full shadow-lg flex items-center justify-center">
+        {/* Human Emoji with big smile */}
+        <div className="text-6xl">😊</div>
       </div>
       
       {/* Human Label */}
@@ -90,6 +66,58 @@ const Index = () => {
       </div>
     </motion.div>
   );
+
+  // Transformation Progress Bar
+  const TransformationProgress = ({ stage }: { stage: number }) => {
+    const progress = (stage / 4) * 100;
+    const stages = ['Human', 'Awakening', 'Evolution', 'Transformation', 'AI Supreme'];
+    
+    return (
+      <motion.div 
+        className="w-full max-w-md mx-auto mb-8"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5 }}
+      >
+        <div className="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+          <h3 className="text-white font-black text-center mb-4 uppercase tracking-wider">
+            Transformation Progress
+          </h3>
+          
+          {/* Progress Bar */}
+          <div className="w-full bg-gray-700 rounded-full h-4 mb-4 overflow-hidden">
+            <motion.div 
+              className="h-full bg-gradient-to-r from-amber-500 via-purple-500 to-cyan-500 rounded-full"
+              initial={{ width: 0 }}
+              animate={{ width: `${progress}%` }}
+              transition={{ duration: 1, ease: "easeOut" }}
+            />
+          </div>
+          
+          {/* Stage Indicator */}
+          <div className="flex justify-between text-xs text-gray-400 mb-2">
+            {stages.map((stageName, index) => (
+              <span 
+                key={index} 
+                className={`transition-colors ${
+                  stage >= index ? 'text-cyan-400 font-bold' : ''
+                }`}
+              >
+                {stageName}
+              </span>
+            ))}
+          </div>
+          
+          {/* Current Stage */}
+          <div className="text-center">
+            <span className="text-cyan-400 font-black text-lg">
+              {stages[stage]} - {Math.round(progress)}%
+            </span>
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-black">
@@ -134,6 +162,9 @@ const Index = () => {
             </div>
           </div>
         </motion.div>
+
+        {/* Transformation Progress Bar */}
+        <TransformationProgress stage={transformationStage} />
 
         {/* Faces Section */}
         <motion.div 
